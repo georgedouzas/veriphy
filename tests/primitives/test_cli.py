@@ -13,18 +13,20 @@ SHAPES = """@prefix sh: <http://www.w3.org/ns/shacl#> .
 """
 
 
-def test_list_names_each_primitive_with_its_class(capsys: pytest.CaptureFixture[str]) -> None:
-    """List every shipped primitive with its trust class, its pack, and whether it can run here."""
-    main(['layers', 'primitive', 'list'])
+def test_list_names_each_primitive_with_its_class(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    """List every primitive of the workspace's packs with its trust class, its pack, and whether it can run here."""
+    (tmp_path / 'veriphy.yaml').write_text('version: 1\npacks: [math, ontology]\n')
+    main(['--root', str(tmp_path), 'layers', 'primitive', 'list'])
     rows = {line.split('\t')[0]: line.split('\t')[1:] for line in capsys.readouterr().out.splitlines()}
-    assert rows['horn.check'][:2] == ['checker', 'core']
+    assert rows['horn.check'][:2] == ['checker', 'ontology']
     assert rows['certify'][:2] == ['kernel', 'math']
     assert all(state[2].startswith(('available', 'unavailable: ')) for state in rows.values())
 
 
-def test_describe_a_composite(capsys: pytest.CaptureFixture[str]) -> None:
+def test_describe_a_composite(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     """Describe a composite by its parts, its deciding part and its class."""
-    main(['layers', 'primitive', 'describe', 'sample'])
+    (tmp_path / 'veriphy.yaml').write_text('version: 1\npacks: [math]\n')
+    main(['--root', str(tmp_path), 'layers', 'primitive', 'describe', 'sample'])
     description = json.loads(capsys.readouterr().out)
     assert (description['parts'], description['decides'], description['trust']) == (
         ['lean.serialize', 'sage.sample'],
@@ -40,6 +42,7 @@ def test_run_by_hand_records_nothing(
 ) -> None:
     """Run a primitive on an input file, print its output, and write no record."""
     monkeypatch.chdir(tmp_path)
+    (tmp_path / 'veriphy.yaml').write_text('version: 1\npacks: [ontology]\n')
     (tmp_path / 'data.nt').write_text('<urn:c1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <urn:Claim> .\n')
     (tmp_path / 'shapes.ttl').write_text(SHAPES)
     (tmp_path / 'input.json').write_text(json.dumps({'data': 'data.nt', 'shapes': 'shapes.ttl'}))

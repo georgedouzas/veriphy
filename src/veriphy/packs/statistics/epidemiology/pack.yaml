@@ -1,7 +1,7 @@
 version: 1
 name: epidemiology
-# epidemiology: survival analyses recomputed with lifelines, a Cox model's hazard ratio and a Kaplan-Meier median
-# (`veriphy[epidemiology]`); a subfield of statistics, nested in its pack
+description: 'hazard ratios and median survival recomputed with lifelines'
+install: {extra: epidemiology, modules: [lifelines]}
 
 conventions:
   analysis-population: [intention-to-treat, per-protocol]
@@ -59,4 +59,4 @@ steps:
       claim: {optional: true, record: true, help: 'the claim, so its level follows the record'}
 
 workflows:
-  check-trial: [record-claims, check-hazard-ratio, check-median-survival]
+  check-epidemiology: [record-claims, check-hazard-ratio, check-median-survival]

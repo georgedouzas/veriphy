@@ -39,5 +39,5 @@ compound annual growth rate over the rows less one, or over `--periods`.
 
 and the `statistics` steps. The conventions are `price-basis` (`nominal-prices`, `real-prices`) and
 `seasonal-adjustment` (`seasonally-adjusted`, `not-seasonally-adjusted`): a claim resting on figures in both nominal
-and real prices is a clash in the claim graph. The workflow `check-table` runs `record-claims` and `recompute`.
+and real prices is a clash in the claim graph. The workflow `check-economics` runs `record-claims` and `recompute`.
 Concepts can be checked against a classification, such as JEL, with `check-concepts`.

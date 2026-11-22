@@ -1,1 +1,1 @@
-"""Test the `veriphy.claims` package."""
+"""Test the `veriphy.packs.ontology.claims` package."""

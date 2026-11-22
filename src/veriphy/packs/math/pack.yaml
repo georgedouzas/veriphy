@@ -1,6 +1,7 @@
 version: 1
 name: math
-# mathematics in Lean, with SageMath to find proofs and to sample statements
+description: 'mathematics in Lean, with SageMath to sample statements and to find proofs'
+install: {extra: math, modules: [sage.all]}
 
 levels:
   oracle-test: {trust: oracle, above: none, description: 'Sage, or a library it ships such as PARI or GAP, evaluated the claim.'}
@@ -8,47 +9,12 @@ levels:
   lean-proof: {trust: kernel, above: kernel-test, description: 'A complete Lean proof on the standard axioms, which no recipe built.'}
   certificate: {trust: kernel, above: lean-proof, description: 'A recipe built the proof, which the kernel checked.'}
 
-scopes:
-  lean-imports: {function: 'veriphy.packs.math.steps._lean_scopes:lean_imports'}
-  lean-workspace: {function: 'veriphy.packs.math.steps._lean_scopes:lean_workspace'}
-
-steps:
-  check:
-    kind: check
-    primitive: lean.check
-    help: have Lean check a file, and record each declaration's axioms
-    inputs:
-      file: {scope: lean-imports, path: true, help: the Lean file}
-  levels:
-    kind: derived
-    primitive: lean.levels
-    help: 'the level of each declaration of a module, as #veriphy levels gives it'
-    inputs:
-      module: {scope: lean-workspace, help: 'the module, as MyProject.Basic'}
-      prefixes: {optional: true, many: true, flag: --prefix, help: 'a name prefix (default: the module)'}
-  record-proof:
-    kind: agent
-    help: record the Lean file holding a claim and the proof an agent wrote for it
-    inputs:
-      artifact: {scope: file, path: true, help: the Lean file holding the claim and its proof}
-  sample:
-    kind: evidence
-    primitive: sample
-    status: outcome
-    seed: true
-    help: sample a statement at random values that satisfy its hypotheses, to test that it says what was meant
-    inputs:
-      file: {scope: lean-imports, path: true, help: the Lean file that states the declaration}
-      declaration: {help: the claim}
-      values: {optional: true, type: integer, default: 10, help: how many values must agree}
-      points: {optional: true, type: json, help: 'values to evaluate at, as JSON: [{"x": "pi"}]'}
-      informal: {optional: true, record: true, help: "the agent's reading of the statement, kept in the record"}
-
 tools:
   sage:
-    # one Sage process per call; VERIPHY_SAGE_CMD and VERIPHY_SAGE_SESSION override the command, as for the Lean bridge
+    # one Sage process per call, in the Python that runs Veriphy, which has Sage: passagemath's, from veriphy[math],
+    # or a SageMath distribution's; VERIPHY_SAGE_SESSION names a development copy of the session, as for the Lean bridge
     contract: files
-    run: ['{env:VERIPHY_SAGE_CMD|sage}', -python, '{env:VERIPHY_SAGE_SESSION|-m veriphy.packs.math.primitives.sage}']
+    run: ['{python}', '{env:VERIPHY_SAGE_SESSION|-m veriphy.packs.math.primitives.sage}']
     version: {command: [version], pattern: 'version ([0-9.]+)'}
     timeout: 600
 
@@ -221,15 +187,51 @@ primitives:
     input: {type: object}
     output: {type: object}
 
+scopes:
+  lean-imports: {function: 'veriphy.packs.math.steps._lean_scopes:lean_imports'}
+  lean-workspace: {function: 'veriphy.packs.math.steps._lean_scopes:lean_workspace'}
+
+steps:
+  check:
+    kind: check
+    primitive: lean.check
+    help: have Lean check a file, and record each declaration's axioms
+    inputs:
+      file: {scope: lean-imports, path: true, help: the Lean file}
+  levels:
+    kind: derived
+    primitive: lean.levels
+    help: 'the level of each declaration of a module, as #veriphy levels gives it'
+    inputs:
+      module: {scope: lean-workspace, help: 'the module, as MyProject.Basic'}
+      prefixes: {optional: true, many: true, flag: --prefix, help: 'a name prefix (default: the module)'}
+  record-proof:
+    kind: agent
+    help: record the Lean file holding a claim and the proof an agent wrote for it
+    inputs:
+      artifact: {scope: file, path: true, help: the Lean file holding the claim and its proof}
+  sample:
+    kind: evidence
+    primitive: sample
+    status: outcome
+    seed: true
+    help: sample a statement at random values that satisfy its hypotheses, to test that it says what was meant
+    inputs:
+      file: {scope: lean-imports, path: true, help: the Lean file that states the declaration}
+      declaration: {help: the claim}
+      values: {optional: true, type: integer, default: 10, help: how many values must agree}
+      points: {optional: true, type: json, help: 'values to evaluate at, as JSON: [{"x": "pi"}]'}
+      informal: {optional: true, record: true, help: "the agent's reading of the statement, kept in the record"}
+
 workflows:
   # the agent writes the statement, Sage samples it, Lean checks it, the agent writes the proof, Lean checks it
-  prove-claim:
+  check-math:
     - record-statement
     - sample: {counterexample: stop}
     - check: {refused: record-statement, attempts: 3}
     - record-proof
     - check: {refused: record-proof, attempts: 5}
-  verify-paper: [record-claims, validate, reason, appendix]
+
 # the pack's programs, as `veriphy pack math <name>`
 commands:
   certificates:

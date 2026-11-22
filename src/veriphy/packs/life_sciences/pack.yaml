@@ -1,7 +1,9 @@
 version: 1
 name: life-sciences
-# the life sciences: claims about sequences checked with Biopython (`veriphy[life-sciences]`), and terms against
-# ontologies such as the Gene Ontology with the framework's check-concepts and pronto
+description: 'sequences checked with Biopython, and terms against ontologies such as the Gene Ontology with pronto'
+install: {extra: life-sciences, modules: [Bio, pronto]}
+requires: [ontology]
+
 levels:
   sequence-checked: {trust: checker, above: none, description: 'The sequence has the properties the claim gives it.'}
 
@@ -40,3 +42,6 @@ steps:
       motif: {optional: true, help: a motif the claim says the sequence contains}
       protein: {optional: true, help: 'the claimed translation, standard code, to the first stop'}
       claim: {optional: true, record: true, help: 'the claim, so its level follows the record'}
+
+workflows:
+  check-life-sciences: [record-claims, check-sequence]

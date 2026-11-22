@@ -1,6 +1,6 @@
 /-
 Veriphy bridge client: talks JSON-RPC to the Sage session (the `veriphy` Python package,
-started as `sage -python -m veriphy.packs.math.primitives.sage`).
+started as `veriphy-sage`, or `sage -python -m veriphy.packs.math.primitives.sage`).
 
 The Sage session is an UNTRUSTED oracle. This module only transports data; soundness
 lives entirely in Lean, which checks every proof a script emits.
@@ -19,38 +19,44 @@ open Lean (Json)
 structure Config where
   /-- The Sage executable; `$VERIPHY_SAGE_CMD` overrides it. -/
   sageCmd : String := "sage"
-  /-- The Sage session module, installed into Sage with `sage -pip install veriphy`. -/
+  /-- The console script that runs the Sage session in the Python Veriphy is installed in. -/
+  script : String := "veriphy-sage"
+  /-- The Sage session module, installed with `pip install 'veriphy[math]'` or `sage -pip install veriphy`. -/
   module : String := "veriphy.packs.math.primitives.sage"
   deriving Repr
-
-/-- The command line that starts the Sage session: `<sage> -python -m veriphy.packs.math.primitives.sage`, with
-`$VERIPHY_SAGE_CMD` replacing `<sage>`, or `<sage> -python <script>` when `$VERIPHY_SAGE_SESSION`
-names a development copy of the Sage session. -/
-def Config.resolve (cfg : Config) : IO (String × Array String) := do
-  let exe := (← IO.getEnv "VERIPHY_SAGE_CMD").getD cfg.sageCmd
-  match ← IO.getEnv "VERIPHY_SAGE_SESSION" with
-  | some path =>
-    unless ← System.FilePath.pathExists path do
-      throw <| IO.userError s!"veriphy: VERIPHY_SAGE_SESSION points at '{path}', which does not \
-        exist — fix the path, or unset VERIPHY_SAGE_SESSION to use the installed Sage session \
-        (`sage -pip install veriphy`)"
-    return (exe, #["-python", path])
-  | none => return (exe, #["-python", "-m", cfg.module])
-
-/-- Why the Sage session gave no answer, from its stderr: a missing package names the install command. -/
-private def startupFailure (exe : String) (stderr : String) : IO.Error :=
-  let err := (stderr.take 2000).trim
-  if (stderr.splitOn "No module named 'veriphy'").length > 1 then
-    IO.userError s!"veriphy: the Sage session module is not installed in Sage ('{exe}'); run \
-      `sage -pip install veriphy`"
-  else
-    IO.userError s!"veriphy: the Sage session exited before answering ('{exe}'):\n{err}"
 
 /-- Is `exe` runnable: an existing path, or a name found on `$PATH`? -/
 private def executableExists (exe : String) : IO Bool := do
   if exe.contains '/' then return ← System.FilePath.pathExists exe
   let dirs := ((← IO.getEnv "PATH").getD "").splitOn ":"
   dirs.anyM fun dir => System.FilePath.pathExists (System.FilePath.mk dir / exe)
+
+/-- The command line that starts the Sage session, the first of:
+`$VERIPHY_SAGE_CMD -python -m veriphy.packs.math.primitives.sage`; `veriphy-sage`, which runs it in the Python
+Veriphy is installed in (passagemath's, or a SageMath distribution's); and `sage -python -m …`. When
+`$VERIPHY_SAGE_SESSION` names a development copy of the Sage session, `<sage> -python <script>` runs it. -/
+def Config.resolve (cfg : Config) : IO (String × Array String) := do
+  let override ← IO.getEnv "VERIPHY_SAGE_CMD"
+  let exe := override.getD cfg.sageCmd
+  match ← IO.getEnv "VERIPHY_SAGE_SESSION" with
+  | some path =>
+    unless ← System.FilePath.pathExists path do
+      throw <| IO.userError s!"veriphy: VERIPHY_SAGE_SESSION points at '{path}', which does not \
+        exist — fix the path, or unset VERIPHY_SAGE_SESSION to use the installed Sage session \
+        (`pip install 'veriphy[math]'`)"
+    return (exe, #["-python", path])
+  | none =>
+    if override.isNone && (← executableExists cfg.script) then return (cfg.script, #[])
+    return (exe, #["-python", "-m", cfg.module])
+
+/-- Why the Sage session gave no answer, from its stderr: a missing package names the install command. -/
+private def startupFailure (exe : String) (stderr : String) : IO.Error :=
+  let err := (stderr.take 2000).trim
+  if (stderr.splitOn "No module named 'veriphy'").length > 1 then
+    IO.userError s!"veriphy: the Sage session module is not installed in Sage ('{exe}'); run \
+      `pip install 'veriphy[math]'`, or `sage -pip install veriphy` in a SageMath distribution"
+  else
+    IO.userError s!"veriphy: the Sage session exited before answering ('{exe}'):\n{err}"
 
 /-- The Sage session process, with its stdin taken for writing. Its stderr is discarded: a reader blocked on it
 would keep this Lean process from exiting while the Sage session lives, and the Sage session lives until Lean exits. -/
@@ -81,7 +87,7 @@ private def start (cfg : Config) : IO Session := do
   let (exe, args) ← cfg.resolve
   unless ← executableExists exe do
     throw <| IO.userError s!"veriphy: could not start Sage: '{exe}' is not an executable on PATH — \
-      install SageMath, or set VERIPHY_SAGE_CMD to the sage executable"
+      run `pip install 'veriphy[math]'`, which installs veriphy-sage, or set VERIPHY_SAGE_CMD to a sage executable"
   let child ← IO.Process.spawn { cmd := exe, args, stdin := .piped, stdout := .piped, stderr := .null }
   let (stdin, child) ← child.takeStdin
   return { exe, args, stdin, child }

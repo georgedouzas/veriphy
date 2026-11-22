@@ -10,7 +10,9 @@ from veriphy.__main__ import main as veriphy_main
 
 def main(argv: list[str]) -> None:
     """Run `veriphy pack math translations` with the arguments."""
-    veriphy_main(['pack', 'math', 'translations', *argv])
+    # `pack math` needs a workspace selecting math: the program's own --root names it to `veriphy` too
+    root = ['--root', argv[argv.index('--root') + 1]] if '--root' in argv else []
+    veriphy_main([*root, 'pack', 'math', 'translations', *argv])
 
 
 FIXTURES = (
@@ -30,6 +32,7 @@ FIXTURES = (
 def project(tmp_path: Path) -> Path:
     """Return a workspace whose `.veriphy/translations/` holds the Lean suite's fixture files."""
     (tmp_path / 'lakefile.toml').write_text('')
+    (tmp_path / 'veriphy.yaml').write_text('version: 1\npacks: [math]\n')
     shutil.copytree(FIXTURES, tmp_path / '.veriphy' / 'translations')
     return tmp_path
 

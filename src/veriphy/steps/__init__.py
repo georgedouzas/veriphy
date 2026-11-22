@@ -2,7 +2,7 @@
 
 A step is registered by the layer or pack that defines it, and `veriphy layers step <verb>` runs one. Veriphy's own
 packs register `check` and `level` (`lean`), `meaning` (`math`), and `validate`, `reason` and `report` (`core`,
-through `veriphy.claims`). This package imports only `veriphy.core` and `veriphy.primitives`.
+through `veriphy.packs.ontology.claims`). This package imports only `veriphy.core` and `veriphy.primitives`.
 """
 
 from veriphy.steps._primitives import call_primitive

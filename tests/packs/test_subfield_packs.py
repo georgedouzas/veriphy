@@ -45,7 +45,7 @@ def _run(root: Path, step: str, **inputs: object) -> tuple[str, str | None, dict
             ['core', 'physics', 'general-relativity'],
             ('none', 'dimensionally-consistent', 'curvature-checked'),
         ),
-        ('genomics', ['core', 'life-sciences', 'genomics'], ('none', 'sequence-checked', 'genomic-data-checked')),
+        ('genomics', ['core', 'ontology', 'life-sciences', 'genomics'], ('none', 'sequence-checked', 'genomic-data-checked')),
         (
             'econometrics',
             ['core', 'statistics', 'economics', 'econometrics'],

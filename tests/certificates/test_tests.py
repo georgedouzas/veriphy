@@ -12,7 +12,9 @@ from veriphy.packs.math.primitives.sage.methods import run_test_script
 
 def main(argv: list[str]) -> None:
     """Run `veriphy pack math certificates` with the arguments."""
-    veriphy_main(['pack', 'math', 'certificates', *argv])
+    # `pack math` needs a workspace selecting math: the program's own --root names it to `veriphy` too
+    root = ['--root', argv[argv.index('--root') + 1]] if '--root' in argv else []
+    veriphy_main([*root, 'pack', 'math', 'certificates', *argv])
 
 
 PROBLEM = {'vars': [], 'atoms': [], 'goal': {'kind': 'false'}, 'universal': [{'name': 'x', 'type': 'ℝ'}]}
@@ -27,6 +29,7 @@ return found(instances)
 def recorded(tmp_path: Path) -> Path:
     """Return a workspace with the record of a run of SCRIPT, as `#veriphy test` writes it."""
     (tmp_path / 'lakefile.toml').write_text('')
+    (tmp_path / 'veriphy.yaml').write_text('version: 1\npacks: [math]\n')
     fresh = run_test_script(PROBLEM, SCRIPT, 60)
     instances = [{**i, 'accepted': True, 'reason': ''} for i in fresh['instances']]
     record = {

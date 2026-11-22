@@ -1,7 +1,8 @@
 version: 1
 name: physics
-# physics: dimensional analysis with pint, and constants against CODATA with SciPy (`veriphy[physics]`); with the math
-# pack, a claim can then be proved in Lean
+description: 'the dimensions of a formula with pint, and physical constants against CODATA with SciPy'
+install: {extra: physics, modules: [pint, scipy]}
+
 levels:
   dimensionally-consistent: {trust: checker, above: none, description: 'Both sides of the formula have the same dimensions.'}
 
@@ -44,3 +45,6 @@ steps:
       name: {help: 'the CODATA name: "Newtonian constant of gravitation"'}
       claimed: {type: number, optional: true, record: true, help: the value the source uses, in CODATA's unit}
       claim: {optional: true, record: true, help: the claim that uses it}
+
+workflows:
+  check-physics: [record-claims, check-units]

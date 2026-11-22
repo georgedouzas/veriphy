@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from veriphy.claims import convention_impact, impact_report, load_graph, plan, plan_report, reason, source_iri, vp
+from veriphy.packs.ontology.claims import convention_impact, impact_report, load_graph, plan, plan_report, reason, source_iri, vp
 
 HALF, ONE = source_iri('chapter9', 'half'), source_iri('chapter9', 'one')
 
@@ -80,9 +80,8 @@ def test_plan_reports_a_statement_edit_without_consequences(
 
 
 def test_plan_reasons_with_the_workspaces_packs(committed: Path, fake_checker: Callable[[str], Path]) -> None:
-    """Reason about the graph at the revision with the workspace's own packs, so only the edit changes the levels."""
+    """Reason about the graph at the revision with the workspace's packs (math, ontology), so the levels stay the same."""
     workspace = committed
-    (workspace / 'veriphy.yaml').write_text('version: 1\npacks: [statistics]\n')
     sources = workspace / '.veriphy' / 'graph' / 'sources'
     text = (sources / 'chapter9.agent.ttl').read_text().replace('"An estimate."', '"A sharper estimate."')
     (sources / 'chapter9.agent.ttl').write_text(text)
@@ -98,7 +97,6 @@ def test_plan_copies_an_ordered_configuration(
 ) -> None:
     """Copy the workspace's configuration when the YAML loader returns ordered mappings, as some libraries make it."""
     workspace = committed
-    (workspace / 'veriphy.yaml').write_text('version: 1\npacks: [statistics]\n')
     load = yaml.safe_load
     monkeypatch.setattr(yaml, 'safe_load', lambda text: OrderedDict(load(text) or {}))
     result = plan(load_graph(workspace), 'HEAD', fake_checker('accepted'))

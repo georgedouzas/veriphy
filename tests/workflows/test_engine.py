@@ -7,6 +7,7 @@ import pytest
 from veriphy.core import StepError, check_config, resolve
 from veriphy.steps import load_steps, run_step
 from veriphy.workflows import next_step, run_workflow
+from veriphy.workflows._engine import explain, is_claim
 
 FUNCTIONS = """
 from pathlib import Path
@@ -146,5 +147,24 @@ def test_run_refuses_a_target_its_records_do_not_name(workspace: Path) -> None:
     (workspace / 'Claim.lean').write_text('fine')
     (workspace / 'Other.lean').write_text('fine')
     run_step(load_steps(workspace)['write'], workspace, {'artifact': 'Other.lean', 'by': 'agent'})
-    with pytest.raises(StepError, match="the target must be each step's first input, here its file"):
+    with pytest.raises(StepError, match="a file target must be each step's first input, here its file"):
         run_workflow(workspace, 'flow', 'Other.lean', {'file': 'Claim.lean'})
+
+
+def test_a_claim_target_names_every_step_by_its_claim(workspace: Path) -> None:
+    """Run a workflow on a claim's name: the agent records with --claim, and each step runs with it, finding its record."""
+    (workspace / 'Claim.lean').write_text('fine')
+    first = next_step(workspace, 'flow', 'eq-3')
+    assert (first.step, first.agent) == ('write', True)
+    assert '  veriphy layers step write <file> --claim eq-3 --by <your name>' in explain(
+        'flow',
+        'eq-3',
+        first,
+        load_steps(workspace),
+        claim=True,
+    )
+    run_step(load_steps(workspace)['write'], workspace, {'artifact': 'Claim.lean', 'claim': 'eq-3', 'by': 'agent'})
+    lines = run_workflow(workspace, 'flow', 'eq-3', {'file': 'Claim.lean'})
+    assert _results(lines) == ['test: accepted', 'verify: accepted', 'flow on eq-3: done']
+    assert is_claim(workspace, 'eq-3')
+    assert not is_claim(workspace, 'Claim.lean')

@@ -125,16 +125,16 @@ A *workflow* is an ordered list of steps, declared by a pack. `veriphy layers wo
 
 ```console
 $ veriphy layers workflow list
-check-study         record-claims, check-concepts, reproduce, robustness
-reproduce-analysis  record-claims, reproduce, robustness
+check-social-science         record-claims, check-concepts, reproduce, robustness
+check-statistics  record-claims, reproduce, robustness
 ```
 
 A workflow runs on a *target*, the first input of each of its steps, here the script. Veriphy reads the target's
 records, in the order they were written, and works out the next step:
 
 ```console
-$ veriphy layers workflow next reproduce-analysis analysis.py
-reproduce-analysis on analysis.py: next is record-claims, an agent step: record the file holding the claims an agent extracted from a source, with their author
+$ veriphy layers workflow next check-statistics analysis.py
+check-statistics on analysis.py: next is record-claims, an agent step: record the file holding the claims an agent extracted from a source, with their author
   write the file, then record it:
   veriphy layers step record-claims analysis.py --by <your name>
 ```
@@ -142,10 +142,10 @@ reproduce-analysis on analysis.py: next is record-claims, an agent step: record 
 `veriphy layers workflow run` runs the steps that need no agent, in order, and stops at the next agent step or the
 end. A step's other inputs are given as options, such as `--data survey.csv`.
 
-A workflow entry can say what happens after a result. The `math` pack's `prove-claim` workflow:
+A workflow entry can say what happens after a result. The `math` pack's `check-math` workflow:
 
 ```yaml
-prove-claim:
+check-math:
   - record-statement
   - sample: {counterexample: stop}                 # a counterexample ends the workflow
   - check: {refused: record-statement, attempts: 3} # a refused statement goes back to be rewritten, at most 3 times
@@ -303,10 +303,10 @@ skills/reproduce/SKILL.md
 
 | Skill | Pack | Workflow |
 |---|---|---|
-| `/veriphy:prove` | `math` | `prove-claim` |
+| `/veriphy:prove` | `math` | `check-math` |
 | `/veriphy:certify` | `math` | one goal, inside `prove` |
 | `/veriphy:research` | `math` | `verify-paper` |
-| `/veriphy:reproduce` | `statistics` | `reproduce-analysis` |
+| `/veriphy:reproduce` | `statistics` | `check-statistics` |
 
 ## 7. Python
 

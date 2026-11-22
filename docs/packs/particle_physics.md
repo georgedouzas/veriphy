@@ -85,7 +85,7 @@ Masses and widths are in MeV, lifetimes in ns; a particle is named as the PDG na
 
 `prediction-recomputed` is of the `reproduction` class, above `dimensionally-consistent`. The conventions are
 `operator-basis` (`warsaw-basis`, `flavio-basis`, `jms-basis`) and `ckm-input` (`ckm-from-tree-level`,
-`ckm-from-global-fit`). The workflow `check-flavour` runs `record-claims`, `check-pdg` and `check-prediction`.
+`ckm-from-global-fit`). The workflow `check-particle-physics` runs `record-claims`, `check-pdg` and `check-prediction`.
 
 The record names flavio's, wilson's and particle's versions: a prediction changes with flavio's inputs, so a
 recorded agreement is an agreement with that version.

@@ -1,8 +1,9 @@
 """Test the research graph's vocabulary, node IRIs and generated axioms."""
 
 from itertools import pairwise
+from pathlib import Path
 
-from veriphy.claims import (
+from veriphy.packs.ontology.claims import (
     generate_axioms,
     label_of,
     lean_iri,
@@ -37,15 +38,15 @@ SPEC_TERMS = [
 ]
 
 
-def test_vocabulary_terms_declares_every_spec_term() -> None:
-    """Declare every class, property and level the spec lists."""
-    terms = vocabulary_terms()
+def test_vocabulary_terms_declares_every_spec_term(workspace: Path) -> None:
+    """Declare every class, property and level the spec lists, in a workspace of the math and ontology packs."""
+    terms = vocabulary_terms(workspace)
     assert all(vp(name) in terms for name in SPEC_TERMS)
 
 
-def test_vocabulary_terms_orders_the_levels() -> None:
-    """State none below oracle-test below kernel-test below lean-proof below certificate."""
-    order = {(s, o) for s, p, o in vocabulary_triples() if p == vp('below')}
+def test_vocabulary_terms_orders_the_levels(workspace: Path) -> None:
+    """State none below oracle-test below kernel-test below lean-proof below certificate, with the math pack."""
+    order = {(s, o) for s, p, o in vocabulary_triples(workspace) if p == vp('below')}
     assert order == {
         (vp('none'), vp('oracle-test')),
         (vp('oracle-test'), vp('kernel-test')),

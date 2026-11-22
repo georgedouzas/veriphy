@@ -36,11 +36,22 @@ def _workspace(tmp_path: Path, text: str | None = None) -> Path:
     return tmp_path
 
 
-def test_no_file_selects_math(tmp_path: Path) -> None:
-    """Resolve a workspace without `veriphy.yaml` to the `math` pack and the packs it requires, in order."""
+def test_no_file_selects_the_framework_alone(tmp_path: Path) -> None:
+    """Resolve a Lean project without `veriphy.yaml` to the framework pack alone: no pack is a default."""
     resolved = resolve(_workspace(tmp_path))
-    assert [p.name for p in resolved.packs] == ['core', 'math']
-    assert {'sage', 'lean.check', 'horn.check'} <= set(resolved.section('tools')) | set(resolved.section('primitives'))
+    assert [p.name for p in resolved.packs] == ['core']
+    assert set(load_steps(tmp_path)) == {'record-claims', 'record-statement'}
+    assert not set(resolved.section('tools')) | set(resolved.section('primitives'))
+
+
+def test_a_pack_without_its_modules_names_its_extra(tmp_path: Path) -> None:
+    """Refuse a pack whose install names a module that is missing, with the command that installs it."""
+    (tmp_path / 'lab').mkdir()
+    install = "install: {extra: lab, modules: [json, veriphy_no_such_module]}\n"
+    (tmp_path / 'lab' / 'pack.yaml').write_text(f'version: 1\nname: lab\n{install}')
+    message = "the pack 'lab' needs veriphy_no_such_module: pip install 'veriphy\\[lab\\]'"
+    with pytest.raises(PackError, match=message):
+        resolve(_workspace(tmp_path, 'version: 1\npacks: [./lab]\n'))
 
 
 def test_a_typo_names_the_key(tmp_path: Path) -> None:
@@ -91,7 +102,7 @@ def test_merge_patch_follows_rfc_7396() -> None:
 
 def test_null_removes_a_tool(tmp_path: Path) -> None:
     """Drop SageMath with `tools: {sage: null}`, leaving its primitives unavailable, and refused by the check."""
-    resolved = resolve(_workspace(tmp_path, 'version: 1\ntools: {sage: null}\n'))
+    resolved = resolve(_workspace(tmp_path, 'version: 1\npacks: [math]\ntools: {sage: null}\n'))
     assert 'sage' not in resolved.section('tools')
     registry = load_registry(resolved=resolved)
     assert "its tool 'sage' is not declared" in str(registry.unavailable('sage.sample'))
@@ -113,10 +124,11 @@ def test_collisions_and_how_the_workspace_settles_them(tmp_path: Path) -> None:
 
 
 def test_selected_packs_select_steps(tmp_path: Path) -> None:
-    """Give a workspace of `core` alone the graph steps and no Lean step."""
-    steps = load_steps(_workspace(tmp_path, 'version: 1\npacks: [core]\n'))
+    """Give a workspace of the ontology pack the graph steps and no Lean step, and one of `core` neither."""
+    steps = load_steps(_workspace(tmp_path, 'version: 1\npacks: [ontology]\n'))
     assert {'validate', 'reason', 'appendix'} <= set(steps)
     assert not {'check', 'levels', 'sample'} & set(steps)
+    assert not {'validate', 'check'} & set(load_steps(_workspace(tmp_path, 'version: 1\npacks: [core]\n')))
 
 
 def test_config_digest_follows_meaning(tmp_path: Path) -> None:
@@ -131,7 +143,7 @@ def test_config_digest_follows_meaning(tmp_path: Path) -> None:
 
 def test_show_names_each_source(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     """Show the resolved configuration with the pack or file each entry comes from, and pass the check."""
-    root = _workspace(tmp_path, 'version: 1\ntools: {sage: {pin: {version: "10.9"}}}\n')
+    root = _workspace(tmp_path, 'version: 1\npacks: [math]\ntools: {sage: {pin: {version: "10.9"}}}\n')
     main(['--root', str(root), 'show'])
     shown = json.loads(capsys.readouterr().out)
     assert shown['packs'] == ['core', 'math']

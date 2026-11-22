@@ -4,7 +4,7 @@ The package is built in layers, each importing only the layers below it and `ver
 
 - `veriphy.primitives` (0): deterministic operations on tools, and the claim graph's engines.
 - `veriphy.steps` (1): every step hashes its inputs and records its result; `veriphy layers step <step>`.
-- `veriphy.claims` (2): the research claim graph, its levels, reasoning and reports.
+- `veriphy.packs.ontology.claims` (2): the research claim graph, its levels, reasoning and reports.
 - `veriphy.workflows` (3): sequences of steps.
 - `veriphy.agents` (4): the playbooks agents follow.
 - `veriphy.packs`: `core`, `lean` and `math`, each with its `pack.yaml` and the layer subpackages it needs.

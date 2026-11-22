@@ -50,5 +50,5 @@ is not reached, because fewer than half had the event, fails rather than being g
 | `check-median-survival <data> <duration> <event> [--group col=value] [--claimed v]` | check | recomputes a Kaplan-Meier median | `recomputed` |
 
 and the `statistics` steps. The convention `analysis-population` (`intention-to-treat`, `per-protocol`) lets claims
-say which population they analyse. The workflow `check-trial` runs `record-claims`, `check-hazard-ratio` and
+say which population they analyse. The workflow `check-epidemiology` runs `record-claims`, `check-hazard-ratio` and
 `check-median-survival`.

@@ -37,7 +37,7 @@ def _run(root: Path, step: str, **inputs: object) -> tuple[str, str | None, dict
         ('statistics', ['core', 'statistics'], ('none', 'recomputed', 'reproduced', 'robust')),
         ('economics', ['core', 'statistics', 'economics'], ('none', 'recomputed', 'reproduced', 'robust')),
         ('physics', ['core', 'physics'], ('none', 'dimensionally-consistent')),
-        ('life-sciences', ['core', 'life-sciences'], ('none', 'sequence-checked')),
+        ('life-sciences', ['core', 'ontology', 'life-sciences'], ('none', 'sequence-checked')),
         ('chemistry', ['core', 'chemistry'], ('none', 'structure-checked')),
     ],
 )

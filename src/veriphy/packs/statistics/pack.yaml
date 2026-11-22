@@ -1,7 +1,7 @@
 version: 1
 name: statistics
-# statistical claims: reproduce an analysis from its own Python script and data, test its robustness, and check that
-# reported statistics are consistent with each other; with pandas, SciPy and statsmodels (`veriphy[statistics]`)
+description: 'an analysis rerun from its own script and data, its robustness, and reported p-values and means, with pandas, SciPy and statsmodels'
+install: {extra: statistics, modules: [pandas, scipy, statsmodels]}
 
 levels:
   recomputed: {trust: reproduction, above: none, description: 'A statistic recomputed from the published data agrees with the claim.'}
@@ -112,4 +112,4 @@ steps:
       claim: {optional: true, record: true, help: the claim the mean belongs to}
 
 workflows:
-  reproduce-analysis: [record-claims, reproduce, robustness]
+  check-statistics: [record-claims, reproduce, robustness]

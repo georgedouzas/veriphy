@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from veriphy.claims import (
+from veriphy.packs.ontology.claims import (
     Release,
     Setup,
     builtin_rules,

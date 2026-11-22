@@ -53,4 +53,4 @@ squares with `w` instrumented by `z`, and, with `--entity` and `--time`, `y ~ x 
 
 and the `economics` and `statistics` steps. The conventions are `standard-errors` (`unadjusted-errors`,
 `robust-errors`, `clustered-errors`) and `fixed-effects` (`entity-effects`, `time-effects`, `two-way-effects`). The
-workflow `check-regressions` runs `record-claims` and `check-regression`.
+workflow `check-econometrics` runs `record-claims` and `check-regression`.

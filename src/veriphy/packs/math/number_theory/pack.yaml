@@ -1,7 +1,7 @@
 version: 1
 name: number-theory
-# number theory: factorizations with proven primality, and certified class numbers, with PARI/GP as Sage ships it,
-# run under Sage by the math pack's sage tool; a subfield of math, nested in its pack
+description: 'factorizations with proven primality, and certified class numbers, with PARI'
+install: {extra: number-theory, modules: [sage.all]}
 
 primitives:
   pari.factorization:
@@ -42,3 +42,6 @@ steps:
       polynomial: {help: "an irreducible polynomial in x: 'x^2 + 5'"}
       claimed: {help: the class number the claim gives}
       claim: {optional: true, record: true, help: 'the claim, so its level follows the record'}
+
+workflows:
+  check-number-theory: [record-claims, check-factorization]

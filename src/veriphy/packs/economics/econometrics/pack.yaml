@@ -1,7 +1,7 @@
 version: 1
 name: econometrics
-# econometrics: published regressions refitted with linearmodels, by OLS, instrumental variables or panel models with
-# fixed effects (`veriphy[econometrics]`); a subfield of economics, nested in its pack
+description: 'published regressions refitted with linearmodels: OLS, instrumental variables, and panel models with fixed effects'
+install: {extra: econometrics, modules: [linearmodels]}
 
 conventions:
   standard-errors: [unadjusted-errors, robust-errors, clustered-errors]
@@ -41,4 +41,4 @@ steps:
       claim: {optional: true, record: true, help: 'the claim, so its level follows the record'}
 
 workflows:
-  check-regressions: [record-claims, check-regression]
+  check-econometrics: [record-claims, check-regression]

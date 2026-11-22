@@ -156,5 +156,5 @@ Both levels are of the `reproduction` trust class, so every report shows `robust
 `reproduce` and `robustness` come from [`statistics`](statistics.md), which describes the script's contract: the
 example's `analysis.py` fits its model with statsmodels.
 
-The workflow `check-study` runs `record-claims`, `check-concepts`, `reproduce` and `robustness` in turn, and the
+The workflow `check-social-science` runs `record-claims`, `check-concepts`, `reproduce` and `robustness` in turn, and the
 `reproduce` skill follows it, with the playbook that `veriphy layers agents path --pack statistics` shows.

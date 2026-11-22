@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pytest
 
-from veriphy.claims import PINNED_RELEASE, Release, cache_dir, find_checker
+from veriphy.packs.ontology.claims import PINNED_RELEASE, Release, cache_dir, find_checker
 
 PREFIXES = '@prefix vp: <urn:veriphy:vocabulary#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n'
 CHAPTER = """@prefix : <urn:veriphy:source:chapter9#> .
@@ -70,6 +70,7 @@ def export_text() -> str:
 def workspace(tmp_path: Path) -> Path:
     """Return a workspace with a chapter, a paper and a Lean export."""
     (tmp_path / 'lakefile.toml').write_text('')
+    (tmp_path / 'veriphy.yaml').write_text('version: 1\npacks: [math, ontology]\n')
     sources = tmp_path / '.veriphy' / 'graph' / 'sources'
     sources.mkdir(parents=True)
     (sources / 'chapter9.agent.ttl').write_text(PREFIXES + CHAPTER)

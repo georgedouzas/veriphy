@@ -9,7 +9,7 @@ import pytest
 
 from tests.docs.sessions import ROOT, make_workspace, matches, read_commands, run_command
 from veriphy.__main__ import veriphy
-from veriphy.claims import find_checker
+from veriphy.packs.ontology.claims import find_checker
 from veriphy.core import BUILTIN_PACKS
 from veriphy.steps._registry import step_packs
 

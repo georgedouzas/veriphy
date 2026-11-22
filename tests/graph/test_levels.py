@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from veriphy.claims import LevelRow, claim_levels, level_report, load_graph, own_level, reason, source_iri
+from veriphy.packs.ontology.claims import LevelRow, claim_levels, level_report, load_graph, own_level, reason, source_iri
 
 LEVELS = ('none', 'oracle-test', 'kernel-test', 'lean-proof', 'certificate')
 
@@ -59,7 +59,7 @@ def test_level_report_counts_each_level(workspace: Path, fake_checker: Callable[
     """End the report of a source with the number of claims at each effective level."""
     graph = load_graph(workspace)
     run = reason(graph, fake_checker('accepted'))
-    report = level_report(claim_levels(graph, run, 'chapter9'), run)
+    report = level_report(claim_levels(graph, run, 'chapter9'), run, graph)
     assert '| thm-9.1 | certificate (kernel) | oracle-test (oracle) | lemma-8.4 | KK.vacuum |' in report
     assert report.rstrip().endswith('certificate: 1, lean-proof: 0, kernel-test: 0, oracle-test: 2, none: 2')
 
@@ -93,6 +93,7 @@ def test_claim_levels_never_raise_a_level(tmp_path: Path, fake_checker: Callable
     rng = random.Random(seed)  # noqa: S311  # nosec B311 - seeded test data, not cryptography
     text, levels, edges = _random_graph(rng, 8)
     (tmp_path / 'lakefile.toml').write_text('')
+    (tmp_path / 'veriphy.yaml').write_text('version: 1\npacks: [math, ontology]\n')
     sources = tmp_path / '.veriphy' / 'graph' / 'sources'
     sources.mkdir(parents=True)
     (sources / 's.human.ttl').write_text(text)

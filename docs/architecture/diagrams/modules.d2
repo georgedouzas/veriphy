@@ -10,7 +10,7 @@ stack: "Each module imports only lower layers and veriphy.core" {
   }
   agents: "4 · veriphy.agents · playbooks · veriphy layers agents path" {class: open}
   workflows: "3 · veriphy.workflows · next · run" {class: deterministic}
-  claims: "2 · veriphy.claims · claim graph · levels · trust · reasoning · reports · veriphy layers claims" {class: deterministic}
+  claims: "2 · veriphy.packs.ontology.claims · claim graph · levels · trust · reasoning · reports · veriphy layers claims" {class: deterministic}
   stepper: "1 · veriphy.steps · runner · digest scopes · records · veriphy layers step <verb>" {class: deterministic}
   primitives: "0 · veriphy.primitives · descriptors · contracts · pins · composites · graph · veriphy layers primitive" {
     class: deterministic

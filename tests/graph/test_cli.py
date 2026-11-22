@@ -5,14 +5,19 @@ from pathlib import Path
 
 import pytest
 
-import veriphy.claims
+import veriphy.packs.ontology.claims
 from veriphy.__main__ import main as veriphy_main
-from veriphy.claims import COMMANDS
+from veriphy.packs.ontology.claims import COMMANDS
 
 
 def main(argv: list[str]) -> None:
-    """Run `veriphy layers claims` with the arguments."""
-    veriphy_main(['layers', 'claims', *argv])
+    """Run `veriphy layers claims` with the arguments, a `--root` among them given to `veriphy`."""
+    if '--root' in argv:
+        at = argv.index('--root')
+        argv = ['--root', argv[at + 1], 'layers', 'claims', *argv[:at], *argv[at + 2 :]]
+    else:
+        argv = ['layers', 'claims', *argv]
+    veriphy_main(argv)
 
 
 def step(workspace: Path, argv: list[str]) -> None:
@@ -24,7 +29,7 @@ def test_main_commands_reach_the_api() -> None:
     """Map every command to a function of the public API."""
     assert set(COMMANDS) >= {'levels', 'impact', 'plan', 'slice', 'clashes', 'checker'}
     assert not {'validate', 'reason', 'appendix'} & set(COMMANDS)
-    assert all(name in veriphy.claims.__all__ for name in COMMANDS.values())
+    assert all(name in veriphy.packs.ontology.claims.__all__ for name in COMMANDS.values())
 
 
 def test_main_reason_exits_three_when_unchecked(

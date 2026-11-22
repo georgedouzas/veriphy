@@ -1,5 +1,6 @@
 """Resolve a workspace's configuration: its packs in order, then `veriphy.yaml`, as JSON Merge Patches (RFC 7396)."""
 
+import importlib.util
 import sys
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
@@ -15,8 +16,10 @@ from veriphy.core._packs import PACK_FILE, pack_dir, pack_packages, read_pack
 WORKSPACE_FILE = 'veriphy.yaml'
 # the pack that holds the framework's own steps, levels and primitives, applied first in every workspace
 FRAMEWORK_PACK = 'core'
-DEFAULT_PACKS = ('math',)
+# no pack is a default: a workspace selects every pack it uses, and has the framework pack alone without them
+DEFAULT_PACKS: tuple[str, ...] = ()
 DEFAULT = {'version': 1, 'packs': list(DEFAULT_PACKS)}
+LAYER_NAMES = ('primitive', 'step', 'claims', 'workflow', 'agents')
 # trust classes, lowest first; `measurement` and `search` grant no level, and no pack can add a class
 TRUST_CLASSES = ('search', 'measurement', 'oracle', 'reproduction', 'checker', 'kernel')
 GRANTING = frozenset({'oracle', 'reproduction', 'checker', 'kernel'})
@@ -59,6 +62,13 @@ SCHEMA: dict[str, object] = {
     'properties': {
         'version': {'const': 1},
         'name': {'type': 'string'},
+        'description': {'type': 'string'},
+        'install': {
+            'type': 'object',
+            'additionalProperties': False,
+            'required': ['modules'],
+            'properties': {'extra': {'type': 'string'}, 'modules': {'type': 'array', 'items': {'type': 'string'}}},
+        },
         'requires': {'type': 'array', 'items': {'type': 'string'}},
         'packs': {'type': 'array', 'items': {'type': 'string'}},
         **{
@@ -174,7 +184,7 @@ def validate(declared: object, where: str) -> None:
 
 
 def read_workspace(root: Path) -> dict[str, object]:
-    """Return a workspace's `veriphy.yaml`, or the default `packs: [math]` when it has none.
+    """Return a workspace's `veriphy.yaml`, or `packs: []` when it has none, which leaves the framework pack alone.
 
     Args:
         root: The workspace root.
@@ -246,6 +256,7 @@ def order_packs(names: Sequence[str], root: Path, packages: Mapping[str, str] | 
         pack = _find_pack(name, root, known)
         if pack.name in ordered:
             return
+        check_install(pack)
         if pack.name in visiting:
             message = f'the packs require each other in a cycle: {" → ".join([*visiting, pack.name])}'
             raise PackError(message)
@@ -260,6 +271,47 @@ def order_packs(names: Sequence[str], root: Path, packages: Mapping[str, str] | 
     for name in (*framework, *names):
         visit(name)
     return tuple(ordered.values())
+
+
+def missing_modules(pack: Pack) -> list[str]:
+    """Return the modules a pack's `install` names that this Python cannot import.
+
+    Args:
+        pack: The pack.
+
+    Returns:
+        The missing modules, empty when the pack declares no install or has every module.
+    """
+    install = pack.declared.get('install')
+    modules = install.get('modules', []) if isinstance(install, dict) else []
+    return [str(m) for m in modules if not _importable(str(m))]
+
+
+def _importable(module: str) -> bool:
+    """Return whether a module can be imported, finding it without importing it (only its parents are imported)."""
+    try:
+        return importlib.util.find_spec(module) is not None
+    except (ImportError, ValueError):
+        return False
+
+
+def check_install(pack: Pack) -> None:
+    """Raise unless every module a pack's `install` names can be imported, naming the extra that installs them.
+
+    Args:
+        pack: The pack.
+
+    Raises:
+        PackError: If a module is missing.
+    """
+    missing = missing_modules(pack)
+    if not missing:
+        return
+    install = pack.declared.get('install')
+    extra = install.get('extra') if isinstance(install, dict) else None
+    how = f": pip install 'veriphy[{extra}]'" if extra else ''
+    message = f"the pack '{pack.name}' needs {', '.join(missing)}{how}"
+    raise PackError(message)
 
 
 def _direct(pack: Pack) -> list[str]:
@@ -291,7 +343,7 @@ def installed(packages: Mapping[str, str] | None = None) -> Resolved:
     """Resolve the configuration outside a workspace: the given packs, or those a workspace with no file selects.
 
     Args:
-        packages: Each pack's name and package; the default packs (`math`, with what it requires) when `None`.
+        packages: Each pack's name and package; none but the framework pack when `None`.
 
     Returns:
         The configuration.
@@ -373,6 +425,9 @@ def check(resolved: Resolved) -> list[str]:
         target = spec.get('command') if isinstance(spec, dict) else None
         if not isinstance(target, str) or ':' not in target:
             problems.append(f'commands.{name} must name its click command as <module>:<attribute>')
+        layer = spec.get('layer') if isinstance(spec, dict) else None
+        if layer is not None and layer not in LAYER_NAMES:
+            problems.append(f"commands.{name} names the layer '{layer}': a layer is one of {', '.join(LAYER_NAMES)}")
     return problems + _step_problems(resolved) + _trust_problems(resolved) + _workflow_problems(resolved)
 
 
@@ -388,12 +443,29 @@ def pack_commands(resolved: Resolved) -> dict[str, dict[str, tuple[str, str]]]:
     """
     found: dict[str, dict[str, tuple[str, str]]] = {}
     for name, spec in resolved.section('commands').items():
-        if not isinstance(spec, dict) or not isinstance(spec.get('command'), str):
+        if not isinstance(spec, dict) or not isinstance(spec.get('command'), str) or spec.get('layer'):
             continue
         source = resolved.sources.get(f'commands.{name}', WORKSPACE_FILE)
         owner = 'workspace' if source == WORKSPACE_FILE else source
         found.setdefault(owner, {})[name] = (str(spec['command']), str(spec.get('help', '')))
     return found
+
+
+def layer_commands(resolved: Resolved, layer: str) -> dict[str, tuple[str, str]]:
+    """Return the programs the selected packs mount in a layer's group, each as its import target and its help line.
+
+    Args:
+        resolved: The configuration.
+        layer: The layer's group: `primitive`, `step`, `claims`, `workflow` or `agents`.
+
+    Returns:
+        `{name: (<module>:<attribute>, help)}` for each program whose `layer` is this one.
+    """
+    return {
+        name: (str(spec['command']), str(spec.get('help', '')))
+        for name, spec in resolved.section('commands').items()
+        if isinstance(spec, dict) and isinstance(spec.get('command'), str) and spec.get('layer') == layer
+    }
 
 
 def _step_problems(resolved: Resolved) -> list[str]:

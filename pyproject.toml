@@ -32,35 +32,41 @@ classifiers = [
 dependencies = [
     "click>=8.5",
     "jsonschema>=4.17",
-    "pyoxigraph>=0.5,<0.6",
-    "pyshacl>=0.26",
     "pyyaml>=6",
-    "rdflib>=7",
 ]
 
 [project.optional-dependencies]
-# Each pack's libraries, installed by its extra: `pip install 'veriphy[statistics]'`. The math pack's SageMath
-# is the runtime Veriphy is installed into, never a dependency.
+# Each pack's libraries, installed by its extra: `pip install 'veriphy[statistics]'`. A workspace can select a pack only
+# when the modules its pack.yaml names under `install` are importable.
+ontology = ["rdflib>=7", "pyshacl>=0.26", "pyoxigraph>=0.5,<0.6"]
+# passagemath is SageMath as pip packages, with PARI, GAP and Sage's graph library; Lean comes from elan
+math = ["passagemath-standard>=10.8"]
 statistics = ["pandas>=2.2", "scipy>=1.13", "statsmodels>=0.14"]
 economics = ["veriphy[statistics]"]
-social-science = ["veriphy[statistics]", "pingouin>=0.5"]
+social-science = ["veriphy[statistics,ontology]", "pingouin>=0.5"]
 physics = ["pint>=0.24", "scipy>=1.13"]
-life-sciences = ["biopython>=1.84", "pronto>=2.5"]
+life-sciences = ["veriphy[ontology]", "biopython>=1.84", "pronto>=2.5"]
 chemistry = ["rdkit>=2024.3"]
 # subfield packs, over the field packs they build on
+number-theory = ["veriphy[math]"]
+group-theory = ["veriphy[math]"]
+graph-theory = ["veriphy[math]"]
 # flavio 2.7 reads the PDG 2022 tables, which particle 0.25 no longer ships
 particle-physics = ["veriphy[physics]", "flavio>=2.7", "wilson>=2.5", "particle>=0.24,<0.25"]
 general-relativity = ["veriphy[physics]", "einsteinpy>=0.5", "sympy>=1.13"]
 genomics = ["veriphy[life-sciences]", "pysam>=0.22"]
 econometrics = ["veriphy[economics]", "linearmodels>=6"]
 epidemiology = ["veriphy[statistics]", "lifelines>=0.29"]
+# every pack but math and its subfields: passagemath would shadow a SageMath distribution Veriphy is installed into
 all = [
-    "veriphy[statistics,economics,social-science,physics,life-sciences,chemistry]",
+    "veriphy[ontology,statistics,economics,social-science,physics,life-sciences,chemistry]",
     "veriphy[particle-physics,general-relativity,genomics,econometrics,epidemiology]",
 ]
 
 [project.scripts]
 veriphy = "veriphy.__main__:main"
+# the Sage session, run in the Python Veriphy is installed in: passagemath's, or a SageMath distribution's
+veriphy-sage = "veriphy.packs.math.primitives.sage:main"
 
 [project.urls]
 Homepage = "https://georgedouzas.github.io/veriphy"

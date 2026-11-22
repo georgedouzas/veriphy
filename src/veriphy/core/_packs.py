@@ -13,6 +13,7 @@ from veriphy.core._errors import PackError
 # `veriphy.packs` entry point, naming their package
 FIELDS: dict[str, tuple[str, ...]] = {
     'core': (),
+    'ontology': (),
     'math': ('number-theory', 'group-theory', 'graph-theory'),
     'statistics': ('epidemiology',),
     'social-science': (),

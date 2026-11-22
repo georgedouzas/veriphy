@@ -9,7 +9,7 @@ backlog item (e.g. a Physlib `informal_lemma`). The caller also owns the
 outcome: this playbook ends by *reporting*, never by opening PRs, keeping
 score, or committing to the target repo beyond what the caller asked for.
 
-Paths in this playbook are relative to its directory, which `sage -python -m veriphy layers agents path` prints. The
+Paths in this playbook are relative to its directory, which `veriphy layers agents path` prints. The
 playbooks ship with the installed `veriphy` package, at the version of its toolkit.
 
 ## Preconditions
@@ -20,14 +20,14 @@ playbooks ship with the installed `veriphy` package, at the version of its toolk
   whose lakefile requires both it and Veriphy. Create one if needed; it is
   disposable.
 - Sage answers: `veriphy layers primitive run sage.ping --input empty.json`, with `{}` in
-  `empty.json` (if it fails: `sage -pip install veriphy`).
+  `empty.json` (if it fails: `pip install 'veriphy[math]'`).
 
 ## Loop
 
 1. **Formalize the statement** (skip if the caller gave formal Lean). Mimic
    the target file's local conventions. When the statement is a claim of the
    workspace's research claim graph, first print its context with
-   `sage -python -m veriphy layers claims slice <source> <label>` and state it under
+   `veriphy layers claims slice <source> <label>` and state it under
    the conventions and Lean definitions the slice names. Then run BOTH lie
    detectors:
    - *Round-trip*: informalize your formal statement back to English; compare
@@ -64,7 +64,7 @@ playbooks ship with the installed `veriphy` package, at the version of its toolk
       `certify.md`. Prove the glue yourself. Veriphy ships no
       ready-made certificates. You create each one from the recipes, reusing
       what the project already has:
-      - first `sage -python -m veriphy pack math certificates list` in the project, and
+      - first `veriphy pack math certificates list` in the project, and
         adapt a saved script whose `goal` matches;
       - otherwise pick a recipe from the index below, copy its template into
         the project's `.veriphy/certificates/`, adapt it, and run it.

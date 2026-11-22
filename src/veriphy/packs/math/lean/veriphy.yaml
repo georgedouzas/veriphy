@@ -1,0 +1,3 @@
+# the Lean library is a workspace of the math pack: its tests run the pack's steps on it
+version: 1
+packs: [math]

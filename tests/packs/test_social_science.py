@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 from veriphy.__main__ import LAYERS
-from veriphy.claims import add_triples, clashes, label_of, load_graph, propose_excludes, reason, shown_level, source_of
+from veriphy.packs.ontology.claims import add_triples, clashes, label_of, load_graph, propose_excludes, reason, shown_level, source_of
 from veriphy.core import check_config, level_order, level_trust, resolve
 from veriphy.primitives import load_registry
 from veriphy.steps import load_steps, run_step
@@ -46,14 +46,14 @@ def test_selecting_the_pack(workspace: Path) -> None:
     """List the pack's tool, primitives, steps, levels and workflow, and nothing of Lean or SageMath."""
     resolved = resolve(workspace)
     assert check_config(resolved) == []
-    assert [p.name for p in resolved.packs] == ['core', 'statistics', 'social-science']
+    assert [p.name for p in resolved.packs] == ['core', 'statistics', 'ontology', 'social-science']
     registry = load_registry(resolved=resolved)
     assert registry.tools['python'].run[1].endswith('statistics/primitives/runner.py')
     assert {'analysis.exec', 'analysis.run', 'analysis.robustness'} <= set(registry.primitives)
     assert not any(name.startswith(('sage.', 'lean.')) for name in registry.primitives)
     assert {'reproduce', 'robustness', 'check-concepts', 'check-reliability'} <= set(load_steps(workspace))
     assert level_order(resolved) == ('none', 'recomputed', 'reproduced', 'robust')
-    assert 'reproduce-analysis' in resolved.section('workflows')
+    assert 'check-statistics' in resolved.section('workflows')
 
 
 def test_wrong_data_is_refused_before_the_analysis_runs(workspace: Path) -> None:

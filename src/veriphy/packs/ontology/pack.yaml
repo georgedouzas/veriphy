@@ -1,0 +1,46 @@
+version: 1
+name: ontology
+description: a source's claims as a graph, with what each rests on, the conventions it assumes, and reasoning checked by oo-horn
+install: {extra: ontology, modules: [rdflib, pyshacl, pyoxigraph]}
+
+primitives:
+  horn.check:
+    # oo-horn from the pinned Open Ontologies release, set up on first use; the output names its commit
+    function: veriphy.packs.ontology.primitives._primitives:horn_check
+    trust: checker
+    input:
+      type: object
+      required: [certificate]
+      properties: {certificate: {type: string, description: the certificate directory}}
+    output:
+      type: object
+      required: [status]
+      properties: {status: {enum: [accepted, rejected, unreadable, unchecked_error]}}
+  shacl.validate:
+    function: veriphy.packs.ontology.primitives._primitives:shacl_validate
+    trust: measurement
+    input:
+      type: object
+      required: [data, shapes]
+      properties: {data: {type: string}, shapes: {type: string}}
+    output:
+      type: object
+      required: [conforms, violations]
+      properties: {conforms: {type: boolean}, violations: {type: array, items: {type: object}}}
+
+steps:
+  # steps written in Python, which register themselves when the module is imported
+  validate: {code: veriphy.packs.ontology.claims}
+  reason: {code: veriphy.packs.ontology.claims}
+  appendix: {code: veriphy.packs.ontology.claims}
+  check-concepts: {code: veriphy.packs.ontology.claims}
+
+workflows:
+  check-ontology: [record-claims, validate, check-concepts, reason]
+  verify-paper: [record-claims, validate, reason, appendix]
+
+commands:
+  graph:
+    command: veriphy.packs.ontology.claims._cli:claims
+    layer: claims
+    help: the claim graph's commands, under veriphy layers claims

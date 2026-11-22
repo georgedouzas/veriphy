@@ -1,6 +1,8 @@
 version: 1
 name: chemistry
-# chemistry: molecules and reactions checked with RDKit (`veriphy[chemistry]`)
+description: 'molecules and reactions, checked with RDKit'
+install: {extra: chemistry, modules: [rdkit]}
+
 levels:
   structure-checked: {trust: checker, above: none, description: 'The molecule or reaction has the properties the claim gives it.'}
 
@@ -42,3 +44,6 @@ steps:
     inputs:
       reaction: {help: 'the reaction: "2 [H][H] + O=O >> 2 O"'}
       claim: {optional: true, record: true, help: 'the claim, so its level follows the record'}
+
+workflows:
+  check-chemistry: [record-claims, check-molecule]

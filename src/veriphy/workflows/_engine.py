@@ -9,6 +9,7 @@ from veriphy.steps import Argument, Record, RecordStore, Step, load_steps, read_
 from veriphy.steps._summary import summary
 
 STOP = 'stop'
+CLAIM = 'claim'
 # a bound on the entries `next` walks, past which a workflow loops on records that never change
 MAX_STEPS = 1000
 
@@ -135,8 +136,11 @@ def flag(argument: Argument) -> str:
     return argument.flag or '--' + argument.name.replace('_', '-')
 
 
-def _params(step: Step, target: str, given: Mapping[str, object]) -> dict[str, object]:
-    """Return a step's parameters from the workflow's inputs, by each input's name or flag, at its type."""
+def _params(step: Step, target: str, given: Mapping[str, object], *, claim: bool) -> dict[str, object]:
+    """Return a step's parameters from the workflow's inputs, by each input's name or flag, at its type.
+
+    A file target is the first input of a step that is not given it; a claim target is every step's `--claim`.
+    """
     params: dict[str, object] = {}
     for argument in step.arguments:
         spelled = flag(argument).removeprefix('--').replace('-', '_')
@@ -146,19 +150,37 @@ def _params(step: Step, target: str, given: Mapping[str, object]) -> dict[str, o
         values = value if isinstance(value, list) else [value]
         typed = [argument.type(str(v)) for v in values]
         params[argument.name] = typed if argument.many else typed[-1]
-    if step.arguments and step.arguments[0].name not in params:
-        params[step.arguments[0].name] = target
+    positional = [a for a in step.arguments if not a.option]
+    if positional and positional[0].name not in params and not claim:
+        params[positional[0].name] = target
+    # a target that names no file is the claim the steps are about, which every step takes as `--claim`
+    if claim and CLAIM not in params:
+        params[CLAIM] = target
     return params
 
 
-def explain(workflow: str, target: str, planned: Next, steps: Mapping[str, Step]) -> list[str]:
+def is_claim(root: Path, target: str) -> bool:
+    """Return whether a workflow's target is a claim's name rather than a file of the workspace.
+
+    Args:
+        root: The workspace root.
+        target: The target.
+
+    Returns:
+        Whether no file of the workspace has the target's path.
+    """
+    return not (Path(target) if Path(target).is_absolute() else root / target).exists()
+
+
+def explain(workflow: str, target: str, planned: Next, steps: Mapping[str, Step], *, claim: bool = False) -> list[str]:
     """Return what a workflow does next for a target, for a person, with the exact command to type.
 
     Args:
         workflow: The workflow's name.
-        target: The target.
+        target: The target: a file, or a claim's name.
         planned: Its next step, as `next_step` gives it.
         steps: The workspace's steps.
+        claim: Whether the target is a claim, so every step's first input is given by name and its `--claim` is it.
 
     Returns:
         The lines to print.
@@ -171,9 +193,12 @@ def explain(workflow: str, target: str, planned: Next, steps: Mapping[str, Step]
         return [
             f'{workflow} on {target}: next is {step.name}, an agent step: {step.help}',
             '  write the file, then record it:',
-            f'  veriphy layers step {step.name} {target} --by <your name>',
+            f'  veriphy layers step {step.name} <file> --claim {target} --by <your name>'
+            if claim
+            else f'  veriphy layers step {step.name} {target} --by <your name>',
         ]
-    needed = ''.join(f' {flag(a)} <{a.name}>' for a in step.arguments[1:] if not a.option or a.required)
+    rest = step.arguments if claim else step.arguments[1:]
+    needed = ''.join(f' {flag(a)} <{a.name}>' for a in rest if (not a.option or a.required) and a.name != CLAIM)
     return [
         f'{workflow} on {target}: next is {step.name}: {step.help}',
         '  run it, and the steps after it that need no agent:',
@@ -187,7 +212,7 @@ def run_workflow(root: Path, workflow: str, target: str, inputs: Mapping[str, ob
     Args:
         root: The workspace root.
         workflow: The workflow's name.
-        target: What the steps' inputs name; a step's first input defaults to it.
+        target: A file, each step's first input unless given, or a claim's name, each step's `--claim`.
         inputs: The other inputs, by name, each given to the steps that take it.
 
     Returns:
@@ -198,18 +223,19 @@ def run_workflow(root: Path, workflow: str, target: str, inputs: Mapping[str, ob
             end within its bound of steps.
     """
     steps = load_steps(root)
+    claim = is_claim(root, target)
     lines: list[str] = []
     for _ in range(MAX_STEPS):
         planned = next_step(root, workflow, target)
         if planned.step is None or planned.agent:
-            return [*lines, *explain(workflow, target, planned, steps)]
+            return [*lines, *explain(workflow, target, planned, steps, claim=claim)]
         step = steps[planned.step]
-        result = run_step(step, root, _params(step, target, inputs))
+        result = run_step(step, root, _params(step, target, inputs, claim=claim))
         if not _names(root, target) & {str(v) for v in result.record.inputs.values()}:
             given = step.arguments[0].name if step.arguments else 'none'
             message = (
                 f'{step.name} ran on inputs that do not include {target}, so the workflow cannot find its record: '
-                f"the target must be each step's first input, here its {given}"
+                f"a file target must be each step's first input, here its {given}, or give the claim's name instead"
             )
             raise StepError(message)
         first = step.arguments[0].name if step.arguments else None

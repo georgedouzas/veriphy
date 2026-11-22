@@ -1,7 +1,7 @@
 version: 1
 name: group-theory
-# group theory: a finite group's order, structure and properties, with GAP as Sage ships it, run under Sage by the
-# math pack's sage tool; a subfield of math, nested in its pack
+description: 'a finite group''s order, structure and properties, with GAP'
+install: {extra: group-theory, modules: [sage.all]}
 
 primitives:
   gap.group:
@@ -25,3 +25,6 @@ steps:
       property: {help: 'order, structure, id, abelian, nilpotent, solvable, simple, exponent, center-order or classes'}
       claimed: {help: "the value, as GAP prints it: 'A4', 'true', '[ 12, 3 ]'"}
       claim: {optional: true, record: true, help: 'the claim, so its level follows the record'}
+
+workflows:
+  check-group-theory: [record-claims, check-group]

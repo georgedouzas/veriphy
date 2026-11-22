@@ -7,7 +7,7 @@ import click
 
 from veriphy.core import StepError, find_workspace_root, resolve, workflow_entries
 from veriphy.steps import load_steps
-from veriphy.workflows._engine import explain, next_step, run_workflow
+from veriphy.workflows._engine import explain, is_claim, next_step, run_workflow
 
 FAILED = 1
 
@@ -43,7 +43,8 @@ def next_command(ctx: click.Context, workflow: str, target: str) -> None:
     except StepError as exc:
         sys.stderr.write(f'next: {exc}\n')
         raise SystemExit(FAILED) from exc
-    sys.stdout.write(''.join(f'{line}\n' for line in explain(workflow, target, planned, load_steps(root))))
+    lines = explain(workflow, target, planned, load_steps(root), claim=is_claim(root, target))
+    sys.stdout.write(''.join(f'{line}\n' for line in lines))
 
 
 def _options(arguments: list[str]) -> dict[str, object]:

@@ -89,8 +89,8 @@ reproduced number never reads as a proof.
 A *workflow* is a list of steps in order. Veriphy reads the records and tells you, or an agent, which step is next:
 
 ```console
-$ veriphy layers workflow next reproduce-analysis analysis.py
-reproduce-analysis on analysis.py: next is record-claims, an agent step: record the file holding the claims an agent extracted from a source, with their author
+$ veriphy layers workflow next check-statistics analysis.py
+check-statistics on analysis.py: next is record-claims, an agent step: record the file holding the claims an agent extracted from a source, with their author
   write the file, then record it:
   veriphy layers step record-claims analysis.py --by <your name>
 ```

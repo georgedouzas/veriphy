@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from veriphy.claims import claim_levels, level_report, load_graph, own_level, reason, source_iri, vocabulary_text
+from veriphy.packs.ontology.claims import claim_levels, level_report, load_graph, own_level, reason, source_iri, vocabulary_text
 from veriphy.core import StepError, check_config, installed, level_order, resolve
 from veriphy.steps import Record, RecordStore, load_steps, run_step
 
@@ -48,7 +48,8 @@ def test_invented_class_is_refused(tmp_path: Path) -> None:
 
 
 def test_default_levels_in_order(tmp_path: Path) -> None:
-    """Give a workspace with no file today's five levels, in order, each from its pack."""
+    """Give a workspace of the math pack its five levels, in order, each from its pack."""
+    (tmp_path / 'veriphy.yaml').write_text('version: 1\npacks: [math]\n')
     resolved = resolve(tmp_path)
     assert level_order(resolved) == ('none', 'oracle-test', 'kernel-test', 'lean-proof', 'certificate')
     sources = {level: resolved.sources[f'levels.{level}'] for level in level_order(resolved)}
@@ -88,7 +89,7 @@ def test_a_record_gives_a_claim_its_level(workspace: Path) -> None:
     """Give a claim the level a record naming it grants, shown with its class, beside the exported levels."""
     _pack(workspace)
     order = 'levels: {reproduced: {above: oracle-test}, kernel-test: {above: reproduced}}\n'
-    (workspace / 'veriphy.yaml').write_text('version: 1\npacks: [math, ./reproduction]\n' + order)
+    (workspace / 'veriphy.yaml').write_text('version: 1\npacks: [math, ontology, ./reproduction]\n' + order)
     graph = load_graph(workspace)
     claim = source_iri('chapter9', 'eq-4.1')
     assert own_level(graph, claim) == 'none'
@@ -110,8 +111,9 @@ def test_a_record_gives_a_claim_its_level(workspace: Path) -> None:
 
 
 def test_claims_without_lean(workspace: Path) -> None:
-    """Reason and report over a graph in a workspace of `core` alone, every level `none`."""
-    (workspace / 'veriphy.yaml').write_text('version: 1\npacks: [core]\n')
+    """Reason and report over a graph in a workspace of the ontology pack alone, every level `none`."""
+    (workspace / 'veriphy.yaml').write_text('version: 1\npacks: [ontology]\n')
+    (workspace / '.veriphy' / 'graph' / 'lean' / 'export.nt').unlink()
     graph = load_graph(workspace)
     run = reason(graph)
     rows = claim_levels(graph, run)

@@ -40,9 +40,10 @@ def test_run_and_the_shell_give_one_record(tmp_path: Path, capsys: pytest.Captur
     assert 'replayed: its inputs did not change' in out
 
 
-def test_help_lists_the_verbs() -> None:
-    """List the registered operations with their kind, the programs, and Lean's verbs."""
-    text = help_text()
+def test_help_lists_the_verbs(tmp_path: Path) -> None:
+    """List the registered operations with their kind, the programs, and Lean's verbs, in a workspace of math."""
+    (tmp_path / 'veriphy.yaml').write_text('version: 1\npacks: [math]\n')
+    text = help_text(tmp_path)
     assert 'echo-operation' in text
     assert 'evidence' in text
     for verb in ('check', 'levels', 'sample', 'claims', 'agents', 'certify', 'translate'):
@@ -55,16 +56,18 @@ def test_unknown_verb_names_the_operations(tmp_path: Path) -> None:
         veriphy.run('certfy', 'x', root=tmp_path)
 
 
-def test_programs_run_through_veriphy(capsys: pytest.CaptureFixture[str]) -> None:
-    """Run a program's subcommand as `veriphy layers agents …`."""
-    main(['layers', 'agents', 'list'])
-    assert 'prove.md' in capsys.readouterr().out
+def test_programs_run_through_veriphy(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    """Run a program's subcommand as `veriphy layers agents …`, over the workspace's packs."""
+    (tmp_path / 'veriphy.yaml').write_text('version: 1\npacks: [math]\n')
+    main(['--root', str(tmp_path), 'layers', 'agents', 'list'])
+    assert 'math\tprove.md' in capsys.readouterr().out
 
 
 def test_one_click_group(tmp_path: Path) -> None:
     """Run every program and operation through one click group, with help generated from each step."""
     assert isinstance(group, click.Group)
     runner = CliRunner()
+    (tmp_path / 'veriphy.yaml').write_text('version: 1\npacks: [math]\n')
     shown = runner.invoke(group, ['--root', str(tmp_path), 'layers', 'step', 'sample', '--help'])
     assert shown.exit_code == 0
     assert all(option in shown.output for option in ('--seed', '--values', '--points', '--informal'))
@@ -94,6 +97,7 @@ def test_layers_config_and_packs(tmp_path: Path) -> None:
 
     assert commands() == ['config', 'help', 'layers', 'pack']
     assert commands('layers') == ['primitive', 'step', 'claims', 'workflow', 'agents']
+    (tmp_path / 'veriphy.yaml').write_text('version: 1\npacks: [math]\n')
     assert commands('pack') == ['list', 'math']
     assert commands('pack', 'math') == ['certificates', 'translations']
     (tmp_path / 'veriphy.yaml').write_text('version: 1\npacks: [core]\n')

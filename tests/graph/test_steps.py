@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 from veriphy.__main__ import main
-from veriphy.claims import APPENDIX, REASON, VALIDATE, load_graph, reason, validate_shapes
+from veriphy.packs.ontology.claims import APPENDIX, REASON, VALIDATE, load_graph, reason, validate_shapes
 from veriphy.steps import run_step
 
 

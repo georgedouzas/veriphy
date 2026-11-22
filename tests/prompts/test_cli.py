@@ -22,21 +22,21 @@ def _run(capsys: pytest.CaptureFixture[str], *argv: str) -> str:
 def _workspace(tmp_path: Path) -> Path:
     """Return a Lean workspace root."""
     (tmp_path / 'lakefile.toml').write_text('')
+    (tmp_path / 'veriphy.yaml').write_text('version: 1\npacks: [math]\n')
     return tmp_path
 
 
 def test_path_prints_the_content_directory(capsys: pytest.CaptureFixture[str]) -> None:
     """Print the directory that holds `prove.md`."""
-    assert Path(_run(capsys, 'path').strip()) == content_dir()
+    assert Path(_run(capsys, 'path', '--pack', 'math').strip()) == content_dir()
     assert (content_dir() / 'prove.md').is_file()
 
 
 def test_list_names_every_kind(capsys: pytest.CaptureFixture[str]) -> None:
     """List playbooks, recipes, templates, library recipes and assets, one per line."""
-    names = _run(capsys, 'list').splitlines()
+    names = _run(capsys, 'list', '--pack', 'math').splitlines()
     for name in (
         'prove.md',
-        'research/triage.md',
         'recipes/farkas.md',
         'recipes/templates/farkas.sage',
         'recipes/physlib/templates/lorentz_algebra.sage',
@@ -49,13 +49,13 @@ def test_list_names_every_kind(capsys: pytest.CaptureFixture[str]) -> None:
 @pytest.mark.parametrize('name', ['recipes/sos', 'recipes/sos.md'])
 def test_show_takes_the_extension_or_not(capsys: pytest.CaptureFixture[str], name: str) -> None:
     """Print the SOS recipe, named with or without its extension."""
-    assert _run(capsys, 'show', name) == (content_dir() / 'recipes' / 'sos.md').read_text()
+    assert _run(capsys, 'show', name, '--pack', 'math') == (content_dir() / 'recipes' / 'sos.md').read_text()
 
 
 def test_show_unknown_names_the_closest(capsys: pytest.CaptureFixture[str]) -> None:
     """Exit with status 1 for an unknown name, and name the closest entries."""
     with pytest.raises(SystemExit) as raised:
-        main(['show', 'recipes/sozz'])
+        main(['show', 'recipes/sozz', '--pack', 'math'])
     assert raised.value.code == 1
     assert 'closest: recipes/sos.md' in capsys.readouterr().err
 
@@ -65,14 +65,15 @@ def test_copy_a_template_into_the_workspace(tmp_path: Path, capsys: pytest.Captu
     root = _workspace(tmp_path)
     (root / 'Sub').mkdir()
     target = root / '.veriphy' / 'certificates' / 'farkas.sage'
-    assert Path(_run(capsys, 'copy', 'recipes/templates/farkas', '--root', str(root / 'Sub')).strip()) == target
+    copied = _run(capsys, 'copy', 'recipes/templates/farkas', '--pack', 'math', '--root', str(root / 'Sub'))
+    assert Path(copied.strip()) == target
     assert target.read_text() == entries()['recipes/templates/farkas.sage'].read_text()
 
 
 def test_copy_an_asset_into_the_workspace(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     """Copy an asset into `.veriphy/lean/VeriphyAssets/`."""
     root = _workspace(tmp_path)
-    _run(capsys, 'copy', 'assets/VeriphyAssets/FusionData', '--root', str(root))
+    _run(capsys, 'copy', 'assets/VeriphyAssets/FusionData', '--pack', 'math', '--root', str(root))
     assert (root / '.veriphy' / 'lean' / 'VeriphyAssets' / 'FusionData.lean').is_file()
 
 
@@ -83,7 +84,7 @@ def test_copy_refuses_to_overwrite(tmp_path: Path, capsys: pytest.CaptureFixture
     target.parent.mkdir(parents=True)
     target.write_text('mine\n')
     with pytest.raises(SystemExit) as raised:
-        main(['copy', 'recipes/templates/sos', '--root', str(root)])
+        main(['copy', 'recipes/templates/sos', '--pack', 'math', '--root', str(root)])
     assert raised.value.code == 1
     assert str(target) in capsys.readouterr().err
     assert target.read_text() == 'mine\n'
@@ -92,7 +93,7 @@ def test_copy_refuses_to_overwrite(tmp_path: Path, capsys: pytest.CaptureFixture
 def test_copy_refuses_a_playbook(tmp_path: Path) -> None:
     """Refuse to copy a recipe, which is read in place."""
     with pytest.raises(SystemExit) as raised:
-        main(['copy', 'recipes/sos', '--root', str(_workspace(tmp_path))])
+        main(['copy', 'recipes/sos', '--pack', 'math', '--root', str(_workspace(tmp_path))])
     assert raised.value.code == 1
     assert not (tmp_path / '.veriphy').exists()
 
@@ -106,5 +107,23 @@ def test_assets_come_from_the_math_packs_lean_sources() -> None:
 
 def test_list_and_show_take_a_pack(capsys: pytest.CaptureFixture[str]) -> None:
     """List and show only the named pack's playbooks."""
-    assert _run(capsys, 'list', '--pack', 'statistics') == 'reproduce.md\nskills/reproduce/SKILL.md\n'
+    assert _run(capsys, 'list', '--pack', 'statistics') == 'reproduce.md\nskills/reproduce/SKILL.md\nstatistics.md\n'
     assert _run(capsys, 'show', 'reproduce', '--pack', 'statistics').startswith('# Reproduce an analysis')
+
+
+def test_without_a_pack_the_workspaces_packs_are_searched(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    """List every selected pack's files with their pack, and find a name among them without --pack."""
+    root = tmp_path
+    (root / 'veriphy.yaml').write_text('version: 1\npacks: [math, ontology]\n')
+    veriphy_main(['--root', str(root), 'layers', 'agents', 'list'])
+    rows = capsys.readouterr().out.splitlines()
+    assert {'math\tprove.md', 'ontology\tresearch/triage.md', 'core\tskills/check/SKILL.md'} <= set(rows)
+    veriphy_main(['--root', str(root), 'layers', 'agents', 'show', 'recipes/sos'])
+    assert capsys.readouterr().out == (content_dir() / 'recipes' / 'sos.md').read_text()
+
+
+def test_path_needs_a_pack() -> None:
+    """Refuse `agents path` without `--pack`, since no pack is a default."""
+    with pytest.raises(SystemExit) as raised:
+        main(['path'])
+    assert raised.value.code == 2

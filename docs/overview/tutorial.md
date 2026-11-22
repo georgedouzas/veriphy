@@ -261,16 +261,16 @@ can stop and resume at any time:
 
 ```console
 $ veriphy layers workflow list
-check-study         record-claims, check-concepts, reproduce, robustness
-reproduce-analysis  record-claims, reproduce, robustness
+check-social-science         record-claims, check-concepts, reproduce, robustness
+check-statistics  record-claims, reproduce, robustness
 ```
 
-Start `reproduce-analysis` on the script. Its first step belongs to an agent: write down the claims, then record who
+Start `check-statistics` on the script. Its first step belongs to an agent: write down the claims, then record who
 wrote them.
 
 ```console
-$ veriphy layers workflow next reproduce-analysis analysis.py
-reproduce-analysis on analysis.py: next is record-claims, an agent step: record the file holding the claims an agent extracted from a source, with their author
+$ veriphy layers workflow next check-statistics analysis.py
+check-statistics on analysis.py: next is record-claims, an agent step: record the file holding the claims an agent extracted from a source, with their author
   write the file, then record it:
   veriphy layers step record-claims analysis.py --by <your name>
 $ veriphy layers step record-claims analysis.py --by alice
@@ -291,12 +291,12 @@ record-statement claim.json: recorded
 `workflow run` runs every following step that needs no agent, and stops at the end or at the next agent step:
 
 ```console
-$ veriphy layers workflow run reproduce-analysis analysis.py --data survey.csv --claimed 0.127 --claim trust-education --variation "trust_index ~ education_years + age"
+$ veriphy layers workflow run check-statistics analysis.py --data survey.csv --claimed 0.127 --claim trust-education --variation "trust_index ~ education_years + age"
 reproduce analysis.py: agrees
 …
 robustness analysis.py: robust under every variation
 …
-reproduce-analysis on analysis.py: done
+check-statistics on analysis.py: done
 ```
 
 The same records always give the same next step, so two agents working from them take the same path.

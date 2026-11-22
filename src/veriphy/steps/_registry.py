@@ -1,13 +1,16 @@
 """Keep the steps that layers and packs register, and load every pack's registrations by name."""
 
 import importlib
+from dataclasses import replace
 from pathlib import Path
 
 from veriphy.core import StepError, installed, resolve
 from veriphy.steps._declared import declared_step
-from veriphy.steps._runner import Step
+from veriphy.steps._runner import Argument, Params, Prepared, Step
 
 LAYERS = ('primitives', 'steps', 'claims', 'workflows', 'agents')
+CLAIM = 'claim'
+CLAIM_ARGUMENT = Argument(CLAIM, 'the claim this check is about: its level and its workflows follow the record', option=True)
 _STEPS: dict[str, Step] = {}
 # the pack that registered each step; a step of no pack is always available
 _OWNERS: dict[str, str] = {}
@@ -77,7 +80,34 @@ def load_steps(root: Path | None = None) -> dict[str, Step]:
         if isinstance(spec, dict) and 'code' in spec:
             continue
         steps[name] = declared_step(name, spec if isinstance(spec, dict) else {}, scopes)
-    return steps
+    return {name: with_claim(step) for name, step in steps.items()}
+
+
+def with_claim(step: Step) -> Step:
+    """Return a step that takes `--claim`, kept in its record and its digest, unless it has a claim input of its own.
+
+    Every record can then name the claim it is about: `claims list` reads its level, and a workflow on the claim finds
+    it.
+
+    Args:
+        step: The step.
+
+    Returns:
+        The step with the claim argument.
+    """
+    if any(argument.name == CLAIM for argument in step.arguments):
+        return step
+
+    def prepare(root: Path, params: Params) -> Prepared:
+        """Read the step's own inputs, then the claim, which enters the digest and the record's inputs."""
+        prepared = step.prepare(root, params)
+        claim = params.get(CLAIM)
+        if not claim:
+            return prepared
+        contents = {**prepared.contents, CLAIM: str(claim)}
+        return replace(prepared, contents=contents, sources={**prepared.sources, CLAIM: str(claim)})
+
+    return replace(step, prepare=prepare, arguments=(*step.arguments, CLAIM_ARGUMENT))
 
 
 def step_packs(root: Path | None = None) -> dict[str, str]:

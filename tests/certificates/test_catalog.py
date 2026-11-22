@@ -9,7 +9,9 @@ from veriphy.__main__ import main as veriphy_main
 
 def main(argv: list[str]) -> None:
     """Run `veriphy pack math certificates` with the arguments."""
-    veriphy_main(['pack', 'math', 'certificates', *argv])
+    # `pack math` needs a workspace selecting math: the program's own --root names it to `veriphy` too
+    root = ['--root', argv[argv.index('--root') + 1]] if '--root' in argv else []
+    veriphy_main([*root, 'pack', 'math', 'certificates', *argv])
 
 
 COMPLETE = (
@@ -30,6 +32,7 @@ def _write_scripts(directory: Path) -> None:
 def project(tmp_path: Path) -> Path:
     """Return a workspace root whose `.veriphy/certificates/` holds two scripts."""
     (tmp_path / 'lakefile.toml').write_text('')
+    (tmp_path / 'veriphy.yaml').write_text('version: 1\npacks: [math]\n')
     _write_scripts(tmp_path / '.veriphy' / 'certificates')
     return tmp_path
 
@@ -77,6 +80,7 @@ def test_main_show_missing(project: Path, capsys: pytest.CaptureFixture[str]) ->
 def test_main_list_without_scripts(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     """List nothing, and create nothing, for a project without scripts."""
     (tmp_path / 'lakefile.toml').write_text('')
+    (tmp_path / 'veriphy.yaml').write_text('version: 1\npacks: [math]\n')
     main(['list', '--root', str(tmp_path)])
     assert capsys.readouterr().out == ''
     assert not (tmp_path / '.veriphy').exists()
@@ -93,6 +97,7 @@ def test_main_bad_usage(capsys: pytest.CaptureFixture[str]) -> None:
 def test_script_declaration_is_read(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     """Read a script's fields from its `SCRIPT` declaration, the script contract's header."""
     (tmp_path / 'lakefile.toml').write_text('')
+    (tmp_path / 'veriphy.yaml').write_text('version: 1\npacks: [math]\n')
     directory = tmp_path / '.veriphy' / 'certificates'
     directory.mkdir(parents=True)
     declared = {

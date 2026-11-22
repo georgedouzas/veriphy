@@ -26,7 +26,7 @@ def layer_of(module: str) -> int | None:
     Examples:
         >>> layer_of('veriphy.steps._runner'), layer_of('veriphy.core._errors'), layer_of('veriphy.script')
         (1, -1, None)
-        >>> layer_of('veriphy.packs.core.claims'), layer_of('veriphy.packs.math.script._lie')
+        >>> layer_of('veriphy.packs.ontology.claims'), layer_of('veriphy.packs.math.script._lie')
         (2, 0)
     """
     if module in FACADES:
@@ -82,9 +82,9 @@ def test_an_upward_import_is_named(tmp_path: Path, monkeypatch: pytest.MonkeyPat
     """Name the module, the import and both layers when a step module imports the claims layer."""
     package = tmp_path / 'veriphy' / 'steps'
     package.mkdir(parents=True)
-    (package / '_bad.py').write_text('from veriphy.claims import load_graph\n')
+    (package / '_bad.py').write_text('from veriphy.packs.ontology.claims import load_graph\n')
     monkeypatch.setattr(f'{__name__}.SRC', tmp_path)
-    assert violations(tmp_path / 'veriphy') == ['veriphy.steps._bad (layer 1) imports veriphy.claims (layer 2)']
+    assert violations(tmp_path / 'veriphy') == ['veriphy.steps._bad (layer 1) imports veriphy.packs.ontology.claims (layer 2)']
 
 
 def test_the_sage_session_needs_no_command_line_library() -> None:

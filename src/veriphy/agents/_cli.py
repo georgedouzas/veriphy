@@ -3,11 +3,12 @@
 import difflib
 import shutil
 import sys
+from collections.abc import Sequence
 from pathlib import Path
 
 import click
 
-from veriphy.core import find_workspace_root, project_dir
+from veriphy.core import find_workspace_root, project_dir, resolve
 
 SUFFIXES = ('.md', '.sage', '.lean')
 ASSETS = 'assets'
@@ -76,21 +77,29 @@ def entries(pack: str = 'math') -> dict[str, Path]:
     return dict(sorted(found.items()))
 
 
-def _resolve(name: str, pack: str = 'math') -> tuple[str, Path]:
-    """Return the entry a name denotes, with the extension optional, or exit naming the closest matches."""
-    known = entries(pack)
-    matches = [key for key in known if name in (key, key.rsplit('.', 1)[0])]
-    if len(matches) == 1:
-        return matches[0], known[matches[0]]
+def _resolve(name: str, packs: Sequence[str]) -> tuple[str, Path]:
+    """Return the entry a name denotes among the packs' entries, or exit naming the closest, or every pack with it."""
+    known = {(pack, key): path for pack in packs for key, path in entries(pack).items()}
+    matches = [(pack, key) for pack, key in known if name in (key, key.rsplit('.', 1)[0])]
+    if len({key for _, key in matches}) == 1 and len(matches) == 1:
+        return matches[0][1], known[matches[0]]
     if matches:
-        message = f"'{name}' is ambiguous: {', '.join(matches)}\n"
+        message = f"'{name}' is ambiguous: {', '.join(f'{key} ({pack})' for pack, key in matches)}; give --pack\n"
     else:
-        stems = {key.rsplit('.', 1)[0]: key for key in known}
+        stems = {key.rsplit('.', 1)[0]: key for _, key in known}
         close = difflib.get_close_matches(name, list(stems), n=3)
-        message = f"no playbook, recipe, template or asset named '{name}'"
-        message += f'; closest: {", ".join(stems[c] for c in close)}\n' if close else '\n'
+        message = f"no playbook, recipe, template or asset named '{name}' in the packs {', '.join(packs)}"
+        message += f"; closest: {', '.join(stems[c] for c in close)}\n" if close else '\n'
     sys.stderr.write(message)
     raise SystemExit(NOT_FOUND)
+
+
+def _packs(ctx: click.Context, pack: str | None) -> list[str]:
+    """Return the pack `--pack` names, or the workspace's selected packs that ship agent files."""
+    if pack is not None:
+        return [pack]
+    root = find_workspace_root(ctx.find_root().params.get('root'))
+    return [p.name for p in resolve(root).packs if content_dir(p.name).is_dir()]
 
 
 def _destination(key: str, root: Path) -> Path:
@@ -103,9 +112,9 @@ def _destination(key: str, root: Path) -> Path:
     raise SystemExit(NOT_FOUND)
 
 
-def _copy(name: str, root: Path) -> None:
+def _copy(name: str, root: Path, packs: Sequence[str]) -> None:
     """Copy a template or an asset into the workspace, refusing to overwrite a file."""
-    key, source = _resolve(name)
+    key, source = _resolve(name, packs)
     target = _destination(key, root)
     if target.exists():
         sys.stderr.write(f'{target} already exists; nothing was copied\n')
@@ -121,35 +130,42 @@ def agents() -> None:
 
 
 @agents.command(help="print the directory holding a pack's playbooks and recipes")
-@click.option('--pack', default='math', help='the pack (default: math)')
+@click.option('--pack', required=True, help='the pack')
 def path(pack: str) -> None:
     """Print the content directory of a pack."""
     sys.stdout.write(f'{content_dir(pack)}\n')
 
 
-@agents.command(name='list', help="list a pack's playbooks, recipes, templates and assets")
-@click.option('--pack', default='math', help='the pack (default: math)')
-def list_entries(pack: str) -> None:
-    """List a pack's entries by name."""
-    sys.stdout.write(''.join(f'{key}\n' for key in entries(pack)))
+@agents.command(name='list', help="list the playbooks, recipes, templates and assets of the workspace's packs")
+@click.option('--pack', default=None, help="one pack's, instead of every selected pack's")
+@click.pass_context
+def list_entries(ctx: click.Context, pack: str | None) -> None:
+    """List the entries of one pack by name, or of every selected pack with its pack."""
+    if pack is not None:
+        sys.stdout.write(''.join(f'{key}\n' for key in entries(pack)))
+        return
+    sys.stdout.write(''.join(f'{p}\t{key}\n' for p in _packs(ctx, None) for key in entries(p)))
 
 
-@agents.command(help="print one of a pack's files")
+@agents.command(help="print one file of the workspace's packs")
 @click.argument('name')
-@click.option('--pack', default='math', help='the pack (default: math)')
-def show(name: str, pack: str) -> None:
+@click.option('--pack', default=None, help='the pack that ships it, when two do')
+@click.pass_context
+def show(ctx: click.Context, name: str, pack: str | None) -> None:
     """Print one entry."""
-    sys.stdout.write(_resolve(name, pack)[1].read_text())
+    sys.stdout.write(_resolve(name, _packs(ctx, pack))[1].read_text())
 
 
 @agents.command(help='copy a template or an asset into the workspace')
 @click.argument('name')
+@click.option('--pack', default=None, help='the pack that ships it, when two do')
 @click.option(
     '--root',
     type=click.Path(path_type=Path),
     default=None,
     help='the Lean workspace root (found by default)',
 )
-def copy(name: str, root: Path | None) -> None:
+@click.pass_context
+def copy(ctx: click.Context, name: str, pack: str | None, root: Path | None) -> None:
     """Copy a template or an asset into the workspace."""
-    _copy(name, find_workspace_root(root))
+    _copy(name, find_workspace_root(root), _packs(ctx, pack))

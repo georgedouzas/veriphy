@@ -120,12 +120,12 @@ records them. A test is never reported as a proof.
 
 | Workflow | Steps |
 |---|---|
-| `prove-claim` | `record-statement`, `sample` (stops on a counterexample), `check` (back to the statement after a refusal, 3 attempts), `record-proof`, `check` (back to the proof, 5 attempts) |
+| `check-math` | `record-statement`, `sample` (stops on a counterexample), `check` (back to the statement after a refusal, 3 attempts), `record-proof`, `check` (back to the proof, 5 attempts) |
 | `verify-paper` | `record-claims`, `validate`, `reason`, `appendix` |
 
 ```console
-$ veriphy layers workflow next prove-claim Claim.lean
-prove-claim on Claim.lean: next is record-statement, an agent step: record the file holding the formal statement an agent wrote, with its author
+$ veriphy layers workflow next check-math Claim.lean
+check-math on Claim.lean: next is record-statement, an agent step: record the file holding the formal statement an agent wrote, with its author
   write the file, then record it:
   veriphy layers step record-statement Claim.lean --by <your name>
 ```
@@ -178,7 +178,7 @@ the directory `veriphy layers agents path` prints.
 
 The input is a Lean statement, an informal statement, or a backlog item from a repo you supply, such as a
 [Physlib](https://physlib.io) `informal_lemma`. If it refers to another library, the workspace has to require both that
-library and Veriphy. The skill follows `prove-claim`:
+library and Veriphy. The skill follows `check-math`:
 
 1. **Formalize.** Lean can't check that a formal statement means what the informal one said, so the agent translates
    the statement back to English and compares, then runs `sample`. A counterexample stops the run.

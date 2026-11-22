@@ -7,7 +7,7 @@ from pathlib import Path
 
 import click
 
-from veriphy.core import find_workspace_root, pack_commands, resolve
+from veriphy.core import find_workspace_root, layer_commands, pack_commands, resolve
 from veriphy.core._commands import run_command
 from veriphy.core._config_cli import config
 from veriphy.steps import load_steps
@@ -16,7 +16,7 @@ from veriphy.steps import load_steps
 LAYERS = {
     'primitive': ('veriphy.primitives._cli', 'primitive', 'layer 0: list, describe or run a primitive, with no record'),
     'step': ('veriphy.steps._cli', 'step_group', 'layer 1: run a step and record it, list the steps and records'),
-    'claims': ('veriphy.claims._cli', 'claims', 'layer 2: the research claim graph: validate, reason, slice, …'),
+    'claims': ('veriphy.claims._cli', 'claims', 'layer 2: the claims the records name, and the claim graph'),
     'workflow': ('veriphy.workflows._cli', 'workflow', "layer 3: the workflows, and a target's next steps"),
     'agents': ('veriphy.agents._cli', 'agents', 'layer 4: the playbooks, recipes and templates agents follow'),
 }
@@ -82,6 +82,50 @@ def _root(ctx: click.Context) -> Path:
     return find_workspace_root(ctx.find_root().params.get('root'))
 
 
+class LayerGroup(click.Group):
+    """A layer's group with the programs the selected packs mount in it: a mounted group's subcommands, or a command."""
+
+    # the layer's own group, and the layer's name in `commands.<name>.layer`
+    base: click.Group
+    layer: str
+
+    def _mounted(self, ctx: click.Context) -> dict[str, click.Command]:
+        """Return the commands the packs mount here, by name; a mounted group gives its subcommands."""
+        found: dict[str, click.Command] = {}
+        for name, (target, _) in layer_commands(resolve(_root(ctx)), self.layer).items():
+            command = _import(target)
+            if isinstance(command, click.Group):
+                found |= {sub: c for sub in command.list_commands(ctx) if (c := command.get_command(ctx, sub))}
+            elif command is not None:
+                found[name] = command
+        return found
+
+    def list_commands(self, ctx: click.Context) -> list[str]:
+        """List the layer's own commands, then those the packs mount that the layer lacks."""
+        own = self.base.list_commands(ctx)
+        return own + sorted(set(self._mounted(ctx)) - set(own))
+
+    def get_command(self, ctx: click.Context, cmd_name: str) -> click.Command | None:
+        """Return the layer's own command, or one a pack mounts."""
+        own = self.base.get_command(ctx, cmd_name)
+        return own if own is not None else self._mounted(ctx).get(cmd_name)
+
+
+def layer_group(base: click.Group, layer: str) -> LayerGroup:
+    """Return a layer's group with the programs the selected packs mount in it.
+
+    Args:
+        base: The layer's own group.
+        layer: The layer's name, as `commands.<name>.layer` gives it.
+
+    Returns:
+        The group, with the base's name, help, parameters and callback.
+    """
+    group = LayerGroup(name=base.name, help=base.help, params=base.params, callback=base.callback)
+    group.base, group.layer = base, layer
+    return group
+
+
 class LayersGroup(click.Group):
     """`veriphy layers`: one group per layer, each imported only when named."""
 
@@ -97,7 +141,10 @@ class LayersGroup(click.Group):
     def get_command(self, ctx: click.Context, cmd_name: str) -> click.Command | None:
         """Return a layer's group by importing its module."""
         layer = LAYERS.get(cmd_name)
-        return None if layer is None else _import(f'{layer[0]}:{layer[1]}')
+        if layer is None:
+            return None
+        base = _import(f'{layer[0]}:{layer[1]}')
+        return layer_group(base, cmd_name) if isinstance(base, click.Group) else base
 
 
 class PacksGroup(click.Group):
@@ -128,14 +175,14 @@ layers = LayersGroup(name='layers', help='One group per layer: primitive, step, 
 packs = PacksGroup(name='pack', help="The workspace's selected packs, and the programs they declare.")
 
 
-@packs.command(name='list', help='the selected packs, each after the packs it requires, with where it is')
+@packs.command(name='list', help='the selected packs, each after the packs it builds on, with what it checks')
+@click.option('--paths', is_flag=True, help="print each pack's directory instead of what it checks")
 @click.pass_context
-def pack_list(ctx: click.Context) -> None:
-    """List the selected packs with their directory and the packs they require."""
+def pack_list(ctx: click.Context, paths: bool) -> None:
+    """List the selected packs with what each checks, or with its directory."""
     for pack in resolve(_root(ctx)).packs:
-        requires = pack.declared.get('requires')
-        needs = ', '.join(requires) if isinstance(requires, list) else ''
-        sys.stdout.write(f'{pack.name}\t{pack.directory}\t{needs}\n')
+        about = str(pack.directory) if paths else str(pack.declared.get('description', ''))
+        sys.stdout.write(f'{pack.name}\t{about}\n')
 
 
 def help_text(root: Path | None = None) -> str:

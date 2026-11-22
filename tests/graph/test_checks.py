@@ -3,7 +3,7 @@
 from collections.abc import Callable
 from pathlib import Path
 
-from veriphy.claims import (
+from veriphy.packs.ontology.claims import (
     add_triples,
     clash_report,
     clashes,

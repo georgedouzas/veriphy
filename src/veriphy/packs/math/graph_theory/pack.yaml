@@ -1,7 +1,7 @@
 version: 1
 name: graph-theory
-# graph theory: a graph's invariants with Sage's graph library, run under Sage by the math pack's sage tool; a
-# subfield of math, nested in its pack
+description: 'a graph''s invariants, with Sage''s graph library'
+install: {extra: graph-theory, modules: [sage.all]}
 
 primitives:
   sage.graph:
@@ -25,3 +25,6 @@ steps:
       property: {help: 'vertices, edges, chromatic-number, clique-number, independence-number, girth, diameter, automorphisms, planar, hamiltonian or bipartite'}
       claimed: {help: 'the value the claim gives'}
       claim: {optional: true, record: true, help: 'the claim, so its level follows the record'}
+
+workflows:
+  check-graph-theory: [record-claims, check-graph]

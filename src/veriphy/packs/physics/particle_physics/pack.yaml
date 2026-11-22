@@ -1,7 +1,7 @@
 version: 1
 name: particle-physics
-# particle physics: flavour observables recomputed with flavio, Wilson coefficients run with wilson, and particle
-# properties read from the PDG tables with particle (`veriphy[particle-physics]`); a subfield of physics, nested in its pack
+description: 'flavour observables with flavio, running Wilson coefficients with wilson, and PDG values with particle'
+install: {extra: particle-physics, modules: [flavio, wilson, particle]}
 
 levels:
   prediction-recomputed: {trust: reproduction, above: dimensionally-consistent, description: 'A prediction, recomputed by the field''s own code, agrees with the claim within its uncertainty.'}
@@ -106,4 +106,4 @@ steps:
       claim: {optional: true, record: true, help: the claim that uses it}
 
 workflows:
-  check-flavour: [record-claims, check-pdg, check-prediction]
+  check-particle-physics: [record-claims, check-pdg, check-prediction]

@@ -66,5 +66,5 @@ model to fit instead of the published one, empty for the published one. The scri
 The levels are `recomputed` < `reproduced` < `robust`, all of the `reproduction` trust class. `recomputed` is
 granted by the packs built on this one, when they recompute a single statistic from published data. The pack's
 conventions are `identification` (`parallel-trends`, `no-parallel-trends`) and `sidedness` (`two-sided-test`,
-`one-sided-test`). The workflow `reproduce-analysis` runs `record-claims`, `reproduce` and `robustness`, and the
+`one-sided-test`). The workflow `check-statistics` runs `record-claims`, `reproduce` and `robustness`, and the
 `reproduce` skill follows it.

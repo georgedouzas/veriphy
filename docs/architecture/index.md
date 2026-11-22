@@ -160,7 +160,7 @@ primitives:
     output: {type: object, required: [outcome]}
     seed: param                # the seed travels as the input's `seed`
   shacl.validate:
-    function: veriphy.primitives.graph._primitives:shacl_validate
+    function: veriphy.packs.ontology.primitives._primitives:shacl_validate
     trust: measurement
     input: {type: object, required: [data, shapes]}
     output: {type: object, required: [conforms, violations]}
@@ -270,7 +270,7 @@ the same next step.
 
 ```yaml
 workflows:
-  prove-claim:
+  check-math:
     - record-statement
     - sample: {counterexample: stop}
     - check: {refused: record-statement, attempts: 3}
@@ -311,9 +311,9 @@ steps, `validate`, `reason` and `appendix`) are declared by a framework pack tha
 
 | Pack | Field | Adds |
 |---|---|---|
-| `math` | mathematics in Lean | Lean (`lean.check`, `lean.serialize`, `lean.levels`, the `lean-imports` scope), SageMath, its script helpers, the recipes, the translation tables, `check`, `levels`, `sample`, `certify`, `record-proof`, the four levels from `oracle-test` to `certificate`, `prove-claim`, `verify-paper`, the `prove`, `certify` and `research` skills |
-| `statistics` | analyses of data | the authors' Python analysis as a tool, `reproduce`, `robustness`, `check-p-value`, `check-mean` (SciPy), `recomputed` < `reproduced` < `robust`, `reproduce-analysis`, the `reproduce` skill |
-| `social-science` | surveys and studies | `check-reliability` (pingouin), the `sampling` convention, `check-study`; requires `statistics` |
+| `math` | mathematics in Lean | Lean (`lean.check`, `lean.serialize`, `lean.levels`, the `lean-imports` scope), SageMath, its script helpers, the recipes, the translation tables, `check`, `levels`, `sample`, `certify`, `record-proof`, the four levels from `oracle-test` to `certificate`, `check-math`, `verify-paper`, the `prove`, `certify` and `research` skills |
+| `statistics` | analyses of data | the authors' Python analysis as a tool, `reproduce`, `robustness`, `check-p-value`, `check-mean` (SciPy), `recomputed` < `reproduced` < `robust`, `check-statistics`, the `reproduce` skill |
+| `social-science` | surveys and studies | `check-reliability` (pingouin), the `sampling` convention, `check-social-science`; requires `statistics` |
 | `economics` | economic tables | `recompute` (pandas), the `price-basis` and `seasonal-adjustment` conventions; requires `statistics` |
 | `physics` | formulas and constants | `check-units` (pint), `check-constant` (SciPy's CODATA), `dimensionally-consistent` |
 | `life-sciences` | sequences and terms | `check-sequence` (Biopython), OBO ontologies for `check-concepts` (pronto), `sequence-checked` |
@@ -355,7 +355,7 @@ steps:
       claimed: {type: number, optional: true, record: true}
 
 workflows:
-  check-table: [record-claims, recompute]
+  check-economics: [record-claims, recompute]
 ```
 
 `veriphy config check` refuses a config that breaks a rule:
@@ -404,7 +404,7 @@ veriphy/
 A pack has a `pack.yaml` and the same layer subpackages, only those it needs. A pack's code at layer k imports only
 Veriphy's layers up to k. What every workspace needs (the claim graph, its reasoning, `oo-horn`) lives in the layer
 modules, and the framework pack only declares it. A step's code lives at the highest layer it needs, `appendix` in
-`veriphy.claims` for instance, and registers itself, so the step runner never imports a layer above it. The Lean library
+`veriphy.packs.ontology.claims` for instance, and registers itself, so the step runner never imports a layer above it. The Lean library
 in the math pack's `lean/` directory holds the Lean side of the pack: the `veriphy` tactic, the `#veriphy` command and
 the bridge to the Sage session.
 
@@ -415,7 +415,7 @@ the bridge to the Sage session.
 | `veriphy.core` | shared | errors, digests, canonical JSON, packs, `veriphy config` |
 | `veriphy.primitives` | 0 | descriptors, the two contracts, pin checks, composites, `veriphy layers primitive` |
 | `veriphy.steps` | 1 | the step runner, digest scopes, records, `veriphy layers step <verb>`, `list`, `records` |
-| `veriphy.claims` | 2 | the claim graph, levels, trust classes, reasoning, reports, `veriphy layers claims` |
+| `veriphy.packs.ontology.claims` | 2 | the claim graph, levels, trust classes, reasoning, reports, `veriphy layers claims` |
 | `veriphy.workflows` | 3 | `next`, `run` |
 | `veriphy.agents` | 4 | the playbooks, `veriphy layers agents path` |
 | `veriphy.packs.<name>` | packs | `pack.yaml` and the pack's own code, by layer |
@@ -436,7 +436,7 @@ The names before 0.8 are removed, each in favour of one name:
 | Sage scripts setting `proof` from injected globals | scripts with a header and `run(goal, inputs)` |
 | `veriphy.toolkit` (226 public names) | `veriphy.script` and its pack helpers |
 | `veriphy.oracle`, `veriphy.sage_server` | `veriphy.packs.math.primitives.sage` |
-| `veriphy.graph` | `veriphy.claims`, with the RDF engine and the reasoner and `oo-horn` adapters in `veriphy.primitives.graph` |
+| `veriphy.graph` | `veriphy.packs.ontology.claims`, with the RDF engine and the reasoner and `oo-horn` adapters in `veriphy.packs.ontology.primitives` |
 | `veriphy.certificates`, `veriphy.translations` | `veriphy.packs.math.steps.certificates`, `veriphy.packs.math.primitives.translations` |
 | `veriphy.prompts` | `veriphy.agents`, with the playbooks in the `math` pack, research included, since it proves in Lean |
 | the record store in `veriphy.core` | `veriphy.steps` |

@@ -1,8 +1,8 @@
 version: 1
 name: social-science
-# the social sciences: a study's analysis and its robustness (from the statistics pack), the reliability of its scales,
-# its sampling, and its constructs against a thesaurus (the framework's check-concepts); with pingouin
-requires: [statistics]
+description: 'a study''s scales and constructs: their reliability with pingouin, and their concepts against a thesaurus'
+install: {extra: social-science, modules: [pingouin]}
+requires: [statistics, ontology]
 
 conventions:
   # how the sample was drawn
@@ -31,4 +31,4 @@ steps:
       claim: {optional: true, record: true, help: the claim the scale belongs to}
 
 workflows:
-  check-study: [record-claims, check-concepts, reproduce, robustness]
+  check-social-science: [record-claims, check-concepts, reproduce, robustness]

@@ -1,7 +1,7 @@
 version: 1
 name: genomics
-# genomics: variants and genotypes in VCF files, and the depth of a region in SAM, BAM or CRAM alignments, with pysam
-# (`veriphy[genomics]`); a subfield of life-sciences, nested in its pack
+description: 'variant calls and genotypes in VCF files, and read depth in SAM, BAM or CRAM alignments, with pysam'
+install: {extra: genomics, modules: [pysam]}
 
 levels:
   genomic-data-checked: {trust: checker, above: sequence-checked, description: 'The variant calls or alignments have the properties the claim gives them.'}
@@ -51,3 +51,6 @@ steps:
       quality: {optional: true, type: integer, help: 'the least mapping quality a read needs (default: 0)'}
       claimed: {type: number, optional: true, record: true, help: 'the mean depth the claim reports'}
       claim: {optional: true, record: true, help: 'the claim, so its level follows the record'}
+
+workflows:
+  check-genomics: [record-claims, check-variant]

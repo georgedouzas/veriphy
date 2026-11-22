@@ -52,6 +52,7 @@ steps:
 def workspace(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     """Return a workspace of `core` and a local pack whose steps are YAML over a Python function primitive."""
     (tmp_path / 'lakefile.toml').write_text('')
+    (tmp_path / 'veriphy.yaml').write_text('version: 1\npacks: [math]\n')
     (tmp_path / 'veriphy.yaml').write_text('version: 1\npacks: [./econ]\n')
     (tmp_path / 'econ').mkdir()
     (tmp_path / 'econ' / 'pack.yaml').write_text(PACK)

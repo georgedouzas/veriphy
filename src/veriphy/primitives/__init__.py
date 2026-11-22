@@ -4,7 +4,7 @@ A primitive is one typed operation, with input and output schemas and a trust cl
 in-process, a method of a tool speaking JSON-RPC 2.0 over stdio (SageMath, in its own interpreter), or a command that
 writes one JSON result (a foreign tool). Tools are pinned. A composite is a primitive built from others. Every pack
 declares its primitives in its `pack.yaml`, and `veriphy layers primitive list`, `describe` and `run` use them by hand.
-`veriphy.primitives.graph` reaches the claim graph's engines. This package imports only `veriphy.core`.
+`veriphy.packs.ontology.primitives` reaches the claim graph's engines. This package imports only `veriphy.core`.
 """
 
 from veriphy.primitives._contracts import Found, check_pin, run_files

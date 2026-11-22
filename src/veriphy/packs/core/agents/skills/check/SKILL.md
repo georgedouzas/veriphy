@@ -1,0 +1,47 @@
+---
+name: check
+description: Check the claims of a paper, a chapter or a report with Veriphy, in any field its workspace selects a pack for. For each claim, follow the pack's check workflow and playbook, record what you write, let Veriphy run and record the checks, and report each claim's level with its trust class. Use when asked to check, verify, reproduce or audit the claims of a source, and no more specific Veriphy skill fits.
+---
+
+Veriphy checks claims with the packs a workspace selects in `veriphy.yaml`. You write down the claims. Veriphy runs
+the checks, records them, and says how far each claim is verified.
+
+## 1. Know the workspace
+
+Run these once per session:
+
+- `veriphy pack list` names the workspace's packs, each with what it checks. If the source's field has no pack in
+  the list, add it to `packs:` in `veriphy.yaml`, and run `veriphy config check`. If the check names a missing
+  module, ask the user to run the `pip install` command it prints, and stop.
+- `veriphy layers workflow list` names the workflows. Each pack has one called `check-<pack>`.
+- `veriphy layers agents show <pack>.md` prints the playbook of the pack whose claims you check. Read it before the
+  first claim of that pack, and follow it.
+
+## 2. Check each claim
+
+Give each claim a short label, such as `eq-3` or `table-2-mean`. Then, for each claim:
+
+1. `veriphy layers workflow next check-<pack> <label>` names the next step and prints the command to type.
+2. When the next step is an agent step, such as `record-claims`, write what it asks for in a file: the claim in the
+   source's words, where the source states it, and the inputs the playbook asks for. Record it with
+   `veriphy layers step record-claims <file> --claim <label> --by <your name>`.
+3. `veriphy layers workflow run check-<pack> <label> --<input> <value> …` runs every step that needs no agent, with the
+   inputs the playbook names, and stops at the next agent step or at the end.
+4. Repeat until `workflow next` says `done` or `stopped`.
+
+The records decide the next step. You can stop at any point and resume later, and never need to run a step twice.
+
+## 3. Report
+
+`veriphy layers claims list` prints each claim with its level and its trust class. If the workspace selects the
+`ontology` pack, also run `veriphy layers step reason` and `veriphy layers claims levels`. These show what each claim
+rests on, and the clashes between them.
+
+For each claim, report the level with its class, as `robust (reproduction)`, the values the step compared, and the
+record's path.
+
+Hard rules:
+- Never change a claim, a number or an input to make a check agree. A check that differs is a finding: report both
+  values.
+- Never call a claim proved or true unless its level is of the `kernel` class.
+- Never edit `.veriphy/runs/`. Veriphy writes the records.
