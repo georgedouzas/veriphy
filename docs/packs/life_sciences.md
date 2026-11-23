@@ -5,17 +5,9 @@ with Biopython, to check a sequence's length, GC fraction, motifs and translatio
 pronto, so that `check-concepts` can check a source's terms against the Gene Ontology. It is the base of the
 [`genomics`](genomics.md) pack.
 
-```console
-$ pip install 'veriphy[life-sciences]'
-```
+## Examples
 
-```yaml
-# veriphy.yaml
-version: 1
-packs: [life-sciences]
-```
-
-## Sequences
+### Sequences
 
 The example, in
 [`docs/examples/life-sciences/`](https://github.com/georgedouzas/veriphy/tree/main/docs/examples/life-sciences),
@@ -35,7 +27,7 @@ check-sequence sequences.fasta: refused
 `--protein` checks the translation in the standard code, to the first stop, and `--record` picks a record other than
 the first.
 
-## Ontology terms
+### Ontology terms
 
 A source's concepts name ontology terms in the claim graph, by `owl:sameAs`:
 
@@ -55,13 +47,3 @@ check-concepts go-excerpt.obo: conforms
 ```
 
 The ontology is any OBO or OWL file pronto reads, or a SKOS thesaurus.
-
-## Steps, levels and conventions
-
-| Step | Kind | Does | Grants |
-|---|---|---|---|
-| `check-sequence <fasta> [--length n] [--gc f] [--motif m] [--protein p]` | check | checks a sequence's properties | `sequence-checked` |
-| `check-concepts <ontology>` | evidence | checks the source's concepts against the ontology | |
-
-The conventions are `genome-assembly` (`GRCh37`, `GRCh38`) and `gene-nomenclature` (`hgnc-symbols`,
-`ensembl-identifiers`).

@@ -1,6 +1,7 @@
 version: 1
 name: life-sciences
 description: 'sequences checked with Biopython, and terms against ontologies such as the Gene Ontology with pronto'
+kind: domain
 install: {extra: life-sciences, modules: [Bio, pronto]}
 requires: [ontology]
 

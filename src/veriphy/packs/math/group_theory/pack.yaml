@@ -1,6 +1,7 @@
 version: 1
 name: group-theory
 description: 'a finite group''s order, structure and properties, with GAP'
+kind: domain
 install: {extra: group-theory, modules: [sage.all]}
 
 primitives:

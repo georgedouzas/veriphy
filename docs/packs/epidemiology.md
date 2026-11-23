@@ -3,17 +3,9 @@
 The `epidemiology` pack recomputes survival analyses with [lifelines](https://lifelines.readthedocs.io): a Cox
 model's hazard ratio and a Kaplan-Meier median survival time. It builds on [`statistics`](statistics.md).
 
-```console
-$ pip install 'veriphy[epidemiology]'
-```
+## Examples
 
-```yaml
-# veriphy.yaml
-version: 1
-packs: [epidemiology]
-```
-
-## A first session
+### A first session
 
 The example, in
 [`docs/examples/epidemiology/`](https://github.com/georgedouzas/veriphy/tree/main/docs/examples/epidemiology), is a
@@ -41,14 +33,3 @@ check-median-survival trial.csv: differs from the claim
 The data has a row per subject: the time to the event or to censoring, and whether the event happened. The hazard
 ratio is the first covariate's; the record keeps its 95% interval and the subjects and events counted. A median that
 is not reached, because fewer than half had the event, fails rather than being guessed.
-
-## Steps, levels and conventions
-
-| Step | Kind | Does | Grants |
-|---|---|---|---|
-| `check-hazard-ratio <data> <duration> <event> --covariate c … [--claimed v]` | check | refits a Cox model | `recomputed` |
-| `check-median-survival <data> <duration> <event> [--group col=value] [--claimed v]` | check | recomputes a Kaplan-Meier median | `recomputed` |
-
-and the `statistics` steps. The convention `analysis-population` (`intention-to-treat`, `per-protocol`) lets claims
-say which population they analyse. The workflow `check-epidemiology` runs `record-claims`, `check-hazard-ratio` and
-`check-median-survival`.

@@ -63,6 +63,7 @@ SCHEMA: dict[str, object] = {
         'version': {'const': 1},
         'name': {'type': 'string'},
         'description': {'type': 'string'},
+        'kind': {'enum': ['domain', 'cross-domain']},
         'install': {
             'type': 'object',
             'additionalProperties': False,

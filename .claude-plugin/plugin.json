@@ -1,14 +1,27 @@
 {
   "name": "veriphy",
-  "description": "Check the claims of research papers with agents in the loop. Packs bring each field's checks, with its standard libraries: Lean and SageMath for mathematics, the authors' own scripts for statistics, and checks for social science, economics, physics, life sciences and chemistry, plus a claim graph checked by oo-horn. Skills: check (any pack), prove and certify (math), research (ontology), reproduce (statistics).",
+  "description": "Check the claims of research papers with agents in the loop. Packs bring each field's checks, with its standard libraries: Lean and SageMath for mathematics, the authors' own scripts for statistics, and checks for social science, economics, physics, life sciences and chemistry, plus a claim graph checked by oo-horn. Every pack ships a skill named after it, such as statistics or physics; check routes a source's claims to them, and prove, certify, research and reproduce do longer jobs.",
   "version": "0.8.2",
   "author": {
     "name": "Georgios Douzas"
   },
   "skills": [
+    "./src/veriphy/packs/chemistry/agents/skills",
     "./src/veriphy/packs/core/agents/skills",
+    "./src/veriphy/packs/economics/agents/skills",
+    "./src/veriphy/packs/economics/econometrics/agents/skills",
+    "./src/veriphy/packs/life_sciences/agents/skills",
+    "./src/veriphy/packs/life_sciences/genomics/agents/skills",
     "./src/veriphy/packs/math/agents/skills",
+    "./src/veriphy/packs/math/graph_theory/agents/skills",
+    "./src/veriphy/packs/math/group_theory/agents/skills",
+    "./src/veriphy/packs/math/number_theory/agents/skills",
     "./src/veriphy/packs/ontology/agents/skills",
-    "./src/veriphy/packs/statistics/agents/skills"
+    "./src/veriphy/packs/physics/agents/skills",
+    "./src/veriphy/packs/physics/general_relativity/agents/skills",
+    "./src/veriphy/packs/physics/particle_physics/agents/skills",
+    "./src/veriphy/packs/social_science/agents/skills",
+    "./src/veriphy/packs/statistics/agents/skills",
+    "./src/veriphy/packs/statistics/epidemiology/agents/skills"
   ]
 }

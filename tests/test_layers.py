@@ -84,7 +84,9 @@ def test_an_upward_import_is_named(tmp_path: Path, monkeypatch: pytest.MonkeyPat
     package.mkdir(parents=True)
     (package / '_bad.py').write_text('from veriphy.packs.ontology.claims import load_graph\n')
     monkeypatch.setattr(f'{__name__}.SRC', tmp_path)
-    assert violations(tmp_path / 'veriphy') == ['veriphy.steps._bad (layer 1) imports veriphy.packs.ontology.claims (layer 2)']
+    assert violations(tmp_path / 'veriphy') == [
+        'veriphy.steps._bad (layer 1) imports veriphy.packs.ontology.claims (layer 2)',
+    ]
 
 
 def test_the_sage_session_needs_no_command_line_library() -> None:

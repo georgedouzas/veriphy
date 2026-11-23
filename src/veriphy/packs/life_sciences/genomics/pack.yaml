@@ -1,6 +1,7 @@
 version: 1
 name: genomics
 description: 'variant calls and genotypes in VCF files, and read depth in SAM, BAM or CRAM alignments, with pysam'
+kind: domain
 install: {extra: genomics, modules: [pysam]}
 
 levels:

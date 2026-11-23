@@ -6,17 +6,9 @@ recomputes the reliability of its scales with pingouin, and checks that the cons
 trust, educational attainment) are concepts of a recognised thesaurus. It builds on [`statistics`](statistics.md),
 whose steps it brings, and needs neither Lean nor SageMath.
 
-```console
-$ pip install 'veriphy[social-science]'
-```
+## Examples
 
-```yaml
-# veriphy.yaml
-version: 1
-packs: [social-science]
-```
-
-## A first session
+### A first session
 
 The example study, in
 [`docs/examples/social-science/`](https://github.com/georgedouzas/veriphy/tree/main/docs/examples/social-science),
@@ -57,7 +49,7 @@ robustness analysis.py: robust under every variation
 `robust` means the estimate keeps its sign and stays significant at 5% under every variation. Otherwise the result is
 `fragile`, and the record names the variations that break it.
 
-## Scales
+### Scales
 
 The trust index is the mean of three items. The chapter reports its reliability, Cronbach's alpha, as .76:
 
@@ -70,7 +62,7 @@ check-reliability survey.csv: agrees
 
 Reliability is evidence about the measure, not about a claim, so it grants no level.
 
-## Constructs and the thesaurus
+### Constructs and the thesaurus
 
 A claim in the social sciences is about constructs, and two studies can mean different things by the same word. In the
 claim graph, a construct is a `vp:Concept`, linked by `owl:sameAs` to a concept of a thesaurus:
@@ -79,7 +71,8 @@ claim graph, a construct is a `vp:Concept`, linked by `owl:sameAs` to a concept 
 :social-trust a vp:Concept ; owl:sameAs <https://example.org/thesaurus/social-trust> .
 ```
 
-`check-concepts`, which every workspace has, checks that every construct names a concept the thesaurus defines, and
+`check-concepts`, from the `ontology` pack this one builds on, checks that every construct names a concept the thesaurus
+defines, and
 reports the thesaurus's label for each. It reads the constructs from the claim graph, so put the chapter's claims in
 place first:
 
@@ -95,7 +88,7 @@ The thesaurus is any SKOS file: an excerpt of [ELSST](https://elsst.cessda.eu), 
 science data archives, or a project's own. The check is evidence about definitions, not about any claim, so it grants no
 level.
 
-## Measures as conventions
+### Measures as conventions
 
 How a construct is measured is a choice, and the pack treats it as a convention. In the example, one claim measures
 social trust by the mean of three items, another by the first item alone, and a policy claim rests on both:
@@ -125,7 +118,7 @@ $ veriphy layers claims clashes
 The pack also declares two aspects of its own: `identification` (`parallel-trends`, `no-parallel-trends`) and
 `sampling` (`probability-sample`, `convenience-sample`).
 
-## Levels in the claim graph
+### Levels in the claim graph
 
 `--claim` ties a record to a claim of the graph, which gives the claim the record's level:
 
@@ -143,18 +136,3 @@ robust: 1, reproduced: 0, recomputed: 0, none: 2
 ```
 
 Both levels are of the `reproduction` trust class, so every report shows `robust (reproduction)`, never a proof.
-
-## Steps, levels and workflow
-
-| Step | Kind | Does | Grants |
-|---|---|---|---|
-| `reproduce <script> <data> [--sha256 d] [--claimed v] [--claim c]` | check | runs the script on the data in a fresh Python process, and compares its estimate with the claim | `reproduced` |
-| `robustness <script> <data> --variation v … [--sha256 d] [--claim c]` | check | reruns it under each declared variation | `robust` |
-| `check-reliability <data> --item c … [--claimed a]` | evidence | recomputes a scale's Cronbach's alpha | |
-| `check-concepts <thesaurus>` | evidence | checks every construct against the thesaurus | |
-
-`reproduce` and `robustness` come from [`statistics`](statistics.md), which describes the script's contract: the
-example's `analysis.py` fits its model with statsmodels.
-
-The workflow `check-social-science` runs `record-claims`, `check-concepts`, `reproduce` and `robustness` in turn, and the
-`reproduce` skill follows it, with the playbook that `veriphy layers agents path --pack statistics` shows.

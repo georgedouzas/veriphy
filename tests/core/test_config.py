@@ -40,7 +40,9 @@ def test_no_file_selects_the_framework_alone(tmp_path: Path) -> None:
     """Resolve a Lean project without `veriphy.yaml` to the framework pack alone: no pack is a default."""
     resolved = resolve(_workspace(tmp_path))
     assert [p.name for p in resolved.packs] == ['core']
-    assert set(load_steps(tmp_path)) == {'record-claims', 'record-statement'}
+    steps = set(load_steps(tmp_path))
+    assert {'record-claims', 'record-statement'} <= steps
+    assert not {'check', 'validate', 'reproduce'} & steps
     assert not set(resolved.section('tools')) | set(resolved.section('primitives'))
 
 

@@ -45,7 +45,6 @@ def ontology_registry() -> Registry:
     return load_registry({name: packages[name] for name in GRAPH_PACKS})
 
 
-
 def _is_iri_triple(triple: Triple) -> bool:
     """Return whether every term of a triple is an IRI, which is what the reasoner and the checker read."""
     return all(term.startswith('<') for term in triple)

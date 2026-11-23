@@ -1,4 +1,4 @@
-"""Test the research playbook: its commands exist, its Turtle templates load, and both skill copies point at it."""
+"""Test the skills: their commands exist, the research templates load, and the plugin finds every skill."""
 
 import json
 import re
@@ -9,8 +9,8 @@ import pytest
 
 from veriphy.__main__ import LAYERS, LEAN_VERBS
 from veriphy.agents import content_dir
-from veriphy.packs.ontology.claims import COMMANDS, load_graph
 from veriphy.core import BUILTIN_PACKS
+from veriphy.packs.ontology.claims import COMMANDS, load_graph
 from veriphy.steps import load_steps
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -26,18 +26,18 @@ def _all_steps() -> set[str]:
 
 STEPS = _all_steps()
 
+SKILLS = sorted(
+    p for p in (ROOT / 'src' / 'veriphy' / 'packs').glob('**/agents/skills/*/SKILL.md') if '.lake' not in p.parts
+)
 PROMPTS = content_dir('ontology')
 DOCUMENTS = [
-    PROMPTS / 'research.md',
-    *sorted((PROMPTS / 'research').glob('*.md')),
-    PROMPTS / 'skills' / 'research' / 'SKILL.md',
+    *sorted((PROMPTS / 'skills' / 'research').glob('*.md')),
     ROOT / 'docs' / 'overview' / 'user_guide.md',
     ROOT / 'README.md',
-    # every pack's playbook, and the framework's check skill
-    *sorted(p for p in (ROOT / 'src' / 'veriphy' / 'packs').glob('**/agents/*.md') if '.lake' not in p.parts),
-    ROOT / 'src' / 'veriphy' / 'packs' / 'core' / 'agents' / 'skills' / 'check' / 'SKILL.md',
+    # every pack's skills
+    *SKILLS,
 ]
-TEMPLATES = sorted((PROMPTS / 'research').glob('*.md'))
+TEMPLATES = sorted(p for p in (PROMPTS / 'skills' / 'research').glob('*.md') if p.name != 'SKILL.md')
 
 
 @pytest.mark.parametrize('document', DOCUMENTS, ids=lambda p: str(p.relative_to(ROOT)))
@@ -49,7 +49,7 @@ def test_research_documents_name_real_commands(document: Path) -> None:
 
 @pytest.mark.parametrize(
     'document',
-    [*DOCUMENTS, content_dir('math') / 'prove.md'],
+    [*DOCUMENTS, content_dir('math') / 'skills' / 'prove' / 'SKILL.md'],
     ids=lambda p: str(p.relative_to(ROOT)),
 )
 def test_documents_name_real_steps(document: Path) -> None:
@@ -61,7 +61,10 @@ def test_documents_name_real_steps(document: Path) -> None:
     assert set(re.findall(r'(?<![#\w.-])veriphy layers step ([a-z][a-z-]*)', text)) <= {*STEPS, 'list', 'records'}
 
 
-@pytest.mark.parametrize(('pack', 'playbook'), [('math', 'prove.md'), ('ontology', 'research/triage.md')])
+@pytest.mark.parametrize(
+    ('pack', 'playbook'),
+    [('math', 'skills/prove/SKILL.md'), ('ontology', 'skills/research/triage.md')],
+)
 def test_playbooks_run_the_meaning_step(pack: str, playbook: str) -> None:
     """Have the formalization step and the triage run the meaning check, and cite its record."""
     text = (content_dir(pack) / playbook).read_text()
@@ -87,28 +90,28 @@ def test_research_templates_exist() -> None:
     assert [p.stem for p in TEMPLATES] == ['extraction', 'triage']
 
 
-@pytest.mark.parametrize(
-    ('pack', 'skill'),
-    [('math', 'prove'), ('math', 'certify'), ('ontology', 'research'), ('statistics', 'reproduce')],
-)
-def test_each_skill_lives_in_its_pack_and_the_plugin_finds_it(pack: str, skill: str) -> None:
-    """Keep each skill in its pack's agents layer, in a directory the plugin manifest names, reading the playbooks."""
-    skills = ROOT / 'src' / 'veriphy' / 'packs' / pack / 'agents' / 'skills'
+@pytest.mark.parametrize('skill', SKILLS, ids=lambda p: p.parent.name)
+def test_each_skill_has_the_skill_layout_and_the_plugin_finds_it(skill: Path) -> None:
+    """Keep each skill in `agents/skills/<name>/SKILL.md`, with a name and a description, where the plugin looks."""
     manifest = json.loads((ROOT / '.claude-plugin' / 'plugin.json').read_text())
-    assert f'./{skills.relative_to(ROOT)}' in manifest['skills']
-    text = (skills / skill / 'SKILL.md').read_text()
-    assert text.startswith(f'---\nname: {skill}\n')
-    assert f'veriphy layers agents path --pack {pack}' in text
-    assert f'<prompts>/{skill}.md' in text
+    assert f'./{skill.parent.parent.relative_to(ROOT)}' in manifest['skills']
+    text = skill.read_text()
+    assert text.startswith(f'---\nname: {skill.parent.name}\ndescription: ')
+    assert '\n---\n' in text
+    assert '<prompts>' not in text
     assert 'VERIPHY_HOME' not in text
 
 
 def test_the_check_skill_drives_any_pack() -> None:
-    """Ship the generic check skill in the framework pack, listed by the plugin, following workflows and playbooks."""
+    """Ship the generic check skill in the framework pack, listed by the plugin, routing claims to the packs' skills."""
     skills = ROOT / 'src' / 'veriphy' / 'packs' / 'core' / 'agents' / 'skills'
     manifest = json.loads((ROOT / '.claude-plugin' / 'plugin.json').read_text())
     assert f'./{skills.relative_to(ROOT)}' in manifest['skills']
     text = (skills / 'check' / 'SKILL.md').read_text()
     assert text.startswith('---\nname: check\n')
-    for command in ('veriphy pack list', 'veriphy layers workflow next check-<pack>', 'veriphy layers agents show <pack>.md'):
+    for command in (
+        'veriphy pack list',
+        'veriphy layers workflow next check-<pack>',
+        'veriphy layers agents show',
+    ):
         assert command in text

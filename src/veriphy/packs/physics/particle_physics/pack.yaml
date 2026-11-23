@@ -1,6 +1,7 @@
 version: 1
 name: particle-physics
 description: 'flavour observables with flavio, running Wilson coefficients with wilson, and PDG values with particle'
+kind: domain
 install: {extra: particle-physics, modules: [flavio, wilson, particle]}
 
 levels:

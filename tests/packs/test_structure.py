@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from veriphy.core import BUILTIN_PACKS
+from veriphy.core import BUILTIN_PACKS, CROSS_DOMAIN
 from veriphy.core._packs import pack_dir, pack_packages
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -14,6 +14,7 @@ ORDER = (
     'version',
     'name',
     'description',
+    'kind',
     'install',
     'requires',
     'levels',
@@ -44,13 +45,13 @@ def _extras() -> dict[str, list[str]]:
 
 @pytest.mark.parametrize('pack', PACKS)
 def test_every_pack_holds_the_standard_files(pack: str) -> None:
-    """Find the package, its pack.yaml, its primitives, its playbook, its docs page and its examples' claims."""
+    """Find the package, its pack.yaml, its primitives, its skill, its docs page and its examples' claims."""
     directory = pack_dir(pack_packages()[pack])
     expected = [
         directory / '__init__.py',
         directory / 'pack.yaml',
         directory / 'primitives' / '__init__.py',
-        directory / 'agents' / f'{pack}.md',
+        directory / 'agents' / 'skills' / pack / 'SKILL.md',
         ROOT / 'docs' / 'packs' / f'{pack.replace("-", "_")}.md',
         ROOT / 'docs' / 'examples' / pack / 'claims.md',
     ]
@@ -59,11 +60,12 @@ def test_every_pack_holds_the_standard_files(pack: str) -> None:
 
 @pytest.mark.parametrize('pack', PACKS)
 def test_every_pack_file_keeps_the_standard_order(pack: str) -> None:
-    """Hold the top-level keys in the standard order, with a one-line description and an install."""
+    """Hold the top-level keys in the standard order, with a one-line description, a kind and an install."""
     declared = _declared(pack)
     keys = list(declared)
     assert keys == [key for key in ORDER if key in keys]
-    assert {'description', 'install'} <= set(keys)
+    assert {'description', 'kind', 'install'} <= set(keys)
+    assert declared['kind'] == ('cross-domain' if pack in CROSS_DOMAIN else 'domain')
     assert '\n' not in str(declared['description'])
 
 

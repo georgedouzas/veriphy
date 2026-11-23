@@ -1,6 +1,7 @@
 version: 1
 name: epidemiology
 description: 'hazard ratios and median survival recomputed with lifelines'
+kind: domain
 install: {extra: epidemiology, modules: [lifelines]}
 
 conventions:

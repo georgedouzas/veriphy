@@ -35,7 +35,7 @@ $ veriphy layers step reproduce analysis.py survey.csv --claimed 0.127 --claim t
 reproduce analysis.py: agrees
   found 0.126513, the claim says 0.127 (tolerance 0.0005)
   level: reproduced (reproduction)
-  record: .veriphy/runs/reproduce/3ac5….json
+  record: .veriphy/runs/reproduce/….json
 ```
 
 The script gives 0.126513, which rounds to 0.127, so the claim agrees with the data. A check like this is called a
@@ -60,10 +60,10 @@ $ veriphy layers step reproduce analysis.py survey.csv --claimed 0.127 --claim t
 reproduce analysis.py: agrees
   found 0.126513, the claim says 0.127 (tolerance 0.0005)
   level: reproduced (reproduction)
-  record: .veriphy/runs/reproduce/3ac5….json, replayed: its inputs did not change
+  record: .veriphy/runs/reproduce/….json, replayed: its inputs did not change
 $ veriphy layers step records
-reproduce  agrees   3ac5…
-reproduce  differs  d303…
+reproduce  agrees   …
+reproduce  differs  …
 ```
 
 If the script or the data change, the step runs again.
@@ -97,7 +97,8 @@ check-statistics on analysis.py: next is record-claims, an agent step: record th
 
 ## The claim graph checks how claims fit together
 
-A paper's claims rest on each other. The *claim graph* holds them, finds the weakest link under each claim, and
+A paper's claims rest on each other. The *claim graph*, from the `ontology` pack that `social-science` builds on,
+holds them, finds the weakest link under each claim, and
 reports claims that rest on incompatible assumptions. The example comes with the chapter's claims, as an agent
 extracted them:
 

@@ -30,11 +30,12 @@ A shipped pack's `pack.yaml` SHALL hold its top-level keys in this order, each p
 
 ### Requirement: Check workflow
 Every shipped pack SHALL declare at least one workflow, and one of them SHALL be named `check-<pack>`. It SHALL start
-with `record-claims` and then run the pack's own check steps.
+with the agent step that records what the agent wrote, `record-claims` or, for `math`, `record-statement`, and then run
+the pack's own check steps.
 
 #### Scenario: Chemistry
 - **WHEN** a workspace lists `packs: [chemistry]`
-- **THEN** `veriphy layers workflow list` lists `check-chemistry` with `record-claims, check-molecule, check-reaction`
+- **THEN** `veriphy layers workflow list` lists `check-chemistry` with `record-claims, check-molecule`
 
 ### Requirement: Generic check skill
 The framework pack SHALL ship a `check` skill. It SHALL check the claims of a source in any workspace:

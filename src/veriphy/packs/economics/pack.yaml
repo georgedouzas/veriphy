@@ -1,6 +1,7 @@
 version: 1
 name: economics
 description: 'statistics of a paper''s tables recomputed from its data with pandas'
+kind: domain
 install: {extra: economics, modules: [pandas]}
 requires: [statistics]
 

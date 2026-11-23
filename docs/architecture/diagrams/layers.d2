@@ -10,7 +10,8 @@ grid: "" {
 
   agents: "4 · Agents: write artifacts, follow workflows · veriphy layers agents" {
     class: open
-    grid-columns: 4
+    grid-columns: 5
+    check
     prove
     certify
     research
@@ -30,12 +31,12 @@ grid: "" {
   claims: "2 · Claims: what the records establish · veriphy layers claims" {
     class: deterministic
     grid-columns: 4
-    graph: "claim graph"
+    list: "claims list\nlevel by claim"
     levels: "levels\none order"
     grant: "grant rule\nby trust class"
-    report
+    graph: "claim graph\nontology pack" {class: open}
   }
-  x2: "a pack adds\nlevels · conventions" {class: open; shape: page}
+  x2: "a pack adds\nlevels · conventions · commands" {class: open; shape: page}
 
   stepper: "1 · Steps: hashed inputs, a replayable record · veriphy layers step" {
     class: deterministic
@@ -52,19 +53,20 @@ grid: "" {
     grid-columns: 5
     lean: "lean.check\nkernel"
     sage: "sage.sample\noracle"
-    oohorn: "horn.check\nchecker"
+    oohorn: "horn.check\nchecker · ontology"
     r: "analysis.run\nreproduction"
     more: "…\nany pack" {class: open}
   }
   x0: "a pack adds\nprimitives · tools" {class: open; shape: page}
 
-  packs: "Packs, one per field or subfield, chosen in veriphy.yaml" {
+  packs: "Packs, one per field or subfield, chosen in veriphy.yaml, none by default" {
     class: open
-    grid-columns: 3
+    grid-columns: 4
+    ontology: "ontology\nclaim graph · oo-horn"
     math: "math\nLean · SageMath · recipes"
     social: "statistics · physics · life-sciences …\nfield packs, each with its libraries"
     more: "particle-physics · genomics · …\nsubfield packs · your own" {class: open}
   }
-  config: "veriphy.yaml\nselects packs, overrides any key\nveriphy config · veriphy pack" {shape: page}
+  config: "veriphy.yaml\nselects packs, overrides any key\neach pack installs with its extra" {shape: page}
 }
 

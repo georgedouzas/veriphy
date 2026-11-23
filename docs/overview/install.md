@@ -1,10 +1,11 @@
 # Installation
 
-Veriphy needs Python 3.11 or later.
+Veriphy needs Python 3.11 or later. Veriphy itself is small: it depends on click, jsonschema and PyYAML. Each field's
+checks come as a *pack*, and each pack's libraries come with an extra of the same name.
 
 ## A field's checks
 
-Each pack's libraries install with an extra of the same name:
+Install the extra of each pack you need:
 
 ```sh
 pip install 'veriphy[statistics]'
@@ -12,49 +13,53 @@ pip install 'veriphy[statistics]'
 
 | Extra | Installs | For |
 |---|---|---|
+| `ontology` | rdflib, pySHACL, pyoxigraph | the claim graph: what claims rest on, conventions, clashes |
+| `math` | passagemath (SageMath, with PARI and GAP) | proofs in Lean, sampling statements |
+| `number-theory`, `group-theory`, `graph-theory` | `math` | factorizations and class numbers; finite groups; graph invariants |
 | `statistics` | pandas, SciPy, statsmodels | rerunning analyses, checking p-values and means |
-| `social-science` | `statistics`, pingouin | the reliability of scales |
+| `social-science` | `statistics`, `ontology`, pingouin | the reliability of scales, constructs against a thesaurus |
 | `economics` | `statistics` | statistics of published tables |
 | `econometrics` | `economics`, linearmodels | OLS, IV and panel regressions |
 | `epidemiology` | `statistics`, lifelines | hazard ratios and median survival |
 | `physics` | pint, SciPy | units and physical constants |
 | `particle-physics` | `physics`, flavio, wilson, particle | flavour predictions, Wilson coefficients, PDG values |
 | `general-relativity` | `physics`, EinsteinPy, SymPy | the curvature of a metric |
-| `life-sciences` | Biopython, pronto | sequences and ontology terms |
+| `life-sciences` | `ontology`, Biopython, pronto | sequences and ontology terms |
 | `genomics` | `life-sciences`, pysam | variant calls and read depth |
 | `chemistry` | RDKit | molecules and reactions |
-| `all` | every extra above | |
+| `all` | every extra above but `math` and its subfields | |
 
-A pack whose libraries are missing still loads. `veriphy layers primitive list` shows what can't run.
+`all` leaves out `math`, because passagemath would shadow a SageMath distribution you may have installed Veriphy into.
+Add it when you want it: `pip install 'veriphy[all,math]'`.
+
+Then select the packs in your workspace's `veriphy.yaml`. No pack is selected by default:
+
+```yaml
+version: 1
+packs: [statistics]
+```
+
+A workspace can't select a pack whose libraries are missing. Every command then says which extra to install:
+
+```text
+error: the pack 'chemistry' needs rdkit: pip install 'veriphy[chemistry]'
+```
 
 ## Mathematics
 
-The `math` pack, and its subfields `number-theory`, `group-theory` and `graph-theory`, need
-[SageMath](https://doc.sagemath.org/html/en/installation/) 10 and [elan](https://leanprover-community.github.io/get_started.html)
-for Lean. Install Veriphy into Sage's Python:
+`pip install 'veriphy[math]'` installs SageMath as [passagemath](https://github.com/passagemath/passagemath), so a plain
+virtual environment is enough. It also installs `veriphy-sage`, which runs Veriphy's Sage session in that environment.
+The `math` pack also needs Lean, from [elan](https://leanprover-community.github.io/get_started.html), and a Lean
+project that requires Veriphy's Lean library. The [math guide](../packs/math_guide.md#setting-up-lean) explains both.
 
-```sh
-sage -pip install veriphy
-```
-
-Then require Veriphy's Lean library in your Lean project's `lakefile.toml`:
-
-```toml
-[[require]]
-name = "veriphy"
-git = "https://github.com/georgedouzas/veriphy"
-rev = "0.8.2"
-subDir = "src/veriphy/packs/math/lean"
-```
-
-Run `lake update && lake exe cache get && lake build`, and add `import Veriphy` to your Lean files.
+In a SageMath distribution instead, install Veriphy into Sage's own Python with `sage -pip install veriphy`.
 
 ## The claim graph's checker
 
-The claim graph uses a checker, `oo-horn`, from [Open Ontologies](https://github.com/fabio-rovai/open-ontologies).
-The first command that needs it fetches it and caches it in `~/.cache/veriphy/open-ontologies/`. On Linux x86_64 it
-downloads a prebuilt binary. Elsewhere it builds it with Lean once, which takes a few minutes. To do this ahead of
-time:
+The `ontology` pack's reasoning is checked by `oo-horn`, from
+[Open Ontologies](https://github.com/fabio-rovai/open-ontologies). The first command that needs it fetches it and
+caches it in `~/.cache/veriphy/open-ontologies/`. On Linux x86_64 it downloads a prebuilt binary. Elsewhere it builds it
+with Lean once, which takes a few minutes. To do this ahead of time, in a workspace that selects `ontology`:
 
 ```sh
 veriphy layers claims checker build
@@ -64,8 +69,8 @@ Set `VERIPHY_GRAPH_SETUP=off` to stop Veriphy from fetching anything, for exampl
 
 ## Claude Code
 
-The Veriphy plugin adds the skills `/veriphy:prove`, `/veriphy:research` and `/veriphy:reproduce`, which run the
-commands for you:
+The Veriphy plugin adds the skills `/veriphy:check`, `/veriphy:reproduce`, `/veriphy:prove`, `/veriphy:certify` and
+`/veriphy:research`. The [agents and skills](skills.md) page explains them:
 
 ```sh
 claude plugin marketplace add https://github.com/georgedouzas/veriphy

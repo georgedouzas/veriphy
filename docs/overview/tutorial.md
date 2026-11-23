@@ -41,13 +41,14 @@ of one field. Here you need the `social-science` pack:
 ```console
 $ printf 'version: 1\npacks: [social-science]\n' > veriphy.yaml
 $ veriphy pack list
-core            …/packs/core
-statistics      …/packs/statistics
-social-science  …/packs/social_science  statistics
+core            the framework every workspace has: the level none, and the steps that record what agents write
+statistics      an analysis rerun from its own script and data, its robustness, and reported p-values and means, with pandas, SciPy and statsmodels
+ontology        a source's claims as a graph, with what each rests on, the conventions it assumes, and reasoning checked by oo-horn
+social-science  a study's scales and constructs: their reliability with pingouin, and their concepts against a thesaurus
 ```
 
-`social-science` builds on `statistics`, so both are in use. `core` is always there: it holds the commands every field
-shares.
+`social-science` builds on `statistics` and `ontology`, so all three are in use. `core` is always there: it is the
+framework every workspace has. Each pack's line says what it checks.
 
 `veriphy help` lists what you can run here:
 
@@ -56,7 +57,7 @@ $ veriphy help
 Layers (veriphy layers <layer> …):
   primitive          layer 0: list, describe or run a primitive, with no record
   step               layer 1: run a step and record it, list the steps and records
-  claims             layer 2: the research claim graph: validate, reason, slice, …
+  claims             layer 2: the claims the records name, and the claim graph
   workflow           layer 3: the workflows, and a target's next steps
   agents             layer 4: the playbooks, recipes and templates agents follow
 
@@ -73,7 +74,7 @@ you would use them: steps first.
 
 ```console
 $ veriphy config check
-config: 3 packs, no problems
+config: 4 packs, no problems
 $ veriphy config show
 {
   "config": {
@@ -91,7 +92,7 @@ $ veriphy layers step reproduce analysis.py survey.csv --claimed 0.127 --claim t
 reproduce analysis.py: agrees
   found 0.126513, the claim says 0.127 (tolerance 0.0005)
   level: reproduced (reproduction)
-  record: .veriphy/runs/reproduce/3ac5….json
+  record: .veriphy/runs/reproduce/….json
 ```
 
 The script finds 0.126513, which rounds to the reported 0.127, so the claim *agrees*. The claim now has the *level*
@@ -105,7 +106,7 @@ $ veriphy layers step reproduce analysis.py survey.csv --claimed 0.127 --claim t
 reproduce analysis.py: agrees
   found 0.126513, the claim says 0.127 (tolerance 0.0005)
   level: reproduced (reproduction)
-  record: .veriphy/runs/reproduce/3ac5….json, replayed: its inputs did not change
+  record: .veriphy/runs/reproduce/….json, replayed: its inputs did not change
 ```
 
 Change the script or the data and the step runs again. `--rerun` runs it anyway.
@@ -133,7 +134,13 @@ robustness analysis.py: robust under every variation
   record: .veriphy/runs/robustness/….json
 ```
 
-`robust` is above `reproduced`, so claim 1 now stands at `robust`.
+`robust` is above `reproduced`, so claim 1 now stands at `robust`. `claims list` shows each claim the records name,
+with its highest level and its number of records:
+
+```console
+$ veriphy layers claims list
+trust-education  robust (reproduction)  2
+```
 
 ### Checks on reported statistics
 
@@ -148,7 +155,8 @@ check-reliability survey.csv: differs from the claim
 ```
 
 The data gives 0.756, not 0.81. The study reports *t*(28) = 2.20, *p* = .036, and a mean answer of 3.48 from 25
-people. `check-p-value` recomputes the p-value from the test statistic, and `check-mean` checks that the mean is possible
+people. `check-p-value` recomputes the p-value from the test statistic, and `check-mean` checks that the mean is
+possible
 for whole-number answers:
 
 ```console
@@ -171,40 +179,28 @@ evidence about how a paper reports its numbers, not about its claims.
 
 ```console
 $ veriphy layers step list
-appendix  derived  core  write the verification appendix of a source: each claim with its level and what caps it
+appendix        derived   ontology        write the verification appendix of a source: each claim with its level and what caps it
 …
-validate  evidence  core  check that the extracted claims are complete, against the shapes
+validate        evidence  ontology        check that the extracted claims are complete, against the shapes
 ```
 
 There are four kinds. A *check* accepts or refuses and can grant a level. An *evidence* step reports without granting
 one. A *derived* step computes from other results. An *agent* step records a file an agent wrote.
 
-`step records` lists the records, and shows one when you give the start of its name:
+`step records` lists the records, each with its step, its result and its name. `--step` keeps one step's:
 
 ```console
 $ veriphy layers step records
-check-mean         differs  c841…
-check-p-value      agrees   c846…
-check-reliability  differs  5181…
-reproduce          agrees   3ac5…
-reproduce          differs  d303…
-robustness         robust   ffc2…
-$ veriphy layers step records 3ac5
-{
-  "config": "…",
-  "digest": "3ac5…",
-  "inputs": {
-    "claim": "trust-education",
-    "claimed": 0.127,
-…
-  "status": "agrees",
-  "step": "reproduce",
-  "tools": {
-    "python": "…",
-    "veriphy": "…"
-  }
-}
+check-mean         differs  …
+check-p-value      agrees   …
+check-reliability  differs  …
+reproduce          …
+robustness         robust   …
+$ veriphy layers step records --step robustness
+robustness  robust  …
 ```
+
+Give the start of a record's name, as `veriphy layers step records 71c8`, to print the record itself.
 
 A record holds the inputs, the tools and their versions, the result and the level. Its name is a digest of the
 inputs' contents, which is how Veriphy knows when to replay it. Records live in `.veriphy/runs/`. They can be deleted:
@@ -261,20 +257,23 @@ can stop and resume at any time:
 
 ```console
 $ veriphy layers workflow list
-check-social-science         record-claims, check-concepts, reproduce, robustness
-check-statistics  record-claims, reproduce, robustness
+check-ontology        record-claims, validate, check-concepts, reason
+check-social-science  record-claims, check-concepts, reproduce, robustness
+check-statistics      record-claims, reproduce, robustness
+verify-paper          record-claims, validate, reason, appendix
 ```
 
-Start `check-statistics` on the script. Its first step belongs to an agent: write down the claims, then record who
-wrote them.
+Each pack has a workflow named `check-<pack>`. A workflow runs on one claim, named by a short label. Start
+`check-statistics` on claim 1. Its first step belongs to an agent: write the claim down, then record who wrote it.
+`claims.md` already holds the chapter's claims:
 
 ```console
-$ veriphy layers workflow next check-statistics analysis.py
-check-statistics on analysis.py: next is record-claims, an agent step: record the file holding the claims an agent extracted from a source, with their author
+$ veriphy layers workflow next check-statistics trust-education
+check-statistics on trust-education: next is record-claims, an agent step: record the file holding the claims an agent extracted from a source, with their author
   write the file, then record it:
-  veriphy layers step record-claims analysis.py --by <your name>
-$ veriphy layers step record-claims analysis.py --by alice
-record-claims analysis.py: recorded
+  veriphy layers step record-claims <file> --claim trust-education --by <your name>
+$ veriphy layers step record-claims claims.md --claim trust-education --by alice
+record-claims claims.md: recorded
   written by alice
   record: .veriphy/runs/record-claims/….json
 ```
@@ -291,20 +290,21 @@ record-statement claim.json: recorded
 `workflow run` runs every following step that needs no agent, and stops at the end or at the next agent step:
 
 ```console
-$ veriphy layers workflow run check-statistics analysis.py --data survey.csv --claimed 0.127 --claim trust-education --variation "trust_index ~ education_years + age"
+$ veriphy layers workflow run check-statistics trust-education --script analysis.py --data survey.csv --claimed 0.127 --variation "trust_index ~ education_years + age"
 reproduce analysis.py: agrees
 …
 robustness analysis.py: robust under every variation
 …
-check-statistics on analysis.py: done
+check-statistics on trust-education: done
 ```
 
-The same records always give the same next step, so two agents working from them take the same path.
+Each step's inputs are given by name, and every step gets the claim as `--claim`. The same records always give the
+same next step, so two agents working from them take the same path.
 
 ## 5. Check how the claims fit together
 
 Steps check one claim at a time. Claim 3, "expanding schooling would raise social trust", rests on claims 1 and 2, and
-they measure trust in two different ways. The *claim graph* finds problems like this.
+they measure trust in two different ways. The *claim graph*, which the `ontology` pack adds, finds problems like this.
 
 The claims go in `.veriphy/graph/sources/`. A file whose name ends in `.agent.ttl` holds what an agent extracted, and
 one ending in `.human.ttl` what a person confirmed. Open `chapter3.agent.ttl` to see the format. Move it into place,
@@ -462,8 +462,9 @@ checker: …/oo-horn…
 
 ## 6. Hand the work to an agent
 
-A pack ships *playbooks*: instructions an agent follows to do the field's work. `agents path` says where a pack's are,
-`agents list` names them, and `agents show` prints one:
+Every pack ships a *playbook* named after it: the instructions an agent follows to check the pack's claims. Some packs
+also ship *skills*, which run a whole job in Claude Code. `agents path` says where a pack's files are, `agents list`
+names them, and `agents show` prints one:
 
 ```console
 $ veriphy layers agents path --pack statistics
@@ -471,14 +472,16 @@ $ veriphy layers agents path --pack statistics
 $ veriphy layers agents list --pack statistics
 reproduce.md
 skills/reproduce/SKILL.md
-$ veriphy layers agents show reproduce --pack statistics
-# Reproduce an analysis
+statistics.md
+$ veriphy layers agents show statistics.md
+# Check statistics claims
 …
 ```
 
-In Claude Code, the `/veriphy:reproduce` skill follows this playbook: it runs `workflow next`, does the agent's steps,
-and lets `workflow run` do the rest. `agents copy` copies a template into the workspace. Only the `math` pack has
-templates, so it appears on the [math page](../packs/math.md).
+In Claude Code, the `/veriphy:check` skill follows a pack's playbook for any claim: it runs `workflow next`, does the
+agent's steps, and lets `workflow run` do the rest. The [agents and skills page](skills.md) shows it at work. `agents
+copy` copies
+a template into the workspace. Only the `math` pack has templates, so the [math guide](../packs/math_guide.md) shows it.
 
 ## 7. From Python
 
@@ -497,7 +500,8 @@ agrees
 | steps | `step <name>`, `step list`, `step records` |
 | primitives | `primitive list`, `primitive describe`, `primitive run` |
 | workflows | `workflow list`, `workflow next`, `workflow run` |
-| claim graph | `validate`, `check-concepts`, `reason`, `appendix`, and `claims excludes`, `clashes`, `levels`, `impact`, `slice`, `confirm`, `plan`, `recheck`, `vocabulary`, `axioms`, `checker` |
+| claims | `claims list` |
+| claim graph (the `ontology` pack) | `validate`, `check-concepts`, `reason`, `appendix`, and `claims excludes`, `clashes`, `levels`, `impact`, `slice`, `confirm`, `plan`, `recheck`, `vocabulary`, `axioms`, `checker` |
 | agents | `agents path`, `agents list`, `agents show` |
 
 The [user guide](user_guide.md) explains each idea in more depth, and the [command reference](commands.md) lists

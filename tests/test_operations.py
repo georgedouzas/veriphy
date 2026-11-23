@@ -60,7 +60,7 @@ def test_programs_run_through_veriphy(tmp_path: Path, capsys: pytest.CaptureFixt
     """Run a program's subcommand as `veriphy layers agents …`, over the workspace's packs."""
     (tmp_path / 'veriphy.yaml').write_text('version: 1\npacks: [math]\n')
     main(['--root', str(tmp_path), 'layers', 'agents', 'list'])
-    assert 'math\tprove.md' in capsys.readouterr().out
+    assert 'math\tskills/prove/SKILL.md' in capsys.readouterr().out
 
 
 def test_one_click_group(tmp_path: Path) -> None:

@@ -10,7 +10,11 @@ from veriphy.steps._runner import Argument, Params, Prepared, Step
 
 LAYERS = ('primitives', 'steps', 'claims', 'workflows', 'agents')
 CLAIM = 'claim'
-CLAIM_ARGUMENT = Argument(CLAIM, 'the claim this check is about: its level and its workflows follow the record', option=True)
+CLAIM_ARGUMENT = Argument(
+    CLAIM,
+    'the claim this check is about: its level and its workflows follow the record',
+    option=True,
+)
 _STEPS: dict[str, Step] = {}
 # the pack that registered each step; a step of no pack is always available
 _OWNERS: dict[str, str] = {}

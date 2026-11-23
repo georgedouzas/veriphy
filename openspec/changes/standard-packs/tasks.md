@@ -1,32 +1,32 @@
 ## 1. Core
 
-- [ ] 1.1 No default pack: `DEFAULT`, `DEFAULT_PACKS`, `installed()`, and the docstrings that name `math`
-- [ ] 1.2 The install gate in `_find_pack`; `description` and `install` in the pack schema; `pack list` shows the description
-- [ ] 1.3 Layer mounts: `layer:` in `commands`, the `LayerGroup` wrapper, and the `config check` clash
-- [ ] 1.4 The core `claims list` command
-- [ ] 1.5 `agents list/show/copy` search the workspace's packs; `path` requires `--pack`
+- [x] 1.1 No default pack: `DEFAULT`, `DEFAULT_PACKS`, `installed()`, and the docstrings that name `math`
+- [x] 1.2 The install gate in `_find_pack`; `description` and `install` in the pack schema; `pack list` shows the description
+- [x] 1.3 Layer mounts: `layer:` in `commands`, the `LayerGroup` wrapper, and the `config check` clash
+- [x] 1.4 The core `claims list` command
+- [x] 1.5 `agents list/show/copy` search the workspace's packs; `path` requires `--pack`
 
 ## 2. Ontology pack
 
-- [ ] 2.1 Move `veriphy/claims` (graph) and `veriphy/primitives/graph` into `veriphy/packs/ontology`
-- [ ] 2.2 Move `check-concepts`, `validate`, `reason` and `appendix`, the `verify-paper` workflow and the `research` skill
-- [ ] 2.3 The `ontology` extra; the core depends on click, jsonschema and PyYAML alone
-- [ ] 2.4 `social-science` and `life-sciences` require `ontology`
+- [x] 2.1 Move `veriphy/claims` (graph) and `veriphy/primitives/graph` into `veriphy/packs/ontology`
+- [x] 2.2 Move `check-concepts`, `validate`, `reason` and `appendix`, the `verify-paper` workflow and the `research` skill
+- [x] 2.3 The `ontology` extra; the core depends on click, jsonschema and PyYAML alone
+- [x] 2.4 `social-science` and `life-sciences` require `ontology`
 
 ## 3. Math through passagemath
 
-- [ ] 3.1 The `math` extra, the `veriphy-sage` script, and the `sage` tool's command
-- [ ] 3.2 The Lean bridge tries `VERIPHY_SAGE_CMD`, `veriphy-sage`, then `sage -python`
-- [ ] 3.3 nox and CI install every extra but `math` in the Sage venv; `all` excludes `math`
+- [x] 3.1 The `math` extra, the `veriphy-sage` script, and the `sage` tool's command
+- [x] 3.2 The Lean bridge tries `VERIPHY_SAGE_CMD`, `veriphy-sage`, then `sage -python`
+- [x] 3.3 nox and CI install every extra but `math` in the Sage venv; `all` excludes `math`
 
 ## 4. Standard packs
 
-- [ ] 4.1 Every `pack.yaml`: the key order, `description`, `install`
-- [ ] 4.2 A `check-<pack>` workflow in every pack
-- [ ] 4.3 A playbook `agents/<pack>.md` in every pack
-- [ ] 4.4 An examples directory for every pack (math, physics, chemistry, the math subfields, particle physics, general relativity, ontology)
-- [ ] 4.5 The generic `check` skill; the plugin lists every pack's skills
-- [ ] 4.6 `tests/packs/test_structure.py`
+- [x] 4.1 Every `pack.yaml`: the key order, `description`, `install`
+- [x] 4.2 A `check-<pack>` workflow in every pack
+- [x] 4.3 A playbook `agents/<pack>.md` in every pack
+- [x] 4.4 An examples directory for every pack (math, physics, chemistry, the math subfields, particle physics, general relativity, ontology)
+- [x] 4.5 The generic `check` skill; the plugin lists every pack's skills
+- [x] 4.6 `tests/packs/test_structure.py`
 
 ## 5. Docs
 

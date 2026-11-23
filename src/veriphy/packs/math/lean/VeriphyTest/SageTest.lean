@@ -77,7 +77,7 @@ return found(instances)"
 error: Sage session error: test: AssertionError: fill in PROOF (and CASES, unless the default instances fit the binders) in a copy
 -/
 #guard_msgs (warning, error, drop info) in
-#veriphy test SageTestTest.addZero "../agents/recipes/templates/test_fallback.sage"
+#veriphy test SageTestTest.addZero "../agents/skills/certify/recipes/templates/test_fallback.sage"
 
 -- the levels the runs recorded
 /--

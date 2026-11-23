@@ -1,6 +1,7 @@
 version: 1
 name: statistics
 description: 'an analysis rerun from its own script and data, its robustness, and reported p-values and means, with pandas, SciPy and statsmodels'
+kind: domain
 install: {extra: statistics, modules: [pandas, scipy, statsmodels]}
 
 levels:

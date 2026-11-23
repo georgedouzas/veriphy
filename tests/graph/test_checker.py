@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 
+from veriphy.core import CheckerError, ReasonerMissingError
 from veriphy.packs.ontology.claims import (
     Release,
     build_checker,
@@ -18,7 +19,6 @@ from veriphy.packs.ontology.claims import (
     load_graph,
     reason,
 )
-from veriphy.core import CheckerError, ReasonerMissingError
 
 
 def _environ(tmp_path: Path, **extra: str) -> dict[str, str]:

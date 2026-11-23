@@ -6,17 +6,9 @@ statistics are consistent with each other: a p-value with its test statistic, a 
 pandas, SciPy and statsmodels, and is the base of the `social-science`, `economics`, `econometrics` and `epidemiology`
 packs.
 
-```console
-$ pip install 'veriphy[statistics]'
-```
+## Examples
 
-```yaml
-# veriphy.yaml
-version: 1
-packs: [statistics]
-```
-
-## Reported statistics
+### Reported statistics
 
 A paper reports *t*(28) = 2.20, *p* = .036. `check-p-value` recomputes the p-value from the statistic with SciPy, at
 the statistic as reported and at the ends of its rounding, as statcheck does:
@@ -44,7 +36,7 @@ check-mean 5.19: differs from the claim
 
 Both are evidence about a paper's reporting, not about its claims, so they grant no level.
 
-## Reproducing an analysis
+### Reproducing an analysis
 
 `reproduce` runs the authors' script on their data in a fresh Python process and compares its estimate with the
 claim; `robustness` reruns it under each declared variation. The [`social-science`](social_science.md) page walks
@@ -53,18 +45,3 @@ through both on an example study.
 The script defines `run(data, inputs)`. `data` is the CSV, read by `pandas.read_csv`. `inputs['variation']` is the
 model to fit instead of the published one, empty for the published one. The script returns
 `{'estimate': …, 'se': …}`. Python's and NumPy's random generators are seeded (`--seed`, 0 by default) before it runs.
-
-## Steps, levels and workflow
-
-| Step | Kind | Does | Grants |
-|---|---|---|---|
-| `reproduce <script> <data> [--sha256 d] [--claimed v]` | check | runs the script on the data, and compares its estimate with the claim | `reproduced` |
-| `robustness <script> <data> --variation v …` | check | reruns it under each declared variation | `robust` |
-| `check-p-value <test> <statistic> <claimed> [--df d] [--tails 1]` | evidence | recomputes a p-value from its statistic | |
-| `check-mean <mean> <n> [--items k]` | evidence | applies the GRIM test | |
-
-The levels are `recomputed` < `reproduced` < `robust`, all of the `reproduction` trust class. `recomputed` is
-granted by the packs built on this one, when they recompute a single statistic from published data. The pack's
-conventions are `identification` (`parallel-trends`, `no-parallel-trends`) and `sidedness` (`two-sided-test`,
-`one-sided-test`). The workflow `check-statistics` runs `record-claims`, `reproduce` and `robustness`, and the
-`reproduce` skill follows it.

@@ -120,7 +120,7 @@ import, and each pack adds its helpers under it (`veriphy.script.algebra`, `veri
 |---|---|---|---|---|
 | 4. Agents | playbooks and skills | they act only through the layers below | `/prove`, `/research` | playbooks, skills |
 | 3. Workflows | step sequences with transitions, as data | the same records give the same next step | `veriphy layers workflow next`, `veriphy layers workflow run` | workflows |
-| 2. Claims | the claim graph, levels, trust, conventions, reports | they are functions of the records | `veriphy layers claims` | levels, conventions |
+| 2. Claims | each claim's level from its records; with the `ontology` pack, the claim graph, conventions and reports | they are functions of the records | `veriphy layers claims` | levels, conventions, mounted commands |
 | 1. Steps | a primitive with declared inputs and a record | inputs are hashed and outputs recorded | `veriphy layers step <verb>` | steps, digest scopes |
 | 0. Primitives | typed, pinned operations on tools | same input and seed, same output | `veriphy layers primitive run`, `#veriphy` | tools, primitives |
 
@@ -306,30 +306,33 @@ A pack brings one field: a directory with a `pack.yaml`, plus its schemas, playb
 module when it needs any. A name in `packs` is a shipped pack or an installed one (the `veriphy.packs` entry point), and
 a path is a local directory. A pack lists the packs it builds on, and they are loaded first.
 
-Veriphy's own entries (the record store, the claim graph, `oo-horn`, `shacl.validate`, the level `none`, the agent
-steps, `validate`, `reason` and `appendix`) are declared by a framework pack that every workspace has and none chooses.
+Veriphy's own entries (the record store, `claims list`, the level `none`, the agent steps and the `check` skill) are
+declared by a framework pack that every workspace has and none chooses. Every other entry comes from a pack the
+workspace selects, and no pack is a default. A pack's `install` names the modules it needs, and a workspace can't
+select a pack whose modules are missing.
 
 | Pack | Field | Adds |
 |---|---|---|
-| `math` | mathematics in Lean | Lean (`lean.check`, `lean.serialize`, `lean.levels`, the `lean-imports` scope), SageMath, its script helpers, the recipes, the translation tables, `check`, `levels`, `sample`, `certify`, `record-proof`, the four levels from `oracle-test` to `certificate`, `check-math`, `verify-paper`, the `prove`, `certify` and `research` skills |
+| `ontology` | a source's claims as a graph | the claim graph, its reasoner, `oo-horn` (`horn.check`), `shacl.validate`, `validate`, `reason`, `appendix`, `check-concepts`, `check-ontology`, `verify-paper`, the `research` skill, and the claims commands it mounts under `veriphy layers claims` |
+| `math` | mathematics in Lean | Lean (`lean.check`, `lean.serialize`, `lean.levels`, the `lean-imports` scope), SageMath, its script helpers, the recipes, the translation tables, `check`, `levels`, `sample`, `certify`, `record-proof`, the four levels from `oracle-test` to `certificate`, `check-math`, the `prove` and `certify` skills |
 | `statistics` | analyses of data | the authors' Python analysis as a tool, `reproduce`, `robustness`, `check-p-value`, `check-mean` (SciPy), `recomputed` < `reproduced` < `robust`, `check-statistics`, the `reproduce` skill |
-| `social-science` | surveys and studies | `check-reliability` (pingouin), the `sampling` convention, `check-social-science`; requires `statistics` |
+| `social-science` | surveys and studies | `check-reliability` (pingouin), the `sampling` convention, `check-social-science`; requires `statistics` and `ontology` |
 | `economics` | economic tables | `recompute` (pandas), the `price-basis` and `seasonal-adjustment` conventions; requires `statistics` |
 | `physics` | formulas and constants | `check-units` (pint), `check-constant` (SciPy's CODATA), `dimensionally-consistent` |
-| `life-sciences` | sequences and terms | `check-sequence` (Biopython), OBO ontologies for `check-concepts` (pronto), `sequence-checked` |
+| `life-sciences` | sequences and terms | `check-sequence` (Biopython), OBO ontologies for `check-concepts` (pronto), `sequence-checked`; requires `ontology` |
 | `chemistry` | molecules and reactions | `check-molecule`, `check-reaction` (RDKit), `structure-checked` |
 | `number-theory`, `group-theory`, `graph-theory` | subfields of mathematics | PARI, GAP and Sage's graphs, run under Sage: `check-factorization`, `check-class-number`, `check-group`, `check-graph`, granting `oracle-test` |
 | `particle-physics`, `general-relativity` | subfields of physics | flavio, wilson and the PDG tables; EinsteinPy: `prediction-recomputed`, `curvature-checked` |
 | `genomics` | a subfield of the life sciences | pysam: `check-variant`, `check-coverage`, `genomic-data-checked` |
 | `econometrics`, `epidemiology` | subfields of economics and statistics | linearmodels; lifelines: `check-regression`, `check-hazard-ratio`, `check-median-survival` |
 
-A subfield's pack is nested in its field's, and builds on it without naming it in `requires`. `check-concepts` belongs
-to the framework pack, so every workspace can check its concepts against a thesaurus or an
-ontology.
+A subfield's pack is nested in its field's, and builds on it without naming it in `requires`. Every shipped pack has
+the same parts: its `pack.yaml` in a fixed order, `primitives/`, a `check-<pack>` workflow, a playbook
+`agents/<pack>.md`, a docs page and examples.
 
 The resolved config is the framework pack, then each chosen pack after the packs it needs, then the workspace's
 `veriphy.yaml`. A later value overrides an earlier one key by key, and `null` removes an entry. With no file, a
-workspace gets `packs: [math]`. A field brings its own pack; the `economics` pack recomputes a statistic with pandas:
+workspace has the framework pack alone. A field brings its own pack; the `economics` pack recomputes a statistic with pandas:
 
 ```yaml
 version: 1
@@ -383,13 +386,13 @@ veriphy/
   script/          the script API: Goal, Result, found, refuted, unknown, and each pack's helpers
   core/            shared: errors, digests, canonical JSON, process runner, pack loading and the merge
   primitives/      0  tools, primitives, contracts, pins, composites        veriphy layers primitive …
-                      graph/: the RDF engine, and the reasoner and oo-horn adapters
   steps/           1  the step runner, digest scopes, the record store     veriphy layers step <verb> | list | records
-  claims/          2  the claim graph, levels, trust, reasoning, reports    veriphy layers claims …
+  claims/          2  each claim's level from its records                   veriphy layers claims list, and mounts
   workflows/       3  next, run                                             veriphy layers workflow next | run
   agents/          4  the playbook loader                                   veriphy layers agents path
   packs/
-    core/            the framework pack: pack.yaml declaring the built-ins, and claims/ registering their steps
+    core/            the framework pack: the level none, the agent steps, and the check skill
+    ontology/        the claim graph: primitives/ (RDF, the reasoner, oo-horn), claims/ (the graph, its steps)
     math/            lean/ (the Lean library and its Lake files)  primitives/lean  primitives/sage
                      primitives/translations  script  steps  agents (playbooks, recipes, skills)
       number_theory/ group_theory/ graph_theory/   subfield packs: PARI, GAP, Sage graphs, run under Sage
@@ -398,12 +401,13 @@ veriphy/
     economics/       econometrics/
     physics/         particle_physics/  general_relativity/
     life_sciences/   genomics/
-    social_science/  chemistry/
+    ontology/  social_science/  chemistry/
 ```
 
 A pack has a `pack.yaml` and the same layer subpackages, only those it needs. A pack's code at layer k imports only
-Veriphy's layers up to k. What every workspace needs (the claim graph, its reasoning, `oo-horn`) lives in the layer
-modules, and the framework pack only declares it. A step's code lives at the highest layer it needs, `appendix` in
+Veriphy's layers up to k. The claim graph, its reasoning and `oo-horn` live in the `ontology` pack: its graph engines
+in `veriphy.packs.ontology.primitives` and its graph in `veriphy.packs.ontology.claims`, which the core's claims layer
+mounts. A step's code lives at the highest layer it needs, `appendix` in
 `veriphy.packs.ontology.claims` for instance, and registers itself, so the step runner never imports a layer above it. The Lean library
 in the math pack's `lean/` directory holds the Lean side of the pack: the `veriphy` tactic, the `#veriphy` command and
 the bridge to the Sage session.
@@ -415,7 +419,8 @@ the bridge to the Sage session.
 | `veriphy.core` | shared | errors, digests, canonical JSON, packs, `veriphy config` |
 | `veriphy.primitives` | 0 | descriptors, the two contracts, pin checks, composites, `veriphy layers primitive` |
 | `veriphy.steps` | 1 | the step runner, digest scopes, records, `veriphy layers step <verb>`, `list`, `records` |
-| `veriphy.packs.ontology.claims` | 2 | the claim graph, levels, trust classes, reasoning, reports, `veriphy layers claims` |
+| `veriphy.claims` | 2 | each claim's level from its records, `veriphy layers claims list` |
+| `veriphy.packs.ontology.claims` | 2 | the claim graph, levels, trust classes, reasoning, reports, mounted under `veriphy layers claims` |
 | `veriphy.workflows` | 3 | `next`, `run` |
 | `veriphy.agents` | 4 | the playbooks, `veriphy layers agents path` |
 | `veriphy.packs.<name>` | packs | `pack.yaml` and the pack's own code, by layer |

@@ -18,7 +18,7 @@ LAYERS = {
     'step': ('veriphy.steps._cli', 'step_group', 'layer 1: run a step and record it, list the steps and records'),
     'claims': ('veriphy.claims._cli', 'claims', 'layer 2: the claims the records name, and the claim graph'),
     'workflow': ('veriphy.workflows._cli', 'workflow', "layer 3: the workflows, and a target's next steps"),
-    'agents': ('veriphy.agents._cli', 'agents', 'layer 4: the playbooks, recipes and templates agents follow'),
+    'agents': ('veriphy.agents._cli', 'agents', 'layer 4: the skills agents follow, with their recipes and templates'),
 }
 # verbs Lean runs, as `veriphy <verb>` (a tactic, on the goal) and `#veriphy <verb>` (a command, on a claim)
 LEAN_VERBS = {

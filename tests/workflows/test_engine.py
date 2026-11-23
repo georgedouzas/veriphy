@@ -152,7 +152,7 @@ def test_run_refuses_a_target_its_records_do_not_name(workspace: Path) -> None:
 
 
 def test_a_claim_target_names_every_step_by_its_claim(workspace: Path) -> None:
-    """Run a workflow on a claim's name: the agent records with --claim, and each step runs with it, finding its record."""
+    """Run a workflow on a claim's name: the agent records with --claim, and each step runs with it and is found."""
     (workspace / 'Claim.lean').write_text('fine')
     first = next_step(workspace, 'flow', 'eq-3')
     assert (first.step, first.agent) == ('write', True)

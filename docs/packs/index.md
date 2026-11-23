@@ -7,8 +7,9 @@ uses in its `veriphy.yaml`, and their steps become commands.
 This page lists the packs that ship with Veriphy, then explains how to choose, combine and write packs. Each pack
 has its own page with examples.
 
-Some things don't belong to any field, so every workspace has them, whatever its packs: records, the claim graph,
-workflows, and the steps `record-statement`, `record-claims`, `validate`, `reason`, `appendix` and `check-concepts`.
+The framework itself is not a pack you choose: records, levels, workflows, `claims list` and the agent steps
+`record-statement` and `record-claims` are in every workspace. Everything else, the claim graph included, comes from a
+pack, and no pack is selected by default.
 
 ## The shipped packs
 
@@ -17,12 +18,13 @@ takes it to mean: SciPy recomputes a p-value, Biopython reads a FASTA file, RDKi
 
 | Pack | Field | Steps | Levels | Install |
 |---|---|---|---|---|
-| [`math`](math.md) | mathematics, and mathematical physics, in Lean | `check`, `levels`, `sample`, `record-proof` | `oracle-test` < `kernel-test` < `lean-proof` < `certificate` | Lean, SageMath |
+| [`ontology`](ontology.md) | a source's claims as a graph: what each rests on, the conventions it assumes, clashes | `validate`, `reason`, `appendix`, `check-concepts` | | `veriphy[ontology]`: rdflib, pySHACL, pyoxigraph |
+| [`math`](math.md) | mathematics, and mathematical physics, in Lean | `check`, `levels`, `sample`, `record-proof` | `oracle-test` < `kernel-test` < `lean-proof` < `certificate` | `veriphy[math]`: passagemath; Lean |
 | [`statistics`](statistics.md) | analyses of data, and the statistics papers report | `reproduce`, `robustness`, `check-p-value`, `check-mean` | `recomputed` < `reproduced` < `robust` | `veriphy[statistics]`: pandas, SciPy, statsmodels |
-| [`social-science`](social_science.md) | surveys and studies: their scales and constructs | `check-reliability`, and the `statistics` steps | those of `statistics` | `veriphy[social-science]`: pingouin |
+| [`social-science`](social_science.md) | surveys and studies: their scales and constructs | `check-reliability`, and the `statistics` steps | those of `statistics` | `veriphy[social-science]`: `ontology`, pingouin |
 | [`economics`](economics.md) | the tables of economic papers | `recompute`, and the `statistics` steps | those of `statistics` | `veriphy[economics]` |
 | [`physics`](physics.md) | formulas and physical constants | `check-units`, `check-constant` | `dimensionally-consistent` | `veriphy[physics]`: pint, SciPy |
-| [`life-sciences`](life_sciences.md) | sequences, and ontology terms | `check-sequence` | `sequence-checked` | `veriphy[life-sciences]`: Biopython, pronto |
+| [`life-sciences`](life_sciences.md) | sequences, and ontology terms | `check-sequence` | `sequence-checked` | `veriphy[life-sciences]`: `ontology`, Biopython, pronto |
 | [`chemistry`](chemistry.md) | molecules and reactions | `check-molecule`, `check-reaction` | `structure-checked` | `veriphy[chemistry]`: RDKit |
 
 ### Subfield packs
@@ -37,14 +39,14 @@ statistics/    epidemiology
 economics/     econometrics
 physics/       particle-physics  general-relativity
 life-sciences/ genomics
-social-science/  chemistry/
+ontology/  social-science/  chemistry/
 ```
 
 | Pack | Builds on | Checks | Steps | Level | Install |
 |---|---|---|---|---|---|
-| [`number-theory`](number_theory.md) | `math` | factorizations, class numbers | `check-factorization`, `check-class-number` | `oracle-test` | PARI, in Sage |
-| [`group-theory`](group_theory.md) | `math` | finite groups: order, structure, properties | `check-group` | `oracle-test` | GAP, in Sage |
-| [`graph-theory`](graph_theory.md) | `math` | graph invariants | `check-graph` | `oracle-test` | Sage |
+| [`number-theory`](number_theory.md) | `math` | factorizations, class numbers | `check-factorization`, `check-class-number` | `oracle-test` | `veriphy[number-theory]`: PARI, in passagemath |
+| [`group-theory`](group_theory.md) | `math` | finite groups: order, structure, properties | `check-group` | `oracle-test` | `veriphy[group-theory]`: GAP, in passagemath |
+| [`graph-theory`](graph_theory.md) | `math` | graph invariants | `check-graph` | `oracle-test` | `veriphy[graph-theory]`: passagemath |
 | [`particle-physics`](particle_physics.md) | `physics` | flavour predictions, running coefficients, PDG values | `check-prediction`, `run-coefficients`, `check-pdg` | `prediction-recomputed` | flavio, wilson, particle |
 | [`general-relativity`](general_relativity.md) | `physics` | the curvature claimed of a metric | `check-metric` | `curvature-checked` | EinsteinPy, SymPy |
 | [`genomics`](genomics.md) | `life-sciences` | variant calls, genotypes, read depth | `check-variant`, `check-coverage` | `genomic-data-checked` | pysam |
@@ -55,11 +57,13 @@ Each installs with its extra, `pip install 'veriphy[genomics]'`, which brings it
 subfields of mathematics need only SageMath, which ships PARI and GAP: they run their code under Sage, through the
 math pack's `sage` tool, with `run <module:function>`.
 
-`social-science` and `economics` build on `statistics`, so selecting either brings its steps too. Every workspace also
-has `check-concepts`, which checks a source's concepts against a thesaurus or an ontology, in SKOS, OWL or OBO.
+`social-science` and `economics` build on `statistics`, so selecting either brings its steps too. `social-science` and
+`life-sciences` also build on `ontology`, whose `check-concepts` checks a source's concepts against a thesaurus or an
+ontology, in SKOS, OWL or OBO.
 
-`pip install 'veriphy[all]'` installs every pack's libraries. A pack whose libraries are missing still loads, and
-`veriphy layers primitive list` names what can't run.
+`pip install 'veriphy[all]'` installs every pack's libraries but those of `math` and its subfields, and
+`pip install 'veriphy[all,math]'` adds them. A workspace can't select a pack whose libraries are missing: every
+command then names the extra to install.
 
 ## Choosing packs
 
@@ -70,7 +74,8 @@ version: 1
 packs: [social-science]
 ```
 
-Without a `veriphy.yaml`, a workspace uses `math`. That is the default for a Lean project.
+No pack is a default. Without a `veriphy.yaml`, a workspace has the framework alone, also when it is a Lean project:
+a Lean project that uses Veriphy's tactics selects `packs: [math]`.
 
 A pack is named in one of three ways:
 
@@ -227,12 +232,26 @@ grant the level.
 | `scopes` | what a step's digest covers for an input, beyond a value, a file or a directory |
 | `conventions` | aspects whose choices exclude each other |
 | `workflows` | the order of steps, and what a status does next |
-| `commands` | the pack's own programs, run as `veriphy pack <pack> <program>` |
+| `commands` | the pack's own programs, run as `veriphy pack <pack> <program>`, or in a layer's group with `layer` |
+| `description` | one line on what it checks, which `veriphy pack list` shows |
+| `install` | its extra, and the modules a workspace needs to select it |
 | `requires` | the packs it builds on |
 
-The [configuration reference](../overview/reference.md#packyaml) lists every field. Playbooks and skills go in the pack's `agents/`
-directory. Python code is imported only when it's used, so a pack whose tools are missing still loads, and
-`veriphy layers primitive list` shows what can't run.
+The [configuration reference](../overview/reference.md#packyaml) lists every field.
+
+### The parts of a pack
+
+Every shipped pack has the same parts, and a test checks them. A pack of your own should have them too:
+
+| Part | Holds |
+|---|---|
+| `pack.yaml` | its keys in the order `version`, `name`, `description`, `install`, `requires`, `levels`, `conventions`, `tools`, `primitives`, `scopes`, `steps`, `workflows`, `commands` |
+| a `check-<pack>` workflow | starting with `record-claims`, then the pack's own checks |
+| `primitives/` | the Python its primitives call |
+| `agents/<pack>.md` | its playbook: how an agent checks the pack's claims, which the `/veriphy:check` skill follows |
+| `agents/skills/` | its own skills, if it does a longer job than one claim at a time |
+| a docs page | a title, an introduction and examples; the Install, Steps, Levels, Conventions, Workflows and Agents sections are generated from `pack.yaml` |
+| examples | `claims.md`, the claims its page checks, and their data |
 
 ### Publishing a pack
 

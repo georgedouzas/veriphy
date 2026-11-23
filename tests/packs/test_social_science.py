@@ -8,14 +8,23 @@ from pathlib import Path
 import pytest
 
 from veriphy.__main__ import LAYERS
-from veriphy.packs.ontology.claims import add_triples, clashes, label_of, load_graph, propose_excludes, reason, shown_level, source_of
 from veriphy.core import check_config, level_order, level_trust, resolve
+from veriphy.packs.ontology.claims import (
+    add_triples,
+    clashes,
+    label_of,
+    load_graph,
+    propose_excludes,
+    reason,
+    shown_level,
+    source_of,
+)
 from veriphy.primitives import load_registry
 from veriphy.steps import load_steps, run_step
 
 ROOT = Path(__file__).resolve().parents[2]
 EXAMPLE = ROOT / 'docs' / 'examples' / 'social-science'
-PLAYBOOK = ROOT / 'src' / 'veriphy' / 'packs' / 'statistics' / 'agents' / 'reproduce.md'
+PLAYBOOK = ROOT / 'src' / 'veriphy' / 'packs' / 'statistics' / 'agents' / 'skills' / 'reproduce' / 'SKILL.md'
 CLAIM = json.loads((EXAMPLE / 'claim.json').read_text())
 
 

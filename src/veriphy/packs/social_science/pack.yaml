@@ -1,6 +1,7 @@
 version: 1
 name: social-science
 description: 'a study''s scales and constructs: their reliability with pingouin, and their concepts against a thesaurus'
+kind: domain
 install: {extra: social-science, modules: [pingouin]}
 requires: [statistics, ontology]
 

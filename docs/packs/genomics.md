@@ -4,17 +4,9 @@ The `genomics` pack checks claims about variant calls and sequencing reads with 
 htslib: that a variant is called, with a sample's genotype, and the depth of a region. It builds on
 [`life-sciences`](life_sciences.md).
 
-```console
-$ pip install 'veriphy[genomics]'
-```
+## Examples
 
-```yaml
-# veriphy.yaml
-version: 1
-packs: [genomics]
-```
-
-## A first session
+### A first session
 
 The example, in [`docs/examples/genomics/`](https://github.com/georgedouzas/veriphy/tree/main/docs/examples/genomics),
 is synthetic: a 300-base reference, reads tiled across it, and three variants called in a patient and a control.
@@ -45,13 +37,3 @@ check-coverage reads.sam: differs from the claim
 ```
 
 `--quality` counts only reads of at least that mapping quality, as a pipeline's filter does.
-
-## Steps, levels and conventions
-
-| Step | Kind | Does | Grants |
-|---|---|---|---|
-| `check-variant <vcf> <variant> [--sample s] [--genotype g]` | check | checks a variant call and a genotype | `genomic-data-checked` |
-| `check-coverage <alignments> <region> [--quality q] [--claimed d]` | check | recomputes a region's mean depth | `genomic-data-checked` |
-
-`genomic-data-checked` sits above `sequence-checked`. The convention `variant-coordinates` (`one-based-coordinates`,
-`zero-based-coordinates`) lets claims say how they number positions: a claim resting on both is a clash.

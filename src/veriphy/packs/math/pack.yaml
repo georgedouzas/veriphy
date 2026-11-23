@@ -1,6 +1,7 @@
 version: 1
 name: math
 description: 'mathematics in Lean, with SageMath to sample statements and to find proofs'
+kind: domain
 install: {extra: math, modules: [sage.all]}
 
 levels:

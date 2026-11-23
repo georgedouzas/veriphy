@@ -1,6 +1,7 @@
 # Math components
 
-The `math` pack's toolkit is organized by family. Each component follows the same contract: Sage computes, untrusted, and
+The `math` pack's toolkit is organized by family. Each component follows the same contract: Sage computes, untrusted,
+and
 checks its own answer first, naming what fails; the result reaches Lean as a certificate that the kernel or a
 standard tactic checks; the replacement Veriphy prints builds without Sage. Large finite checks go through the
 `VeriphyCheck` library (kernel evaluation with a soundness theorem); definitions mathlib lacks are recipe assets,
@@ -54,7 +55,7 @@ finite data.
 
 | Component | Computes | Checks | Entry points |
 |---|---|---|---|
-| Claim graph (`veriphy.packs.ontology.claims`) | the consequences of a research graph of claims, conventions and sources, with the Horn reasoner of Open Ontologies under OWL axioms Veriphy generates; levels, convention impact, plans, clashes, slices, appendices | every run by `oo-horn`, a verified Lean checker from Open Ontologies built at a pinned release (verdict `entailed`); the Lean export `#veriphy export` for formalized claims; SHACL shapes as a measurement | `veriphy layers claims`, the `research` skill |
+| Claim graph (the `ontology` pack, `veriphy.packs.ontology.claims`) | the consequences of a research graph of claims, conventions and sources, with the Horn reasoner of Open Ontologies under OWL axioms Veriphy generates; levels, convention impact, plans, clashes, slices, appendices | every run by `oo-horn`, a verified Lean checker from Open Ontologies built at a pinned release (verdict `entailed`); the Lean export `#veriphy export` for formalized claims; SHACL shapes as a measurement | the `ontology` pack: `veriphy layers claims`, the `research` skill |
 
 ## Checkers and assets
 

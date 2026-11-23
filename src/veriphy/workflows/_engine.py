@@ -193,9 +193,11 @@ def explain(workflow: str, target: str, planned: Next, steps: Mapping[str, Step]
         return [
             f'{workflow} on {target}: next is {step.name}, an agent step: {step.help}',
             '  write the file, then record it:',
-            f'  veriphy layers step {step.name} <file> --claim {target} --by <your name>'
-            if claim
-            else f'  veriphy layers step {step.name} {target} --by <your name>',
+            (
+                f'  veriphy layers step {step.name} <file> --claim {target} --by <your name>'
+                if claim
+                else f'  veriphy layers step {step.name} {target} --by <your name>'
+            ),
         ]
     rest = step.arguments if claim else step.arguments[1:]
     needed = ''.join(f' {flag(a)} <{a.name}>' for a in rest if (not a.option or a.required) and a.name != CLAIM)

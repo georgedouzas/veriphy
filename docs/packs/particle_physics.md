@@ -5,17 +5,9 @@ observable's prediction with [flavio](https://flav-io.github.io), in the Standar
 coefficients, runs coefficients between scales with [wilson](https://wilson-eft.github.io), and reads particle
 properties from the PDG tables that the `particle` package ships. It builds on [`physics`](physics.md).
 
-```console
-$ pip install 'veriphy[particle-physics]'
-```
+## Examples
 
-```yaml
-# veriphy.yaml
-version: 1
-packs: [particle-physics]
-```
-
-## Predictions
+### Predictions
 
 A paper quotes the Standard Model prediction BR(B<sub>s</sub> → μμ) = (3.66 ± 0.14) × 10<sup>-9</sup>:
 
@@ -45,7 +37,7 @@ check-prediction BR(Bs->mumu): agrees
 
 The observable is flavio's name for it; `--arguments 1.1,6` gives a q² bin.
 
-## Running coefficients
+### Running coefficients
 
 A SMEFT operator at 1 TeV induces C<sub>9</sub> at the b-quark scale. `run-coefficients` runs it with wilson,
 matching onto the weak effective theory:
@@ -60,7 +52,7 @@ run-coefficients C9_bsmumu: agrees
 
 The starting point is SMEFT in the Warsaw basis at 1000 GeV unless `--scale`, `--eft` and `--basis` say otherwise.
 
-## PDG values
+### PDG values
 
 ```console
 $ veriphy layers step check-pdg "B(s)0" mass 5366.9
@@ -74,18 +66,3 @@ check-pdg B(s)0: differs from the claim
 ```
 
 Masses and widths are in MeV, lifetimes in ns; a particle is named as the PDG names it, or by its Monte Carlo number.
-
-## Steps, levels and conventions
-
-| Step | Kind | Does | Grants |
-|---|---|---|---|
-| `check-prediction <observable> <claimed> [--uncertainty u] [--coefficient c=v …]` | check | recomputes a prediction with flavio | `prediction-recomputed` |
-| `run-coefficients <coefficient> <to-scale> --coefficient c=v … [--claimed v]` | check | runs coefficients with wilson | `prediction-recomputed` |
-| `check-pdg <particle> <property> <claimed>` | evidence | compares a mass, width or lifetime with the PDG's | |
-
-`prediction-recomputed` is of the `reproduction` class, above `dimensionally-consistent`. The conventions are
-`operator-basis` (`warsaw-basis`, `flavio-basis`, `jms-basis`) and `ckm-input` (`ckm-from-tree-level`,
-`ckm-from-global-fit`). The workflow `check-particle-physics` runs `record-claims`, `check-pdg` and `check-prediction`.
-
-The record names flavio's, wilson's and particle's versions: a prediction changes with flavio's inputs, so a
-recorded agreement is an agreement with that version.

@@ -1,6 +1,7 @@
 version: 1
 name: econometrics
 description: 'published regressions refitted with linearmodels: OLS, instrumental variables, and panel models with fixed effects'
+kind: domain
 install: {extra: econometrics, modules: [linearmodels]}
 
 conventions:

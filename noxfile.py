@@ -94,8 +94,9 @@ def docs(session: nox.Session) -> None:
         session: The nox session.
     """
     arg = check_cli(session, ['serve', 'build'], default='serve')
-    # Not `--only-dev`: mkdocstrings imports the package, with every pack, to document it.
-    session.run('uv', 'sync', '--active', '--extra', 'all', external=True)
+    # Not `--only-dev`: mkdocstrings imports the package, and the command and pack pages load every pack, the math
+    # pack's passagemath included, which `all` leaves out
+    session.run('uv', 'sync', '--active', '--extra', 'all', '--extra', 'math', external=True)
     session.run('properdocs', arg)
 
 
@@ -189,10 +190,16 @@ def tests(session: nox.Session) -> None:
     env = {'VIRTUAL_ENV': str(venv)}
     # every field pack's libraries, so each pack's tests run
     session.run('uv', 'sync', '--active', '--extra', 'all', env=env, external=True)
+    # the claim graph's commands belong to the ontology pack, so they run in a workspace that selects it
+    ontology = Path(session.create_tmp()) / 'ontology'
+    ontology.mkdir(exist_ok=True)
+    (ontology / 'veriphy.yaml').write_text('version: 1\npacks: [ontology]\n')
     session.run(
         str(venv / 'bin' / 'python'),
         '-m',
         'veriphy',
+        '--root',
+        str(ontology),
         'layers',
         'claims',
         'checker',

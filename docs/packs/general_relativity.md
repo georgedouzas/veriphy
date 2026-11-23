@@ -4,17 +4,9 @@ The `general-relativity` pack checks what a text claims of a metric: that it sol
 that it is flat, or that its Ricci scalar is a given expression. [EinsteinPy](https://einsteinpy.org) computes the
 curvature, and SymPy simplifies what must vanish. It builds on [`physics`](physics.md).
 
-```console
-$ pip install 'veriphy[general-relativity]'
-```
+## Examples
 
-```yaml
-# veriphy.yaml
-version: 1
-packs: [general-relativity]
-```
-
-## Metrics
+### Metrics
 
 ```console
 $ veriphy layers step check-metric "t r theta phi" \
@@ -40,12 +32,3 @@ When SymPy cannot reduce a residual to zero, the check evaluates it at points: a
 claim, with the point, and values that all vanish leave it `undecided`, which grants nothing. The level is of the
 `oracle` class, as a computer algebra system's answer is; a proof in Lean, with the [`math`](math.md) pack, is
 stronger.
-
-## Steps, levels and conventions
-
-| Step | Kind | Does | Grants |
-|---|---|---|---|
-| `check-metric <coordinates> <metric> <property>` | check | checks the curvature a claim gives a metric | `curvature-checked` |
-
-`curvature-checked` sits above `dimensionally-consistent`. The convention `riemann-sign` (`mtw-riemann-sign`,
-`opposite-riemann-sign`) adds to the `physics` pack's `metric-signature`: the sign of a Ricci scalar depends on both.

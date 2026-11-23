@@ -126,7 +126,7 @@ Every console session in it runs in the example study, whose `veriphy.yaml` sele
 
 ## The agents page
 
-`docs/overview/agents.md` covers:
+`docs/overview/skills.md` covers:
 
 - installing the plugin;
 - the skills, with each one's pack and workflow;

@@ -1,6 +1,6 @@
 ---
 name: check
-description: Check the claims of a paper, a chapter or a report with Veriphy, in any field its workspace selects a pack for. For each claim, follow the pack's check workflow and playbook, record what you write, let Veriphy run and record the checks, and report each claim's level with its trust class. Use when asked to check, verify, reproduce or audit the claims of a source, and no more specific Veriphy skill fits.
+description: Check the claims of a paper, a chapter or a report with Veriphy, in any field its workspace selects a pack for. For each claim, follow the pack's check workflow and its skill, record what you write, let Veriphy run and record the checks, and report each claim's level with its trust class. Use when asked to check, verify, reproduce or audit the claims of a source, and no more specific Veriphy skill fits.
 ---
 
 Veriphy checks claims with the packs a workspace selects in `veriphy.yaml`. You write down the claims. Veriphy runs
@@ -14,8 +14,9 @@ Run these once per session:
   the list, add it to `packs:` in `veriphy.yaml`, and run `veriphy config check`. If the check names a missing
   module, ask the user to run the `pip install` command it prints, and stop.
 - `veriphy layers workflow list` names the workflows. Each pack has one called `check-<pack>`.
-- `veriphy layers agents show <pack>.md` prints the playbook of the pack whose claims you check. Read it before the
-  first claim of that pack, and follow it.
+- Each pack has a skill named after it, such as `statistics`, which says how to check its claims. Use the skill of the
+  pack whose claims you check, such as `/veriphy:statistics`. Outside Claude Code, `veriphy layers agents show
+  <pack>` prints it.
 
 ## 2. Check each claim
 
@@ -23,10 +24,10 @@ Give each claim a short label, such as `eq-3` or `table-2-mean`. Then, for each 
 
 1. `veriphy layers workflow next check-<pack> <label>` names the next step and prints the command to type.
 2. When the next step is an agent step, such as `record-claims`, write what it asks for in a file: the claim in the
-   source's words, where the source states it, and the inputs the playbook asks for. Record it with
+   source's words, where the source states it, and the inputs the pack's skill asks for. Record it with
    `veriphy layers step record-claims <file> --claim <label> --by <your name>`.
 3. `veriphy layers workflow run check-<pack> <label> --<input> <value> …` runs every step that needs no agent, with the
-   inputs the playbook names, and stops at the next agent step or at the end.
+   inputs the pack's skill names, and stops at the next agent step or at the end.
 4. Repeat until `workflow next` says `done` or `stopped`.
 
 The records decide the next step. You can stop at any point and resume later, and never need to run a step twice.

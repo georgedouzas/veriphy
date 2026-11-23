@@ -23,28 +23,33 @@ nav:
     - Getting started: overview/getting_started.md
     - Tutorial: overview/tutorial.md
     - User guide: overview/user_guide.md
+    - Agents and skills: overview/skills.md
     - Commands: overview/commands.md
     - Configuration: overview/reference.md
     - Changelog: overview/changelog.md
     - License: overview/license.md
   - Packs:
     - packs/index.md
-    - Math: packs/math.md
-    - Math components: packs/math_components.md
-    - Number theory: packs/number_theory.md
-    - Group theory: packs/group_theory.md
-    - Graph theory: packs/graph_theory.md
-    - Statistics: packs/statistics.md
-    - Social science: packs/social_science.md
-    - Economics: packs/economics.md
-    - Econometrics: packs/econometrics.md
-    - Epidemiology: packs/epidemiology.md
-    - Physics: packs/physics.md
-    - Particle physics: packs/particle_physics.md
-    - General relativity: packs/general_relativity.md
-    - Life sciences: packs/life_sciences.md
-    - Genomics: packs/genomics.md
-    - Chemistry: packs/chemistry.md
+    - Cross-domain:
+      - Ontology: packs/ontology.md
+    - Domains:
+      - Math: packs/math.md
+      - Math guide: packs/math_guide.md
+      - Math components: packs/math_components.md
+      - Number theory: packs/number_theory.md
+      - Group theory: packs/group_theory.md
+      - Graph theory: packs/graph_theory.md
+      - Statistics: packs/statistics.md
+      - Social science: packs/social_science.md
+      - Economics: packs/economics.md
+      - Econometrics: packs/econometrics.md
+      - Epidemiology: packs/epidemiology.md
+      - Physics: packs/physics.md
+      - Particle physics: packs/particle_physics.md
+      - General relativity: packs/general_relativity.md
+      - Life sciences: packs/life_sciences.md
+      - Genomics: packs/genomics.md
+      - Chemistry: packs/chemistry.md
   - API: api/
   - Examples: generated/gallery
   - Architecture: architecture/index.md
@@ -86,6 +91,7 @@ plugins:
       scripts:
       - docs/generate_api.py
       - docs/generate_cli.py
+      - docs/generate_packs.py
   - literate-nav:
       nav_file: SUMMARY.md
   - section-index

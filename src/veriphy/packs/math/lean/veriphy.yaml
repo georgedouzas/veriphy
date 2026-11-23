@@ -1,3 +1,4 @@
-# the Lean library is a workspace of the math pack: its tests run the pack's steps on it
+# the Lean library is a workspace of the math pack, with the claim graph for its #veriphy export: its tests run
+# both packs' steps on it
 version: 1
-packs: [math]
+packs: [math, ontology]

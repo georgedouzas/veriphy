@@ -5,13 +5,9 @@ numbers, girth, diameter, the order of the automorphism group, and whether a gra
 bipartite. It is a subfield of [`math`](math.md), nested in its pack, and runs under Sage through the math pack's
 `sage` tool.
 
-```yaml
-# veriphy.yaml
-version: 1
-packs: [graph-theory]
-```
+## Examples
 
-## Checks
+### Checks
 
 ```console
 $ veriphy layers step check-graph "PetersenGraph()" chromatic-number 3
@@ -31,9 +27,3 @@ check-graph PetersenGraph(): refused
 A graph is given in graph6, or named by one of Sage's constructors with integer arguments, such as `PetersenGraph()`
 or `CompleteGraph(5)`. The property is `vertices`, `edges`, `chromatic-number`, `clique-number`,
 `independence-number`, `girth`, `diameter`, `automorphisms`, `planar`, `hamiltonian` or `bipartite`.
-
-## Steps and levels
-
-| Step | Kind | Does | Grants |
-|---|---|---|---|
-| `check-graph <graph> <property> <claimed>` | check | checks a graph invariant with Sage | `oracle-test` |

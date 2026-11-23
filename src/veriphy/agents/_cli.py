@@ -1,4 +1,4 @@
-"""Find, show and copy the playbooks, recipes, templates and recipe assets the package installs."""
+"""Find, show and copy the skills each pack installs, with their recipes, templates and recipe assets."""
 
 import difflib
 import shutil
@@ -12,20 +12,22 @@ from veriphy.core import find_workspace_root, project_dir, resolve
 
 SUFFIXES = ('.md', '.sage', '.lean')
 ASSETS = 'assets'
+SKILLS = 'skills'
+SKILL_FILE = 'SKILL.md'
 NOT_FOUND = 1
 
 
 def content_dir(pack: str = 'math') -> Path:
-    """Return the directory holding a pack's playbooks and recipes.
+    """Return the directory holding a pack's skills, each in `skills/<skill>/` with its `SKILL.md`.
 
     Args:
-        pack: The pack, `math` by default, whose playbooks are `prove`, `certify` and `research`.
+        pack: The pack, `math` by default.
 
     Returns:
         The installed `veriphy/packs/<pack>/agents/` directory.
 
     Examples:
-        >>> (content_dir() / 'prove.md').is_file()
+        >>> (content_dir() / 'skills' / 'prove' / 'SKILL.md').is_file()
         True
     """
     # a pack's name may hold a dash, its package an underscore
@@ -46,23 +48,23 @@ def assets_dir() -> Path:
 
 
 def entries(pack: str = 'math') -> dict[str, Path]:
-    """Return a pack's playbooks, recipes, templates and assets, keyed by their names relative to its content directory.
+    """Return a pack's skills, recipes, templates and assets, keyed by their names relative to its content directory.
 
     Args:
         pack: The pack, `math` by default, the only one with recipe assets.
 
     Returns:
-        The files, keyed by names such as `prove.md`, `recipes/templates/sos.sage` and
+        The files, keyed by names such as `skills/prove/SKILL.md`, `skills/certify/recipes/templates/sos.sage` and
         `assets/VeriphyAssets/FusionData.lean`, sorted by name.
 
     Examples:
         >>> names = entries()
-        >>> 'prove.md' in names and 'recipes/templates/sos.sage' in names
+        >>> 'skills/prove/SKILL.md' in names and 'skills/certify/recipes/templates/sos.sage' in names
         True
         >>> 'assets/VeriphyAssets/FusionData.lean' in names
         True
         >>> list(entries('statistics'))
-        ['reproduce.md', 'skills/reproduce/SKILL.md']
+        ['skills/reproduce/SKILL.md', 'skills/statistics/SKILL.md']
     """
     base, assets = content_dir(pack), assets_dir()
     found = {
@@ -77,18 +79,37 @@ def entries(pack: str = 'math') -> dict[str, Path]:
     return dict(sorted(found.items()))
 
 
+def _denotes(name: str, key: str) -> bool:
+    """Return whether a name denotes an entry: a skill by its name, or a file by its path's end, extension optional.
+
+    Examples:
+        >>> _denotes('statistics', 'skills/statistics/SKILL.md')
+        True
+        >>> _denotes('recipes/sos', 'skills/certify/recipes/sos.md')
+        True
+        >>> _denotes('sos', 'skills/certify/recipes/sos.md')
+        False
+    """
+    if key == f'{SKILLS}/{name}/{SKILL_FILE}':
+        return True
+    stem = key.rsplit('.', 1)[0]
+    return any(candidate == name or candidate.endswith(f'/{name}') for candidate in (key, stem)) and '/' in name
+
+
 def _resolve(name: str, packs: Sequence[str]) -> tuple[str, Path]:
     """Return the entry a name denotes among the packs' entries, or exit naming the closest, or every pack with it."""
     known = {(pack, key): path for pack in packs for key, path in entries(pack).items()}
-    matches = [(pack, key) for pack, key in known if name in (key, key.rsplit('.', 1)[0])]
-    if len({key for _, key in matches}) == 1 and len(matches) == 1:
+    matches = [(pack, key) for pack, key in known if name in (key, key.rsplit('.', 1)[0]) or _denotes(name, key)]
+    if len(matches) == 1:
         return matches[0][1], known[matches[0]]
     if matches:
         message = f"'{name}' is ambiguous: {', '.join(f'{key} ({pack})' for pack, key in matches)}; give --pack\n"
     else:
-        stems = {key.rsplit('.', 1)[0]: key for _, key in known}
+        # compare the name with the end of each path, as many parts deep as the name
+        depth = name.count('/') + 1
+        stems = {'/'.join(key.rsplit('.', 1)[0].split('/')[-depth:]): key for _, key in known}
         close = difflib.get_close_matches(name, list(stems), n=3)
-        message = f"no playbook, recipe, template or asset named '{name}' in the packs {', '.join(packs)}"
+        message = f"no skill, recipe, template or asset named '{name}' in the packs {', '.join(packs)}"
         message += f"; closest: {', '.join(stems[c] for c in close)}\n" if close else '\n'
     sys.stderr.write(message)
     raise SystemExit(NOT_FOUND)
@@ -124,19 +145,19 @@ def _copy(name: str, root: Path, packs: Sequence[str]) -> None:
     sys.stdout.write(f'{target}\n')
 
 
-@click.group(name='agents', help='The playbooks, recipes, templates and recipe assets the package installs.')
+@click.group(name='agents', help='The skills each pack installs, with their recipes, templates and recipe assets.')
 def agents() -> None:
-    """Give an agent the installed playbooks."""
+    """Give an agent the installed skills."""
 
 
-@agents.command(help="print the directory holding a pack's playbooks and recipes")
+@agents.command(help="print the directory holding a pack's skills")
 @click.option('--pack', required=True, help='the pack')
 def path(pack: str) -> None:
     """Print the content directory of a pack."""
     sys.stdout.write(f'{content_dir(pack)}\n')
 
 
-@agents.command(name='list', help="list the playbooks, recipes, templates and assets of the workspace's packs")
+@agents.command(name='list', help="list the skills, recipes, templates and assets of the workspace's packs")
 @click.option('--pack', default=None, help="one pack's, instead of every selected pack's")
 @click.pass_context
 def list_entries(ctx: click.Context, pack: str | None) -> None:

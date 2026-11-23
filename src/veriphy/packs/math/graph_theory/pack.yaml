@@ -1,6 +1,7 @@
 version: 1
 name: graph-theory
 description: 'a graph''s invariants, with Sage''s graph library'
+kind: domain
 install: {extra: graph-theory, modules: [sage.all]}
 
 primitives:

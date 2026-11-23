@@ -1,6 +1,7 @@
 version: 1
 name: number-theory
 description: 'factorizations with proven primality, and certified class numbers, with PARI'
+kind: domain
 install: {extra: number-theory, modules: [sage.all]}
 
 primitives:

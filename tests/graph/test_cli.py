@@ -110,7 +110,7 @@ def test_main_recheck_and_checker_path(
     step(workspace, ['reason'])
     run = next((workspace / '.veriphy' / 'graph' / 'runs').iterdir())
     main(['--root', str(workspace), 'recheck', str(run)])
-    main(['checker', 'path'])
+    main(['--root', str(workspace), 'checker', 'path'])
     out = capsys.readouterr().out
     assert 'the current graph asserts the same triples' in out
     assert out.rstrip().endswith(str(checker))

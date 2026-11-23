@@ -5,17 +5,9 @@ the same dimensions, with pint, and compares a constant with its CODATA value, a
 [`particle-physics`](particle_physics.md) and [`general-relativity`](general_relativity.md) packs, and combines with
 [`math`](math.md) to prove a claim in Lean.
 
-```console
-$ pip install 'veriphy[physics]'
-```
+## Examples
 
-```yaml
-# veriphy.yaml
-version: 1
-packs: [physics]
-```
-
-## Dimensions
+### Dimensions
 
 `check-units` reads the formula as Python, gives each symbol its unit, and evaluates both sides:
 
@@ -33,7 +25,7 @@ check-units T = 2 * pi * sqrt(L * g): refused
 Units are in pint's notation. `pi` is a number, the arguments of `exp`, `log`, `sin` and the other elementary
 functions must be dimensionless, and a symbol without a unit is named.
 
-## Constants
+### Constants
 
 ```console
 $ veriphy layers step check-constant "Newtonian constant of gravitation" --claimed 6.674e-11
@@ -43,13 +35,3 @@ check-constant Newtonian constant of gravitation: agrees
 ```
 
 The value is in CODATA's unit. The record names SciPy's version, and so the CODATA release.
-
-## Steps, levels and conventions
-
-| Step | Kind | Does | Grants |
-|---|---|---|---|
-| `check-units <formula> --unit s=u …` | check | checks that both sides have the same dimensions | `dimensionally-consistent` |
-| `check-constant <name> [--claimed v]` | evidence | compares a constant with CODATA | |
-
-The conventions are `metric-signature` (`mostly-plus`, `mostly-minus`), `unit-system` (`si-units`, `natural-units`,
-`gaussian-units`) and `fourier-sign` (`fourier-minus-i`, `fourier-plus-i`).

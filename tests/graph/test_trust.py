@@ -4,8 +4,16 @@ from pathlib import Path
 
 import pytest
 
-from veriphy.packs.ontology.claims import claim_levels, level_report, load_graph, own_level, reason, source_iri, vocabulary_text
 from veriphy.core import StepError, check_config, installed, level_order, resolve
+from veriphy.packs.ontology.claims import (
+    claim_levels,
+    level_report,
+    load_graph,
+    own_level,
+    reason,
+    source_iri,
+    vocabulary_text,
+)
 from veriphy.steps import Record, RecordStore, load_steps, run_step
 
 REPRODUCTION = """version: 1

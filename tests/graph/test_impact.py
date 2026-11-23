@@ -7,7 +7,16 @@ from pathlib import Path
 import pytest
 import yaml
 
-from veriphy.packs.ontology.claims import convention_impact, impact_report, load_graph, plan, plan_report, reason, source_iri, vp
+from veriphy.packs.ontology.claims import (
+    convention_impact,
+    impact_report,
+    load_graph,
+    plan,
+    plan_report,
+    reason,
+    source_iri,
+    vp,
+)
 
 HALF, ONE = source_iri('chapter9', 'half'), source_iri('chapter9', 'one')
 
@@ -80,7 +89,7 @@ def test_plan_reports_a_statement_edit_without_consequences(
 
 
 def test_plan_reasons_with_the_workspaces_packs(committed: Path, fake_checker: Callable[[str], Path]) -> None:
-    """Reason about the graph at the revision with the workspace's packs (math, ontology), so the levels stay the same."""
+    """Reason about the graph at the revision with the workspace's packs, math and ontology, so the levels stay put."""
     workspace = committed
     sources = workspace / '.veriphy' / 'graph' / 'sources'
     text = (sources / 'chapter9.agent.ttl').read_text().replace('"An estimate."', '"A sharper estimate."')

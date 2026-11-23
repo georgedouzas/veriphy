@@ -120,10 +120,14 @@ jobs:
       uses: actions/cache@v4
       with:
         path: ~/.cache/veriphy/open-ontologies
-        key: oo-horn-${{ hashFiles('src/veriphy/primitives/graph/_checker.py') }}
+        key: oo-horn-${{ hashFiles('src/veriphy/packs/ontology/primitives/_checker.py') }}
 
+    # the claim graph's commands belong to the ontology pack, so they run in a workspace that selects it
     - name: Set up the checker and the reasoner of the pinned Open Ontologies release
-      run: uv run veriphy layers claims checker build
+      run: |
+        mkdir -p "$RUNNER_TEMP/ontology"
+        printf 'version: 1\npacks: [ontology]\n' > "$RUNNER_TEMP/ontology/veriphy.yaml"
+        uv run --extra ontology veriphy --root "$RUNNER_TEMP/ontology" layers claims checker build
 
     - name: Install the built wheel into SageMath
       run: |
@@ -155,8 +159,8 @@ jobs:
       run: |
         printf 'import VeriphyTest.Graph\n#veriphy export GraphTest\n' > Export.lean
         lake env lean Export.lean
-        XDG_CACHE_HOME="$(mktemp -d)" "$GITHUB_WORKSPACE"/tests/graph/fixtures/workflow/run.sh \
-          "$(uv run --project "$GITHUB_WORKSPACE" which python)"
+        XDG_CACHE_HOME="$(mktemp -d)" sage -sh -c "$GITHUB_WORKSPACE/tests/graph/fixtures/workflow/run.sh \
+          $GITHUB_WORKSPACE/.nox/tests/tmp/sage-venv/bin/python"
 
   doc:
 

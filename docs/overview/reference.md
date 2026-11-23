@@ -17,15 +17,22 @@ tools:
   python: {timeout: 1200}                    # change any entry a pack declares
 ```
 
-Without the file, a workspace uses `packs: [math]`.
+No pack is selected by default: without the file, or without `packs`, a workspace has the framework pack alone.
 
 ## `pack.yaml`
+
+A shipped pack holds its top-level keys in this order, each only when it uses it.
 
 ```yaml
 version: 1
 name: <pack>
+description: <one line>   # what the pack checks, and with which library; `veriphy pack list` shows it
+install: {extra: <extra>, modules: [<module>, …]}   # a workspace can select the pack only when the modules import
 requires: [<pack>, …]     # besides the pack it is nested in, which it always builds on
 ```
+
+When a module `install` names is missing, every command says `the pack '<pack>' needs <module>: pip install
+'veriphy[<extra>]'`.
 
 ### `levels`
 
@@ -103,7 +110,12 @@ workflows:
     - <step>: {<status>: stop | <step>, attempts: <n>, exhausted: stop | <step>, when: {without: <trust class>}}
 commands:
   <program>: {command: <module>:<attribute>, help: <one line>}   # veriphy pack <pack> <program>
+  <program>: {command: <module>:<attribute>, help: <one line>, layer: primitive | step | claims | workflow | agents}
 ```
+
+A command with `layer` joins that layer's group instead: a click group's subcommands join it one by one, as the
+`ontology` pack's do under `veriphy layers claims`, and a single command joins it under its own name. Every shipped pack
+has a workflow named `check-<pack>`, which starts with the agent step that records what the agent wrote.
 
 ## Environment variables
 
@@ -111,7 +123,7 @@ commands:
 |---|---|
 | `VERIPHY_GRAPH_SETUP` | `off` stops the claim graph fetching or building its reasoner and checker |
 | `VERIPHY_OO_HORN` | use this `oo-horn` binary |
-| `VERIPHY_SAGE_CMD` | the `sage` executable, if it isn't on `PATH` (the `math` pack) |
+| `VERIPHY_SAGE_CMD` | a `sage` executable for the Lean bridge, before `veriphy-sage` and `sage` on `PATH` (the `math` pack) |
 | `VERIPHY_SAGE_SESSION` | a development copy of the Sage session's entry point (the `math` pack) |
 | `VERIPHY_SAGE_TIMEOUT` | seconds allowed per Sage request, 150 by default (the `math` pack) |
 

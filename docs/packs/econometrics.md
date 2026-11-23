@@ -5,17 +5,9 @@ The `econometrics` pack refits a paper's regressions from its published data wit
 models with entity and time effects. It builds on [`economics`](economics.md), and so on
 [`statistics`](statistics.md).
 
-```console
-$ pip install 'veriphy[econometrics]'
-```
+## Examples
 
-```yaml
-# veriphy.yaml
-version: 1
-packs: [econometrics]
-```
-
-## A first session
+### A first session
 
 The example, in
 [`docs/examples/econometrics/`](https://github.com/georgedouzas/veriphy/tree/main/docs/examples/econometrics), is a
@@ -44,13 +36,3 @@ check-regression panel.csv: differs from the claim
 The formula is in linearmodels' syntax. `y ~ 1 + x` is fitted by OLS, `y ~ 1 + x + [w ~ z]` by two-stage least
 squares with `w` instrumented by `z`, and, with `--entity` and `--time`, `y ~ x + EntityEffects + TimeEffects` by
 `PanelOLS`. The record names the estimator, the number of observations and the standard error.
-
-## Steps, levels and conventions
-
-| Step | Kind | Does | Grants |
-|---|---|---|---|
-| `check-regression <data> <formula> <coefficient> [--entity e --time t] [--covariance c] [--claimed v]` | check | refits a regression and compares a coefficient | `recomputed` |
-
-and the `economics` and `statistics` steps. The conventions are `standard-errors` (`unadjusted-errors`,
-`robust-errors`, `clustered-errors`) and `fixed-effects` (`entity-effects`, `time-effects`, `two-way-effects`). The
-workflow `check-econometrics` runs `record-claims` and `check-regression`.

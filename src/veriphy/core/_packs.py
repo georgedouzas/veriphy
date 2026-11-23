@@ -9,11 +9,12 @@ import yaml
 
 from veriphy.core._errors import PackError
 
-# Veriphy's own packs, each field with its subfields, whose packages nest in the field's; others register under the
-# `veriphy.packs` entry point, naming their package
+# Veriphy's own packs: the framework's, the cross-domain packs, whose methods serve any field, and the domain packs,
+# each field with its subfields, whose packages nest in the field's; others register under the `veriphy.packs` entry
+# point, naming their package
+CROSS_DOMAIN: tuple[str, ...] = ('ontology',)
 FIELDS: dict[str, tuple[str, ...]] = {
     'core': (),
-    'ontology': (),
     'math': ('number-theory', 'group-theory', 'graph-theory'),
     'statistics': ('epidemiology',),
     'social-science': (),
@@ -22,7 +23,9 @@ FIELDS: dict[str, tuple[str, ...]] = {
     'life-sciences': ('genomics',),
     'chemistry': (),
 }
-BUILTIN_PACKS = tuple(name for field, subfields in FIELDS.items() for name in (field, *subfields))
+DOMAIN_PACKS = tuple(name for field, subfields in FIELDS.items() if field != 'core' for name in (field, *subfields))
+BUILTIN_PACKS = ('core', *CROSS_DOMAIN, *DOMAIN_PACKS)
+PACK_KINDS = ('domain', 'cross-domain')
 PACK_FILE = 'pack.yaml'
 
 
@@ -33,11 +36,12 @@ def pack_packages() -> dict[str, str]:
         The packs, in the order they are found.
 
     Examples:
-        >>> list(pack_packages())[:3]
-        ['core', 'math', 'number-theory']
+        >>> list(pack_packages())[:4]
+        ['core', 'ontology', 'math', 'number-theory']
     """
     # a pack's name may hold a dash, its package an underscore; a subfield's package is in its field's
-    packages: dict[str, str] = {}
+    packages: dict[str, str] = {'core': 'veriphy.packs.core'}
+    packages |= {name: f"veriphy.packs.{name.replace('-', '_')}" for name in CROSS_DOMAIN}
     for field, subfields in FIELDS.items():
         packages[field] = f"veriphy.packs.{field.replace('-', '_')}"
         packages |= {name: f"{packages[field]}.{name.replace('-', '_')}" for name in subfields}

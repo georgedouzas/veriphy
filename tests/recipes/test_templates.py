@@ -9,7 +9,7 @@ import pytest
 from veriphy.agents import content_dir
 
 ROOT = Path(__file__).resolve().parents[2]
-RECIPES = content_dir() / 'recipes'
+RECIPES = content_dir() / 'skills' / 'certify' / 'recipes'
 TEMPLATES = sorted((RECIPES / 'templates').glob('*.sage'))
 LIBRARY_TEMPLATES = sorted(RECIPES.glob('*/templates/*.sage'))
 LEAN_TESTS = '\n'.join(
@@ -43,7 +43,7 @@ def test_recipe_embeds_template(template: Path) -> None:
 @pytest.mark.parametrize('template', TEMPLATES, ids=lambda p: p.stem)
 def test_template_runs_in_lean_tests(template: Path) -> None:
     """Run every template on a worked example in the Lean test suite, which names it from the Lean package."""
-    assert f'"../agents/recipes/templates/{template.name}"' in LEAN_TESTS
+    assert f'"../agents/skills/certify/recipes/templates/{template.name}"' in LEAN_TESTS
 
 
 @pytest.mark.parametrize('template', TEMPLATES, ids=lambda p: p.stem)
@@ -69,7 +69,9 @@ def test_library_recipe_embeds_template_and_runs(template: Path) -> None:
     recipe = (library / f'{template.stem}.md').read_text()
     assert re.findall(r'```sage\n(.*?)\n```', recipe, re.S) == [template.read_text().rstrip()]
     assert list(declaration(template)) == SCRIPT_KEYS
-    assert f'src/veriphy/packs/math/agents/recipes/{library.name}/templates/{template.name}' in RUNNER_TESTS
+    assert (
+        f'src/veriphy/packs/math/agents/skills/certify/recipes/{library.name}/templates/{template.name}' in RUNNER_TESTS
+    )
 
 
 def test_templates_exist() -> None:

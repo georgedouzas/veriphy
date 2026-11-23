@@ -38,7 +38,7 @@ environment you can follow the next steps:
 
 ```text
 src/veriphy/                  the Python package: the layers, and the packs
-src/veriphy/packs/core/       the framework pack: the built-ins every workspace has
+src/veriphy/packs/core/       the framework pack: the level none, the agent steps and the check skill
 src/veriphy/packs/math/       the math pack
   lean/                       its Lean library, with lakefile.toml, lean-toolchain and lake-manifest.json
     Veriphy/                  veriphy certify, problem extraction, checks and replay, the Sage session bridge
@@ -70,11 +70,11 @@ is the Lean kernel.
 
 A recipe is knowledge, not code in Veriphy.
 
-1. Write `src/veriphy/packs/math/agents/recipes/templates/<name>.sage` with the catalog header (`name`, `technique`, `goal`,
+1. Write `src/veriphy/packs/math/agents/skills/certify/recipes/templates/<name>.sage` with the catalog header (`name`, `technique`, `goal`,
    `description`). Make it generic: it reads `problem`, and marks the lines a user adapts with `EDIT`.
-2. Write `src/veriphy/packs/math/agents/recipes/<name>.md`, embedding the template verbatim and giving its decision rule, a
+2. Write `src/veriphy/packs/math/agents/skills/certify/recipes/<name>.md`, embedding the template verbatim and giving its decision rule, a
    worked example and its failure modes.
-3. Add a Lean example that runs the template with `veriphy certify "src/veriphy/packs/math/agents/recipes/templates/<name>.sage"`
+3. Add a Lean example that runs the template with `veriphy certify "src/veriphy/packs/math/agents/skills/certify/recipes/templates/<name>.sage"`
    (`src/veriphy/packs/math/lean/VeriphyTest/SageRun.lean`, or the benchmark if it replaces a former tactic).
 4. Add it to the index in `src/veriphy/packs/math/agents/prove.md` step 3c.
 
@@ -119,7 +119,7 @@ the pack activates.
    `conventions`, because scripts read them to state results in the library's own terms.
 2. Add it to `shippedPacks` in `src/veriphy/packs/math/lean/Veriphy/Kit/Packs.lean` and run `nox -s tables`.
 3. Test activation and translation in the coverage runner (`src/veriphy/packs/math/lean/coverage/PackCheck.lean`), which imports the library.
-   Library recipes go in `src/veriphy/packs/math/agents/recipes/<library>/`.
+   Library recipes go in `src/veriphy/packs/math/agents/skills/certify/recipes/<library>/`.
 
 ## Adding a checker
 
@@ -162,7 +162,7 @@ Each release is one git tag `X.Y.Z`, and that tag is the only place a version is
 | Channel | Artifact | How a user gets it |
 |---|---|---|
 | Lake | the Lean library | `[[require]] … rev = "X.Y.Z"`, `subDir = "src/veriphy/packs/math/lean"` |
-| PyPI | the `veriphy` package, including the Sage session | `sage -pip install veriphy` |
+| PyPI | the `veriphy` package, including the Sage session | `pip install 'veriphy[math]'`, or `sage -pip install veriphy` |
 | Claude plugin | the skills and playbooks | `claude plugin install veriphy@veriphy` |
 
 CI gates a release with a Lean job without Sage, the Python checks, and an integration job in a SageMath container that

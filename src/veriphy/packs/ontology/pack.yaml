@@ -1,6 +1,7 @@
 version: 1
 name: ontology
 description: a source's claims as a graph, with what each rests on, the conventions it assumes, and reasoning checked by oo-horn
+kind: cross-domain
 install: {extra: ontology, modules: [rdflib, pyshacl, pyoxigraph]}
 
 primitives:

@@ -1,6 +1,7 @@
 version: 1
 name: general-relativity
 description: 'a metric''s curvature with EinsteinPy and SymPy: a vacuum solution, a flat metric, or a claimed Ricci scalar'
+kind: domain
 install: {extra: general-relativity, modules: [einsteinpy, sympy]}
 
 levels:
