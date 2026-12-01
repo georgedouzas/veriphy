@@ -24,5 +24,5 @@ def run_script(argv: Sequence[str] | None = None) -> None:
     arguments = list(sys.argv[1:] if argv is None else argv)
     sage = shutil.which('sage')
     if importlib.util.find_spec('sage') is None and sage is not None:
-        os.execv(sage, [sage, '-python', '-m', SESSION_MODULE, *arguments])  # noqa: S606
+        os.execv(sage, [sage, '-python', '-m', SESSION_MODULE, *arguments])  # noqa: S606  # nosec B606
     main(arguments)
