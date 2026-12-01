@@ -44,4 +44,4 @@
 - [x] 6.1 Fixtures that relied on the default write `veriphy.yaml`; the graph tests import `veriphy.packs.ontology`
 - [x] 6.2 Tests for the gate, the mounts, `claims list`, `agents` search, and the bridge's resolution order, run in Lean
 - [x] 6.3 `nox -s checks`, the docs build and the full suite pass
-- [ ] 6.4 CI is green
+- [x] 6.4 CI is green
