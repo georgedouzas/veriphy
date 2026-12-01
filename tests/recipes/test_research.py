@@ -115,3 +115,22 @@ def test_the_check_skill_drives_any_pack() -> None:
         'veriphy layers agents show',
     ):
         assert command in text
+
+
+# the sections of every skill, in order: the workspace, the method, one per layer it uses, and its rules
+SKILL_SECTIONS = [
+    'Workspace',
+    'Method',
+    'Layer 3: the workflow',
+    'Layer 1: the steps',
+    'Layer 0: the primitives',
+    'Layer 2: the claims',
+    'Rules',
+]
+
+
+@pytest.mark.parametrize('skill', SKILLS, ids=lambda p: p.parent.name)
+def test_every_skill_has_the_standard_sections(skill: Path) -> None:
+    """Give every skill its workspace, its method, a section for each layer it uses through the CLI, and its rules."""
+    text = re.sub(r'^```.*?^```', '', skill.read_text(), flags=re.MULTILINE | re.DOTALL)
+    assert re.findall(r'^## (.*)$', text, re.MULTILINE) == SKILL_SECTIONS

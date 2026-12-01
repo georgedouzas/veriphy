@@ -59,7 +59,7 @@ Layers (veriphy layers <layer> …):
   step               layer 1: run a step and record it, list the steps and records
   claims             layer 2: the claims the records name, and the claim graph
   workflow           layer 3: the workflows, and a target's next steps
-  agents             layer 4: the playbooks, recipes and templates agents follow
+  agents             layer 4: the skills agents follow, with their recipes and templates
 
 Steps (veriphy layers step <name> …, or veriphy.run(name, target, …) in Python):
   appendix           derived   write the verification appendix of a source: each claim with its level and what caps it
@@ -462,26 +462,26 @@ checker: …/oo-horn…
 
 ## 6. Hand the work to an agent
 
-Every pack ships a *playbook* named after it: the instructions an agent follows to check the pack's claims. Some packs
-also ship *skills*, which run a whole job in Claude Code. `agents path` says where a pack's files are, `agents list`
-names them, and `agents show` prints one:
+Agents work at layer 4, through *skills*. Every pack ships a skill named after it, which tells an agent how to check
+the pack's claims, and some packs ship more for longer jobs. A skill is a directory with a `SKILL.md`. `agents path`
+says where a pack's skills are, `agents list` names them, and `agents show` prints one by its name:
 
 ```console
 $ veriphy layers agents path --pack statistics
 …/packs/statistics/agents
 $ veriphy layers agents list --pack statistics
-reproduce.md
 skills/reproduce/SKILL.md
-statistics.md
-$ veriphy layers agents show statistics.md
-# Check statistics claims
+skills/statistics/SKILL.md
+$ veriphy layers agents show statistics
+---
+name: statistics
 …
 ```
 
-In Claude Code, the `/veriphy:check` skill follows a pack's playbook for any claim: it runs `workflow next`, does the
-agent's steps, and lets `workflow run` do the rest. The [agents and skills page](skills.md) shows it at work. `agents
-copy` copies
-a template into the workspace. Only the `math` pack has templates, so the [math guide](../packs/math_guide.md) shows it.
+In Claude Code, `/veriphy:statistics` runs that skill on a claim: it runs `workflow next`, writes and records what the
+agent steps ask for, and lets `workflow run` do the rest. `/veriphy:check` hands each claim of a source to the skill
+of the pack that checks it. The [agents and skills page](skills.md) shows it at work. `agents copy` copies a template
+into the workspace. Only the `math` pack has templates, so the [math guide](../packs/math_guide.md) shows it.
 
 ## 7. From Python
 

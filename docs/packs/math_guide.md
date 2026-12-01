@@ -84,9 +84,9 @@ and a recipe per technique. Each certificate is written for the goal in hand and
 ## Skills
 
 `prove` calls `certify` for each computational core, and the `ontology` pack's `research` skill calls `prove` for each
-claim of a paper. The skills are thin wrappers around playbooks that ship with the Python package: `math.md`,
-`prove.md`, `certify.md` and `recipes/`, in the directory `veriphy layers agents path --pack math` prints, and
-`research.md` in the `ontology` pack's. The [agents and skills page](../overview/skills.md) explains skills.
+claim of a paper. Each skill is a directory in the pack's `agents/skills/`, with its `SKILL.md`: `math`, `prove`, and
+`certify`, whose recipes sit beside it in `recipes/`. `veriphy layers agents path --pack math` prints where they are, and
+the [agents and skills page](../overview/skills.md) explains skills.
 
 ### `prove`: from a statement to a proof
 

@@ -7,7 +7,8 @@
   `scalarCurvature`, `lieMetric` and `IsKilling`, or about differential forms with `extDeriv`, `wedge` and `hodge`.
 - Copy the asset into the project with
   `veriphy layers agents copy assets/VeriphyAssets/CoordinateGeometry` and declare the `VeriphyAssets`
-  library (see the user guide). It imports mathlib only: partial derivatives are `deriv` along `Function.update`, the inverse metric is
+  library (see the user guide). It imports mathlib only: partial derivatives are `deriv` along `Function.update`, the
+  inverse metric is
   mathlib's `Matrix.inv`.
 - SageManifolds computes the components (`christoffel_symbols(metric)`). Lean proves each component from the
   definitions: the inverse metric as a matrix identity (its determinant nonzero by a hypothesis such as
@@ -67,7 +68,8 @@ example : CoordinateGeometry.IsKilling sphere ![fun _ => 0, fun _ => 1] := by
   veriphy certify "proof = killing_proof(unfold=['sphere'])"
 ```
 
-`src/veriphy/packs/math/lean/VeriphyTest/SageRun.lean` also proves every Christoffel symbol of Minkowski space zero, an exact 1-form on ℝ³ with
+`src/veriphy/packs/math/lean/VeriphyTest/SageRun.lean` also proves every Christoffel symbol of Minkowski space zero, an
+exact 1-form on ℝ³ with
 its primitive, and `F_μν F^μν = 2 (B² - E²)`.
 
 ## Failure modes

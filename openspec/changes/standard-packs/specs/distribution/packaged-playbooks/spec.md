@@ -10,8 +10,8 @@
 
 #### Scenario: The statistics playbooks
 - **WHEN** `veriphy layers agents list --pack statistics` runs
-- **THEN** it lists `skills/reproduce/SKILL.md` and `statistics.md`, and no math recipe
+- **THEN** it lists `skills/reproduce/SKILL.md` and `skills/statistics/SKILL.md`, and no math recipe
 
 #### Scenario: Searching the workspace's packs
 - **WHEN** a workspace lists `packs: [math]` and `veriphy layers agents show recipes/sos` runs
-- **THEN** it prints the math pack's recipe
+- **THEN** it prints the math pack's recipe, `skills/certify/recipes/sos.md`

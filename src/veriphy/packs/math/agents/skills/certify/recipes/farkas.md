@@ -2,13 +2,15 @@
 
 ## When to use
 
-- The goal is `False`, `a ≤ b` or `a < b`, and it follows *linearly* from `=`, `≤`, `<` hypotheses over an ordered field.
+- The goal is `False`, `a ≤ b` or `a < b`, and it follows *linearly* from `=`, `≤`, `<` hypotheses over an ordered
+  field.
 - `linarith` is too slow, or times out (large systems such as anomaly-cancellation conditions).
 - A `≤`/`<` goal is negated automatically.
 
 ## Template
 
-Copy it to the project's `.veriphy/certificates/farkas.sage` (or a more specific name), adapt the lines marked `EDIT`, keep its `SCRIPT` declaration, and run it with `veriphy certify "<name>.sage"`.
+Copy it to the project's `.veriphy/certificates/farkas.sage` (or a more specific name), adapt the lines marked `EDIT`,
+keep its `SCRIPT` declaration, and run it with `veriphy certify "<name>.sage"`.
 
 ```sage
 SCRIPT = {
@@ -60,6 +62,9 @@ example (a b c : ℚ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c)
 
 ## Failure modes
 
-- **"the hypotheses are consistent: no Farkas certificate":** the goal does not follow linearly. Nonlinear hypotheses are ignored (weight 0). Try `hint_search` (products of hypotheses), or add the missing fact.
-- **"refute needs the problem carrier type":** no hypothesis or goal fixed the type. State one hypothesis over the field explicitly.
-- **`norm_num at hκ` leaves a goal:** κ came out as zero with a non-strict combination. That means the LP was degenerate; report it.
+- **"the hypotheses are consistent: no Farkas certificate":** the goal does not follow linearly. Nonlinear hypotheses
+  are ignored (weight 0). Try `hint_search` (products of hypotheses), or add the missing fact.
+- **"refute needs the problem carrier type":** no hypothesis or goal fixed the type. State one hypothesis over the field
+  explicitly.
+- **`norm_num at hκ` leaves a goal:** κ came out as zero with a non-strict combination. That means the LP was
+  degenerate; report it.

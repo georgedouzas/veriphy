@@ -11,14 +11,34 @@ The framework itself is not a pack you choose: records, levels, workflows, `clai
 `record-statement` and `record-claims` are in every workspace. Everything else, the claim graph included, comes from a
 pack, and no pack is selected by default.
 
-## The shipped packs
+## A pack adds to every layer
 
-Every shipped pack checks claims with the standard library of its field, so a check means what the field already
-takes it to mean: SciPy recomputes a p-value, Biopython reads a FASTA file, RDKit reads a molecule.
+| Layer | A pack adds |
+|---|---|
+| 0. Primitives | its operations and the tools they run |
+| 1. Steps | its checks, each a `veriphy layers step <name>` command, and the levels they grant |
+| 2. Claims | its conventions, and commands it mounts under `veriphy layers claims` |
+| 3. Workflows | a `check-<pack>` workflow, and any others |
+| 4. Agents | a skill named after it, run as `/veriphy:<pack>`, and any others |
+
+Packs come in two kinds. A *cross-domain* pack is a method any field can use. A *domain* pack is a field, or a
+subfield nested in it. Each pack's `pack.yaml` says its `kind`.
+
+## Cross-domain packs
+
+| Pack | Method | Steps | Install |
+|---|---|---|---|
+| [`ontology`](ontology.md) | a source's claims as a graph: what each rests on, the conventions it assumes, clashes, with reasoning checked by `oo-horn` | `validate`, `reason`, `appendix`, `check-concepts` | `veriphy[ontology]`: rdflib, pySHACL, pyoxigraph |
+
+A domain pack can build on a cross-domain one: `social-science` and `life-sciences` require `ontology`.
+
+## Domain packs
+
+Every domain pack checks claims with the standard library of its field, so a check means what the field already takes
+it to mean: SciPy recomputes a p-value, Biopython reads a FASTA file, RDKit reads a molecule.
 
 | Pack | Field | Steps | Levels | Install |
 |---|---|---|---|---|
-| [`ontology`](ontology.md) | a source's claims as a graph: what each rests on, the conventions it assumes, clashes | `validate`, `reason`, `appendix`, `check-concepts` | | `veriphy[ontology]`: rdflib, pySHACL, pyoxigraph |
 | [`math`](math.md) | mathematics, and mathematical physics, in Lean | `check`, `levels`, `sample`, `record-proof` | `oracle-test` < `kernel-test` < `lean-proof` < `certificate` | `veriphy[math]`: passagemath; Lean |
 | [`statistics`](statistics.md) | analyses of data, and the statistics papers report | `reproduce`, `robustness`, `check-p-value`, `check-mean` | `recomputed` < `reproduced` < `robust` | `veriphy[statistics]`: pandas, SciPy, statsmodels |
 | [`social-science`](social_science.md) | surveys and studies: their scales and constructs | `check-reliability`, and the `statistics` steps | those of `statistics` | `veriphy[social-science]`: `ontology`, pingouin |
@@ -39,7 +59,7 @@ statistics/    epidemiology
 economics/     econometrics
 physics/       particle-physics  general-relativity
 life-sciences/ genomics
-ontology/  social-science/  chemistry/
+social-science/  chemistry/
 ```
 
 | Pack | Builds on | Checks | Steps | Level | Install |
@@ -245,11 +265,11 @@ Every shipped pack has the same parts, and a test checks them. A pack of your ow
 
 | Part | Holds |
 |---|---|
-| `pack.yaml` | its keys in the order `version`, `name`, `description`, `install`, `requires`, `levels`, `conventions`, `tools`, `primitives`, `scopes`, `steps`, `workflows`, `commands` |
+| `pack.yaml` | its keys in the order `version`, `name`, `description`, `kind`, `install`, `requires`, `levels`, `conventions`, `tools`, `primitives`, `scopes`, `steps`, `workflows`, `commands` |
 | a `check-<pack>` workflow | starting with `record-claims`, then the pack's own checks |
 | `primitives/` | the Python its primitives call |
-| `agents/<pack>.md` | its playbook: how an agent checks the pack's claims, which the `/veriphy:check` skill follows |
-| `agents/skills/` | its own skills, if it does a longer job than one claim at a time |
+| `agents/skills/<pack>/SKILL.md` | its skill: how an agent checks the pack's claims, run as `/veriphy:<pack>` |
+| `agents/skills/<name>/` | any other skills, for longer jobs, each with its `SKILL.md` and the files it uses |
 | a docs page | a title, an introduction and examples; the Install, Steps, Levels, Conventions, Workflows and Agents sections are generated from `pack.yaml` |
 | examples | `claims.md`, the claims its page checks, and their data |
 

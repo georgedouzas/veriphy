@@ -93,7 +93,8 @@ def _levels(pack: str, levels: Mapping[str, object], sources: Mapping[str, str])
         ]
     lines += ['| Level | Trust class | Above | Means |', '|---|---|---|---|']
     for name in own:
-        spec = levels[name] if isinstance(levels[name], dict) else {}
+        declared = levels[name]
+        spec: dict[str, object] = declared if isinstance(declared, dict) else {}
         meaning = _escape(str(spec.get('description', '')))
         lines.append(f'| `{name}` | {spec.get("trust", "")} | `{spec.get("above", "")}` | {meaning} |')
     return [*lines, '']

@@ -17,18 +17,20 @@ score, or committing to the target repo beyond what the caller asked for.
 Paths in this playbook are relative to its directory, which `veriphy layers agents path` prints. The
 playbooks ship with the installed `veriphy` package, at the version of its toolkit.
 
-## Setup
+## Workspace
+
+Check the workspace once per session: `veriphy pack list` lists `math`, selected in `veriphy.yaml`, and
+`veriphy config check` passes. If it names a missing module, ask the user to run `pip install 'veriphy[math]'` and
+stop.
 
 Verify the installation once per session: Sage answers
 `veriphy layers primitive run sage.ping --input empty.json` (with `{}` in `empty.json`), and
 the Lean workspace you prove in requires Veriphy and builds. If either fails,
 walk the user through the README's install section instead of proceeding.
 
-Sequence the work with the `check-math` workflow: `veriphy layers workflow next check-math <file>` names the next step, and
-`veriphy layers workflow run check-math <file> --declaration <name>` runs the steps that are not yours until it needs you
-(`formalize`, `prove`: record your file with `veriphy layers step <step> <file> --by agent`). Take no step it did not name.
+## Method
 
-## Preconditions
+### Preconditions
 
 - The Lean workspace requires Veriphy and builds (`lake build`).
 - If the statement refers to another library's definitions, the caller has
@@ -38,7 +40,7 @@ Sequence the work with the `check-math` workflow: `veriphy layers workflow next 
 - Sage answers: `veriphy layers primitive run sage.ping --input empty.json`, with `{}` in
   `empty.json` (if it fails: `pip install 'veriphy[math]'`).
 
-## Loop
+### Loop
 
 1. **Formalize the statement** (skip if the caller gave formal Lean). Mimic
    the target file's local conventions. When the statement is a claim of the
@@ -174,7 +176,35 @@ Sequence the work with the `check-math` workflow: `veriphy layers workflow next 
    What to do with the result — commit, PR, record-keeping — is the caller's
    decision, not this playbook's.
 
-## Hard rules
+## Layer 3: the workflow
+
+```text
+veriphy layers workflow next check-math <file>
+veriphy layers step record-statement <file> --by <your name>
+veriphy layers workflow run check-math <file> --declaration <name>
+veriphy layers step record-proof <file> --by <your name>
+```
+
+`check-math` runs `record-statement`, `sample`, `check`, `record-proof` and `check` again. Take no step it did not name.
+
+## Layer 1: the steps
+
+- `veriphy layers step sample <file> <declaration> --informal "<your reading>"` tests the statement at values meeting
+  its hypotheses.
+- `veriphy layers step check <file>` has Lean check the file, and records each declaration's axioms.
+- `veriphy layers step levels <module>` records the level Lean reads for each declaration.
+
+## Layer 0: the primitives
+
+The steps run `sample` (`lean.serialize` and `sage.sample`), `lean.check` and `lean.levels`. In a proof, the
+`veriphy certify` tactic runs the `certify` primitive: `veriphy layers primitive describe certify` shows its parts.
+
+## Layer 2: the claims
+
+`veriphy layers claims list` gives each claim's level. With the `ontology` pack, `veriphy layers claims slice <source>
+<claim>` gives the conventions a claim assumes, and `veriphy layers claims levels` its effective level.
+
+## Rules
 
 - The user supplies the target and owns the outcome. Never open PRs, commit to
   target repos beyond what was asked, or keep score anywhere.

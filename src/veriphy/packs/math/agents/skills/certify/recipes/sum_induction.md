@@ -13,7 +13,8 @@
 
 ## Template
 
-Copy it to the project's `.veriphy/certificates/sum_induction.sage` (or a more specific name), adapt the lines marked `EDIT`, keep its `SCRIPT` declaration, and run it with `veriphy certify "<name>.sage"`.
+Copy it to the project's `.veriphy/certificates/sum_induction.sage` (or a more specific name), adapt the lines marked
+`EDIT`, keep its `SCRIPT` declaration, and run it with `veriphy certify "<name>.sage"`.
 
 ```sage
 SCRIPT = {
@@ -47,4 +48,5 @@ example (n : ℕ) :
 ## Failure modes
 
 - **`ring1` fails in a case:** the stated closed form is wrong. Recompute it in Sage and compare.
-- **The sum is not over `Finset.range n`:** reindex first (`Finset.sum_range_succ`, `Finset.range_eq_Ico`), or adapt the emitted induction.
+- **The sum is not over `Finset.range n`:** reindex first (`Finset.sum_range_succ`, `Finset.range_eq_Ico`), or adapt the
+  emitted induction.

@@ -107,4 +107,4 @@ steps:
       claim: {optional: true, record: true, help: the claim that uses it}
 
 workflows:
-  check-particle-physics: [record-claims, check-pdg, check-prediction]
+  check-particle-physics: [record-claims, check-prediction]

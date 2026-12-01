@@ -5,41 +5,81 @@ description: Check life science claims with Veriphy's life-sciences pack: sequen
 
 # Check life science claims
 
-Check claims about sequences with Biopython, such as a sequence's length, GC content, motif or translation.
+Check claims about sequences with Biopython, such as a sequence's length, GC content, motif or translation. This skill
+works at layer 4: it drives the `check-life-sciences` workflow of layer 3, which runs the steps of layer 1, and reports
+from the claims of layer 2.
 
-## Set up
+## Workspace
 
-Check the workspace once per session. Its `veriphy.yaml` selects the pack:
+Check the workspace once per session. `veriphy pack list` names its packs: it must list `life-sciences`, selected in
+`veriphy.yaml`. `veriphy config check` must pass. If it names a missing module, ask the user to run `pip install
+'veriphy[life-sciences]'` and stop.
 
 ```yaml
 version: 1
 packs: [life-sciences]
 ```
 
-`veriphy config check` passes when the pack's libraries are installed. If it names a missing module, ask the user to run
-`pip install 'veriphy[life-sciences]'` and stop.
+## Method
 
-## The workflow
+### Finding the claims
+
+A life-sciences claim this pack checks is a property of a sequence: its length, its GC content, a motif it holds, or
+the protein it translates to. Look in the methods, in figure legends and in supplementary tables, and find the
+sequence file the source publishes, in FASTA.
+
+### Turning a claim into inputs
+
+- Give the FASTA file, and `--record <id>` when the file holds more than one sequence.
+- Give each property the claim states: `--length 720`, `--gc 0.39` as a fraction, `--motif GCTAGCAAAGGA`, or
+  `--protein <sequence>` for the translation in the standard code, to the first stop.
+- For a claim that a protein takes part in a process, such as a Gene Ontology term, use the `ontology` pack's
+  `check-concepts` with the ontology file.
+
+### A worked example
+
+The examples' `claims.md` says the GFP coding sequence is 720 bases long, with GC content 0.39:
+
+```text
+veriphy layers step record-claims claims.md --claim gfp-length --by <your name>
+veriphy layers workflow run check-life-sciences gfp-length --fasta sequences.fasta --length 720 --gc 0.39
+```
+
+`check-sequence` accepts it. Claiming 717 bases instead is refused, naming the length it found.
+
+### Reading the result
+
+- `accepted`: every property given matches the record.
+- `refused`: the step names the property, what it found and what the claim says. A length off by three often means
+  the source counted the sequence without its stop codon.
+
+## Layer 3: the workflow
 
 The `check-life-sciences` workflow runs `record-claims`, `check-sequence`. Work on one claim at a time, named by a short
 label such as `eq-3` or `table-2-mean`:
 
-1. `veriphy layers workflow next check-life-sciences <claim>` names the next step and the command to type.
-2. Write the claim down in a file, in the source's words, with where it is stated. Record it with `veriphy layers step
-   record-claims <file> --claim <claim> --by <your name>`.
-3. `veriphy layers workflow run check-life-sciences <claim>`, with the inputs below as options, runs the remaining steps
-   and records each.
+```text
+veriphy layers workflow next check-life-sciences <claim>
+veriphy layers step record-claims <file> --claim <claim> --by <your name>
+veriphy layers workflow run check-life-sciences <claim> --<input> <value> …
+```
 
-The same records always give the same next step, so stop and resume at any point.
+`workflow next` names the next step and the command to type. When it is `record-claims`, an agent step, write the claim
+down in a file, in the source's words, with where the source states it, and record it with `record-claims`. Then
+`workflow run` runs every step that needs no agent, with the inputs of layer 1 below as options, and stops at the next
+agent step or at the end. The same records always give the same next step, so stop and resume at any point.
 
-## Steps
+## Layer 1: the steps
+
+Each step is one recorded check. The workflow runs them, and you can run one yourself with its command. Every step also
+takes `--claim <claim>`, so its record counts towards the claim.
 
 ### `check-sequence`
 
 Check a sequence's length, GC fraction, motifs or translation, as a claim gives them.
 
-```
-veriphy layers step check-sequence <fasta> --claim <claim>
+```text
+veriphy layers step check-sequence <fasta>
 ```
 
 - `<fasta>` (required): the sequences
@@ -49,17 +89,36 @@ veriphy layers step check-sequence <fasta> --claim <claim>
 - `--motif` (optional): a motif the claim says the sequence contains
 - `--protein` (optional): the claimed translation, standard code, to the first stop
 
-It grants `sequence-checked` when it accepts.
+It grants `sequence-checked` when it agrees with the claim.
 
-## Report
+## Layer 0: the primitives
+
+Each step runs one primitive, an operation that records nothing. You never need to run one, but `veriphy layers
+primitive describe <primitive>` shows what a step runs, and `veriphy layers primitive run <primitive> --input <file>`
+runs it by hand on a JSON input.
+
+| Step | Primitive |
+|---|---|
+| `check-sequence` | `seq.check` |
+
+## Layer 2: the claims
+
+`veriphy layers claims list` prints each claim the records name, with its highest level and that level's trust class.
+Report from it, not from memory. If the workspace also selects the `ontology` pack, `veriphy layers claims levels` shows
+how far each claim is verified once the claims it rests on count, and `veriphy layers claims clashes` the claims resting
+on conventions that exclude each other.
 
 For each claim, report:
 
 - the claim and where the source states it;
-- the step's result in its own words (`agrees`, `differs`, `accepted`, `refused`), with what it found and what the claim
-  says;
-- the level with its trust class, as `veriphy layers claims list` prints it;
-- the record's path, from the step's output.
+- each step's result in its own words (`agrees`, `differs`, `accepted`, `refused`), with what it found and what the
+  claim says;
+- the level with its trust class, as `claims list` prints it;
+- the records' paths, from the steps' output.
 
-Never call a claim true or proved unless its level is of the `kernel` class. A check that differs is a finding: report
-both values, and do not change the claim to make it agree.
+## Rules
+
+- Never change a claim, a number or an input to make a check agree. A check that differs is a finding: report both
+  values.
+- Never call a claim true or proved unless its level is of the `kernel` class.
+- Never write in `.veriphy/runs/`: the steps write the records.

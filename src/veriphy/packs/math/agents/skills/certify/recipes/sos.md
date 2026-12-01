@@ -10,7 +10,8 @@
 
 ## Template
 
-Copy it to the project's `.veriphy/certificates/sos.sage` (or a more specific name), adapt the lines marked `EDIT`, keep its `SCRIPT` declaration, and run it with `veriphy certify "<name>.sage"`.
+Copy it to the project's `.veriphy/certificates/sos.sage` (or a more specific name), adapt the lines marked `EDIT`, keep
+its `SCRIPT` declaration, and run it with `veriphy certify "<name>.sage"`.
 
 ```sage
 SCRIPT = {
@@ -72,6 +73,9 @@ example (a b : ℚ) : a * b ≤ (a ^ 2 + b ^ 2) / 2 := by
 
 ## Failure modes
 
-- **"rounding the SDP solution did not give an exact positive semidefinite Gram matrix":** `p` has real zeros, and every Gram matrix sits on the boundary. Put the squares you expect in `HINTS` (the hinted route is exact).
-- **"the polynomial is not a sum of squares":** it may still be nonnegative (the Motzkin polynomial is one). Try `hint_search`, a `case_split` on signs, or multiply by a positive factor first.
-- **`linear_combination` fails in Lean:** the goal compared against something other than 0. Restate it as `0 ≤ rhs - lhs`, or use `farkas`/`hint_search`.
+- **"rounding the SDP solution did not give an exact positive semidefinite Gram matrix":** `p` has real zeros, and every
+  Gram matrix sits on the boundary. Put the squares you expect in `HINTS` (the hinted route is exact).
+- **"the polynomial is not a sum of squares":** it may still be nonnegative (the Motzkin polynomial is one). Try
+  `hint_search`, a `case_split` on signs, or multiply by a positive factor first.
+- **`linear_combination` fails in Lean:** the goal compared against something other than 0. Restate it as `0 ≤ rhs -
+  lhs`, or use `farkas`/`hint_search`.

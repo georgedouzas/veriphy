@@ -19,7 +19,8 @@
 
 ## Template
 
-Copy it to the project's `.veriphy/certificates/<claim>_test.sage`, adapt the lines marked `EDIT`, keep its `SCRIPT` declaration,
+Copy it to the project's `.veriphy/certificates/<claim>_test.sage`, adapt the lines marked `EDIT`, keep its `SCRIPT`
+declaration,
 and run it with `#veriphy test <claim> "<claim>_test.sage"`.
 
 ```sage

@@ -5,7 +5,8 @@ checks come as a *pack*, and each pack's libraries come with an extra of the sam
 
 ## A field's checks
 
-Install the extra of each pack you need:
+Install the extra of each pack you need. `ontology` is a cross-domain pack, a method any field can use; the others
+are domain packs:
 
 ```sh
 pip install 'veriphy[statistics]'

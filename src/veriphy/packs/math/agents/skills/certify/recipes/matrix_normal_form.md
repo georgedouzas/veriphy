@@ -10,7 +10,8 @@
 
 ## Template
 
-Copy it to the project's `.veriphy/certificates/matrix_normal_form.sage` (or a more specific name), adapt the lines marked `EDIT`,
+Copy it to the project's `.veriphy/certificates/matrix_normal_form.sage` (or a more specific name), adapt the lines
+marked `EDIT`,
 keep its `SCRIPT` declaration, and run it with `veriphy certify "<name>.sage"`.
 
 ```sage

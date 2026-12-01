@@ -7,7 +7,8 @@
 
 ## Template
 
-Copy it to the project's `.veriphy/certificates/case_split.sage` (or a more specific name), adapt the lines marked `EDIT`, keep its `SCRIPT` declaration, and run it with `veriphy certify "<name>.sage"`.
+Copy it to the project's `.veriphy/certificates/case_split.sage` (or a more specific name), adapt the lines marked
+`EDIT`, keep its `SCRIPT` declaration, and run it with `veriphy certify "<name>.sage"`.
 
 ```sage
 SCRIPT = {
@@ -38,5 +39,6 @@ example (x : ℚ) : 0 ≤ x * x := by
 
 ## Failure modes
 
-- **A branch fails:** give that branch its own recipe, for example a `farkas` or `sos` script run inside it as a nested `steps`.
+- **A branch fails:** give that branch its own recipe, for example a `farkas` or `sos` script run inside it as a nested
+  `steps`.
 - **More than two cases:** nest `by_cases`, or use `rcases` on a disjunction lemma (`le_or_lt`, `lt_trichotomy`).

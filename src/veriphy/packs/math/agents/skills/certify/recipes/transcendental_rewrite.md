@@ -2,13 +2,17 @@
 
 ## When to use
 
-- The goal is an identity between `Real.exp`, `Real.log`, `Real.sqrt`, `Real.sin`, `Real.cos` expressions that a short chain of named mathlib lemmas proves: `exp_add`, `sin_sq_add_cos_sq`, `log_mul`, `sqrt_mul_self`.
-- Sage confirms the identity first (`goal.expr` simplifies to 0), so a false statement is caught before any Lean is written.
-- `lemma_rewrite` passes each side condition (`x ≠ 0`, `0 ≤ u`) as the hypothesis that states it, or as `(by <tactic>)` from `proofs`, and fails naming any condition it cannot discharge.
+- The goal is an identity between `Real.exp`, `Real.log`, `Real.sqrt`, `Real.sin`, `Real.cos` expressions that a short
+  chain of named mathlib lemmas proves: `exp_add`, `sin_sq_add_cos_sq`, `log_mul`, `sqrt_mul_self`.
+- Sage confirms the identity first (`goal.expr` simplifies to 0), so a false statement is caught before any Lean is
+  written.
+- `lemma_rewrite` passes each side condition (`x ≠ 0`, `0 ≤ u`) as the hypothesis that states it, or as `(by <tactic>)`
+  from `proofs`, and fails naming any condition it cannot discharge.
 
 ## Template
 
-Copy it to the project's `.veriphy/certificates/transcendental_rewrite.sage` (or a more specific name), adapt the lines marked `EDIT`, keep its `SCRIPT` declaration, and run it with `veriphy certify "<name>.sage"`.
+Copy it to the project's `.veriphy/certificates/transcendental_rewrite.sage` (or a more specific name), adapt the lines
+marked `EDIT`, keep its `SCRIPT` declaration, and run it with `veriphy certify "<name>.sage"`.
 
 ```sage
 SCRIPT = {
@@ -58,7 +62,12 @@ example (x : ℝ) : Real.sin x ^ 2 + Real.cos x ^ 2 = 1 := by
 
 ## Failure modes
 
-- **"Sage cannot confirm the identity":** the statement is false, or it holds only under conditions Sage does not assume (branch cuts, signs). Check the statement numerically; for conditional identities, list the rewrites and their side conditions in `REWRITES`.
-- **"no rewrite in the tables applies":** list the rewrites in `REWRITES`, as `(lemma, right_to_left, [side conditions])`, or add a rewrite entry to the project's `.veriphy/translations/` so that every later goal of this shape finds it. Find lemma names with `exact?` or the mathlib docs.
-- **"side condition … is not stated":** add the hypothesis, or prove it in place with `PROOFS = {'0 < x': 'positivity'}`.
+- **"Sage cannot confirm the identity":** the statement is false, or it holds only under conditions Sage does not assume
+  (branch cuts, signs). Check the statement numerically; for conditional identities, list the rewrites and their side
+  conditions in `REWRITES`.
+- **"no rewrite in the tables applies":** list the rewrites in `REWRITES`, as `(lemma, right_to_left, [side
+  conditions])`, or add a rewrite entry to the project's `.veriphy/translations/` so that every later goal of this shape
+  finds it. Find lemma names with `exact?` or the mathlib docs.
+- **"side condition … is not stated":** add the hypothesis, or prove it in place with `PROOFS = {'0 < x':
+  'positivity'}`.
 - **The rewrite leaves a goal:** set `CLOSE` to the tactic that finishes it (`ring`, `field_simp`, `norm_num`).

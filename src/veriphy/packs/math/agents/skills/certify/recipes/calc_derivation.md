@@ -3,11 +3,13 @@
 ## When to use
 
 - A long manipulation: substitutions, expansions, normal forms, as in physics derivations.
-- Sage computes the intermediate expressions. Each `calc` step closes with its own tactic (`ring`, `field_simp`, `norm_num`), so a failure points at one step.
+- Sage computes the intermediate expressions. Each `calc` step closes with its own tactic (`ring`, `field_simp`,
+  `norm_num`), so a failure points at one step.
 
 ## Template
 
-Copy it to the project's `.veriphy/certificates/calc_derivation.sage` (or a more specific name), adapt the lines marked `EDIT`, keep its `SCRIPT` declaration, and run it with `veriphy certify "<name>.sage"`.
+Copy it to the project's `.veriphy/certificates/calc_derivation.sage` (or a more specific name), adapt the lines marked
+`EDIT`, keep its `SCRIPT` declaration, and run it with `veriphy certify "<name>.sage"`.
 
 ```sage
 SCRIPT = {
@@ -40,5 +42,6 @@ example (x : ℚ) : (x + 1) ^ 2 - 1 = x * (x + 2) := by
 
 ## Failure modes
 
-- **One step fails:** that intermediate is wrong, or needs a hypothesis. Split the step in two, or justify it with `linear_combination h` instead of `ring`.
+- **One step fails:** that intermediate is wrong, or needs a hypothesis. Split the step in two, or justify it with
+  `linear_combination h` instead of `ring`.
 - **Denominators:** justify the step with `field_simp` then `ring`, and keep the nonzero facts in the context.

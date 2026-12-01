@@ -2,12 +2,14 @@
 
 ## When to use
 
-- The goal is `∃ x₁ … xₙ, P`, with `P` a conjunction of equations, linear inequalities and `≠`, in the bound variables only.
+- The goal is `∃ x₁ … xₙ, P`, with `P` a conjunction of equations, linear inequalities and `≠`, in the bound variables
+  only.
 - Examples: eigenvectors and null vectors, feasible points, explicit counterexamples, rational roots.
 
 ## Template
 
-Copy it to the project's `.veriphy/certificates/witness.sage` (or a more specific name), adapt the lines marked `EDIT`, keep its `SCRIPT` declaration, and run it with `veriphy certify "<name>.sage"`.
+Copy it to the project's `.veriphy/certificates/witness.sage` (or a more specific name), adapt the lines marked `EDIT`,
+keep its `SCRIPT` declaration, and run it with `veriphy certify "<name>.sage"`.
 
 ```sage
 SCRIPT = {
@@ -92,6 +94,8 @@ example : ∃ v₁ v₂ : ℚ, 2 * v₁ + v₂ = 3 * v₁ ∧ v₁ + 2 * v₂ = 
 
 ## Failure modes
 
-- **"no rational witness found":** the solutions may be irrational. Check with Sage's `solve`. If they are, state the witness by hand (for example `Real.sqrt 2`) and prove the side goals.
+- **"no rational witness found":** the solutions may be irrational. Check with Sage's `solve`. If they are, state the
+  witness by hand (for example `Real.sqrt 2`) and prove the side goals.
 - **"the inequalities are infeasible":** the statement is false. Report `statement-suspect` with the reason.
-- **`norm_num` leaves a side goal:** the body has a nonlinear side condition at the witness. Replace `norm_num()` with `steps(norm_num(), nlinarith())`, or a specific tactic.
+- **`norm_num` leaves a side goal:** the body has a nonlinear side condition at the witness. Replace `norm_num()` with
+  `steps(norm_num(), nlinarith())`, or a specific tactic.

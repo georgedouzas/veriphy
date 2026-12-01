@@ -3,11 +3,13 @@
 ## When to use
 
 - An equality goal `lhs = rhs` where the next step needs the factored form of `lhs`: roots, signs, cancellation.
-- It does **not** close the goal: it leaves `factored = rhs` open, so follow it with a tactic (`ring`, a lemma about the factors, …).
+- It does **not** close the goal: it leaves `factored = rhs` open, so follow it with a tactic (`ring`, a lemma about the
+  factors, …).
 
 ## Template
 
-Copy it to the project's `.veriphy/certificates/factor_rewrite.sage` (or a more specific name), adapt the lines marked `EDIT`, keep its `SCRIPT` declaration, and run it with `veriphy certify "<name>.sage"`.
+Copy it to the project's `.veriphy/certificates/factor_rewrite.sage` (or a more specific name), adapt the lines marked
+`EDIT`, keep its `SCRIPT` declaration, and run it with `veriphy certify "<name>.sage"`.
 
 ```sage
 SCRIPT = {
@@ -41,5 +43,7 @@ example (x : ℚ) : x ^ 4 - 1 = (x - 1) * (x + 1) * (x ^ 2 + 1) := by
 
 ## Failure modes
 
-- **"the goal must be a polynomial equality lhs = rhs":** the goal has no polynomial form. Normalize it first (`field_simp`, `push_cast`).
-- **The factored form does not help:** factor over QQ only. Irrational factors need a substitution (see `calc_derivation`).
+- **"the goal must be a polynomial equality lhs = rhs":** the goal has no polynomial form. Normalize it first
+  (`field_simp`, `push_cast`).
+- **The factored form does not help:** factor over QQ only. Irrational factors need a substitution (see
+  `calc_derivation`).

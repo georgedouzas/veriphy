@@ -4,8 +4,17 @@ Veriphy is built for agents to do the writing and for Veriphy to do the checking
 claims down, and runs the checks. Veriphy records each check and says how far each claim is verified. The agent is
 never trusted: a claim's level comes from Veriphy's records, not from what the agent says.
 
-This page explains how to use Veriphy through agents. Claude Code runs the work with *skills*. Any other agent can
-follow the same *playbooks*.
+Agents work at the top layer, layer 4, and act only through the layers below it:
+
+```text
+ skill (layer 4)  ──asks──▶  workflow (layer 3)  ──runs──▶  steps (layer 1)  ──run──▶  primitives (layer 0)
+       │                                                         │
+       └── writes files that agent steps record                  └── write records, which claims (layer 2) read
+```
+
+What a pack gives agents is a *skill*: a directory `agents/skills/<name>/` holding a `SKILL.md`, which starts with the
+skill's `name` and a `description` of when to use it, followed by its instructions, and any files it uses beside it.
+Claude Code runs skills as commands. Any other agent can read the same files.
 
 ## Install the plugin
 
@@ -21,9 +30,13 @@ The skills run the `veriphy` command, so install Veriphy with the extras of the 
 
 ## The skills
 
+Every pack ships a skill named after it, such as `/veriphy:statistics` or `/veriphy:physics`, which checks that
+pack's claims with its `check-<pack>` workflow. A few skills do longer jobs:
+
 | Skill | Pack | Does | Workflow |
 |---|---|---|---|
-| `/veriphy:check` | any | checks the claims of a source, in any field the workspace has a pack for | the pack's `check-<pack>` |
+| `/veriphy:check` | any | checks the claims of a source, handing each to the skill of the pack that checks it | the pack's `check-<pack>` |
+| `/veriphy:<pack>` | that pack | checks that pack's claims, one at a time | `check-<pack>` |
 | `/veriphy:reproduce` | `statistics` | reproduces a paper's estimates from its own script and data, and tests their robustness | `check-statistics` |
 | `/veriphy:prove` | `math` | writes a Lean statement for a claim, samples it, proves it, and has Lean check it | `check-math` |
 | `/veriphy:certify` | `math` | closes one Lean goal with a certificate Sage finds and Lean checks | used inside `prove` |
@@ -63,14 +76,15 @@ check-statistics      record-claims, reproduce, robustness
 verify-paper          record-claims, validate, reason, appendix
 ```
 
-### 2. It reads the pack's playbook
+### 2. It uses the pack's skill
 
-The claim is an estimate from a regression, so the `statistics` pack checks it. Its playbook says which steps to run
-and what each needs:
+The claim is an estimate from a regression, so the `statistics` pack checks it, and its skill says which steps to run
+and what each needs. In Claude Code that is `/veriphy:statistics`. Any agent can print it:
 
 ```console
-$ veriphy layers agents show statistics.md
-# Check statistics claims
+$ veriphy layers agents show statistics
+---
+name: statistics
 …
 ```
 
@@ -99,7 +113,7 @@ record-claims trust-education.md: recorded
 
 ### 5. It lets Veriphy run the checks
 
-`workflow run` runs every step that needs no agent, with the inputs the playbook names, and stops at the end or at
+`workflow run` runs every step that needs no agent, with the inputs the pack's skill names, and stops at the end or at
 the next agent step:
 
 ```console
@@ -127,31 +141,54 @@ The skill reports each claim with its level and its trust class, the values each
 paths. It never changes a claim to make a check agree, and never calls a claim proved unless its level is of the
 `kernel` class.
 
-## Playbooks for any agent
+## Skills for any agent
 
-Each pack ships a playbook named after it, such as `statistics.md`. It says how to check the pack's claims: the
-workflow, each step's inputs, and what to report. Any agent can follow it:
+`veriphy layers agents list` names the skills of the workspace's packs, with the files they use, and `show` prints
+one, by its name:
 
 ```console
 $ veriphy layers agents list --pack statistics
-reproduce.md
 skills/reproduce/SKILL.md
-statistics.md
+skills/statistics/SKILL.md
 ```
 
-`veriphy layers agents path --pack <pack>` prints where a pack's files are, to point an agent at them.
+`veriphy layers agents path --pack <pack>` prints the directory that holds a pack's skills, to point an agent at them.
 
-## Writing a playbook and a skill
+## How a skill is laid out
 
-A pack's playbook goes in `agents/<pack>.md`, beside its `pack.yaml`. Write it for an agent that knows nothing of the
-field:
+Every skill has the same sections, in this order. Each layer section names the exact commands the skill runs at that
+layer, so a skill reads as a map of the CLI:
 
-- what the pack checks, and which library checks it;
-- the `check-<pack>` workflow, and how to run it on a claim;
-- each step, with its command, its inputs and the level it grants;
-- what to report, and what never to do, such as changing a claim to make it agree.
+| Section | Holds | CLI |
+|---|---|---|
+| Workspace | the packs the skill needs, and how to check they're installed | `veriphy pack list`, `veriphy config check` |
+| Method | the field's judgment: how to find the claims, turn them into inputs, read the results; a worked example | |
+| Layer 3: the workflow | the workflow the skill drives, and its agent steps | `veriphy layers workflow next \| run`, `record-claims` |
+| Layer 1: the steps | each step it runs, with its command and inputs | `veriphy layers step <step>` |
+| Layer 0: the primitives | what each step runs underneath | `veriphy layers primitive describe \| run` |
+| Layer 2: the claims | what it reports from | `veriphy layers claims list`, and the claim graph's commands |
+| Rules | what the agent must never do | |
 
-The generic `/veriphy:check` skill reads the playbook, so most packs need no skill of their own. A pack that does a
-longer job, such as reproducing a whole paper, can ship one in `agents/skills/<skill>/SKILL.md`. A skill is a Markdown
-file with a `name` and a `description` at its top, the description saying when to use it, followed by the
-instructions. The plugin lists each pack's `agents/skills` directory.
+A test checks that every skill has these sections, and that it names only commands and steps that exist.
+
+## Writing a skill
+
+A pack's own skill goes in `agents/skills/<pack>/SKILL.md`, beside its `pack.yaml`. It starts with its name and when
+to use it:
+
+```markdown
+---
+name: chemistry
+description: Check chemistry claims with Veriphy's chemistry pack: molecules and reactions, checked with RDKit. Use
+  when a source makes claims that the chemistry pack checks.
+---
+```
+
+Then come the sections above. Write the Method for an agent that knows nothing of the field: what a checkable claim
+looks like there, how to turn the source's words into the steps' inputs, a worked example on the pack's examples, and
+what each result usually means. That judgment is what makes a skill useful: the layer sections only say which
+commands to run.
+
+A skill for a longer job, such as reproducing a whole paper, goes in a directory of its own beside it. Files a skill
+uses, such as recipes or templates, go in its directory. The plugin lists each pack's `agents/skills` directory, so
+every skill a pack ships becomes a Claude Code command.

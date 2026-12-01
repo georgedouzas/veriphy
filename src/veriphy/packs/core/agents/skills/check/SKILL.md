@@ -6,7 +6,7 @@ description: Check the claims of a paper, a chapter or a report with Veriphy, in
 Veriphy checks claims with the packs a workspace selects in `veriphy.yaml`. You write down the claims. Veriphy runs
 the checks, records them, and says how far each claim is verified.
 
-## 1. Know the workspace
+## Workspace
 
 Run these once per session:
 
@@ -18,7 +18,9 @@ Run these once per session:
   pack whose claims you check, such as `/veriphy:statistics`. Outside Claude Code, `veriphy layers agents show
   <pack>` prints it.
 
-## 2. Check each claim
+## Method
+
+### 2. Check each claim
 
 Give each claim a short label, such as `eq-3` or `table-2-mean`. Then, for each claim:
 
@@ -32,7 +34,7 @@ Give each claim a short label, such as `eq-3` or `table-2-mean`. Then, for each 
 
 The records decide the next step. You can stop at any point and resume later, and never need to run a step twice.
 
-## 3. Report
+### 3. Report
 
 `veriphy layers claims list` prints each claim with its level and its trust class. If the workspace selects the
 `ontology` pack, also run `veriphy layers step reason` and `veriphy layers claims levels`. These show what each claim
@@ -41,7 +43,32 @@ rests on, and the clashes between them.
 For each claim, report the level with its class, as `robust (reproduction)`, the values the step compared, and the
 record's path.
 
-Hard rules:
+
+## Layer 3: the workflow
+
+```text
+veriphy layers workflow list
+veriphy layers workflow next check-<pack> <claim>
+veriphy layers step record-claims <file> --claim <claim> --by <your name>
+veriphy layers workflow run check-<pack> <claim> --<input> <value> …
+```
+
+## Layer 1: the steps
+
+The pack's skill names its steps and their inputs. `veriphy layers step list` lists every step of the workspace, with
+its pack.
+
+## Layer 0: the primitives
+
+`veriphy layers primitive list` names the primitives of the workspace, each with its trust class and its pack.
+
+## Layer 2: the claims
+
+`veriphy layers claims list` gives each claim's level and trust class. With the `ontology` pack, `veriphy layers claims
+levels` and `clashes` show how the claims rest on each other.
+
+## Rules
+
 - Never change a claim, a number or an input to make a check agree. A check that differs is a finding: report both
   values.
 - Never call a claim proved or true unless its level is of the `kernel` class.

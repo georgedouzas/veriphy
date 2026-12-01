@@ -82,6 +82,13 @@ def entries(pack: str = 'math') -> dict[str, Path]:
 def _denotes(name: str, key: str) -> bool:
     """Return whether a name denotes an entry: a skill by its name, or a file by its path's end, extension optional.
 
+    Args:
+        name: The name given, such as `statistics` or `recipes/sos`.
+        key: The entry's path relative to the pack's content directory.
+
+    Returns:
+        Whether the name denotes the entry.
+
     Examples:
         >>> _denotes('statistics', 'skills/statistics/SKILL.md')
         True

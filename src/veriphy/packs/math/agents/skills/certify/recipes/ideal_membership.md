@@ -8,7 +8,8 @@
 
 ## Template
 
-Copy it to the project's `.veriphy/certificates/ideal_membership.sage` (or a more specific name), adapt the lines marked `EDIT`, keep its `SCRIPT` declaration, and run it with `veriphy certify "<name>.sage"`.
+Copy it to the project's `.veriphy/certificates/ideal_membership.sage` (or a more specific name), adapt the lines marked
+`EDIT`, keep its `SCRIPT` declaration, and run it with `veriphy certify "<name>.sage"`.
 
 ```sage
 SCRIPT = {
@@ -41,6 +42,9 @@ example (a b : ℝ) (h : a + b = 3) (h' : a * b = 2) : a ^ 2 + b ^ 2 = 5 := by
 
 ## Failure modes
 
-- **"the goal does not follow from the equalities (not in the ideal)":** an inequality or a non-polynomial fact is needed. Check the hypothesis list the script prints; try `farkas` or `hint_search`.
-- **"no polynomial equality hypotheses":** the needed fact is an inequality, or is hidden in a definition. Unfold it first (`simp only [...]`), then rerun.
-- **`linear_combination` fails in Lean:** an atom was read differently from what you expect (for example `↑n` against `n`). Print `atoms` and normalize the casts first (`push_cast at *`).
+- **"the goal does not follow from the equalities (not in the ideal)":** an inequality or a non-polynomial fact is
+  needed. Check the hypothesis list the script prints; try `farkas` or `hint_search`.
+- **"no polynomial equality hypotheses":** the needed fact is an inequality, or is hidden in a definition. Unfold it
+  first (`simp only [...]`), then rerun.
+- **`linear_combination` fails in Lean:** an atom was read differently from what you expect (for example `↑n` against
+  `n`). Print `atoms` and normalize the casts first (`push_cast at *`).

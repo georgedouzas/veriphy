@@ -14,23 +14,49 @@ $ printf 'version: 1\npacks: [social-science]\n' > veriphy.yaml
 
 ## 1. Overview
 
-A research paper makes claims: a theorem, a number in a table, an estimate from a regression. Veriphy checks each
-claim with the right tool, keeps a record of every check, and says how far each claim is verified, and by what kind of
-evidence. It is built in five layers, each using only the ones below it:
+### 1.1 What Veriphy is
+
+Veriphy is a framework for verifying claims: a theorem, a computed value, an estimate from a regression, the units of a
+formula, how a paper's conclusions rest on each other. It runs each check with the tool that can decide it, records
+every check, and says how far each claim is verified, and by what kind of evidence. Agents can do the writing, and
+Veriphy checks what they write.
+
+### 1.2 The five layers and how they connect
+
+Veriphy is built in five layers, each using only the layers below it:
 
 ![The layers](../architecture/diagrams/layers.svg)
 
-| Layer | What it is | Commands |
-|---|---|---|
-| 0. Primitives | single operations, such as recomputing a p-value; they record nothing | `veriphy layers primitive` |
-| 1. Steps | checks: a primitive run on declared inputs, compared with the claim, and recorded | `veriphy layers step` |
-| 2. Claims | what the records say about each claim, and how claims rest on each other | `veriphy layers claims` |
-| 3. Workflows | the order of the steps for one claim, decided by its records | `veriphy layers workflow` |
-| 4. Agents | the playbooks and skills an agent follows to do the work | `veriphy layers agents` |
+| Layer | What it is | Takes | Gives | Commands |
+|---|---|---|---|---|
+| 0. Primitives | one operation, such as Lean checking a file or SciPy recomputing a p-value | a JSON input | a JSON output, with the tool's version; no record | `veriphy layers primitive` |
+| 1. Steps | a check: runs a primitive on declared inputs and compares the result with the claim | the inputs and the claimed value | a record, with a level when the check agrees | `veriphy layers step` |
+| 2. Claims | the records, read by claim | the records that name a claim | each claim's level and trust class, and with the claim graph what holds it down | `veriphy layers claims` |
+| 3. Workflows | the order of the steps for one claim | the claim's records | the next step, and the command for it | `veriphy layers workflow` |
+| 4. Agents | skills that do a whole job | a source, or a statement | files the agent steps record, and a report from the records | `veriphy layers agents` |
 
-The layers are the framework. They know nothing of any field. A *pack* brings a field: its primitives, steps,
-levels, conventions, workflows and playbooks. A *workspace*, the directory Veriphy works in, selects its packs in its
-`veriphy.yaml`. No pack is selected by default:
+Read from the bottom up, each layer builds on the one below: a step runs a primitive, the claims layer reads the
+steps' records, a workflow reads a claim's records to pick the next step, and an agent's skill follows the workflow.
+Read from the top down, that is how work flows when an agent checks a claim:
+
+1. The agent's skill (layer 4) asks the workflow (layer 3) for the next step of the claim.
+2. When the step is an agent step, the agent writes the file it asks for, such as the claim in the source's words, and
+   the step records it with its author.
+3. Otherwise the workflow runs the step (layer 1), which runs its primitive (layer 0), compares the result with the
+   claim, and writes a record.
+4. The claims layer (layer 2) reads the records, so the claim's level is always the records' verdict.
+5. The workflow reads the new record and names the next step, until it is done.
+
+Agents act only at layer 4, and only through the layers below. They never write records or levels.
+
+### 1.3 Packs
+
+The layers are the framework, and they know nothing of any field. A *pack* adds a field's content to every layer:
+primitives and tools at layer 0, steps and levels at layer 1, conventions and commands at layer 2, workflows at layer
+3, and skills at layer 4. Packs come in two kinds: *cross-domain* packs, methods any field can use, such as `ontology`,
+the claim graph; and *domain* packs, one per field or subfield, such as `statistics` or `physics`.
+
+A *workspace*, the directory Veriphy works in, selects its packs in its `veriphy.yaml`. No pack is selected by default:
 
 ```console
 $ veriphy pack list
@@ -42,6 +68,21 @@ social-science  a study's scales and constructs: their reliability with pingouin
 
 The workspace names `social-science`, which builds on `statistics` and `ontology`, so all three are in use. `core` is
 the framework itself.
+
+### 1.4 The command line, by layer
+
+| Command | Layer | Does |
+|---|---|---|
+| `veriphy layers primitive list \| describe \| run` | 0 | lists, describes or runs an operation by hand |
+| `veriphy layers step <step> <inputs> --claim <claim>` | 1 | runs a check and records it |
+| `veriphy layers step list \| records` | 1 | lists the steps, or the records |
+| `veriphy layers claims list` | 2 | each claim's level |
+| `veriphy layers claims levels \| clashes \| impact \| …` | 2 | the claim graph, with the `ontology` pack |
+| `veriphy layers workflow list \| next \| run` | 3 | the workflows, the next step, and running the steps |
+| `veriphy layers agents list \| show \| path` | 4 | the skills of the workspace's packs |
+| `veriphy pack list`, `veriphy config show \| check` | | the packs, and the configuration they resolve to |
+
+The rest of this guide takes the layers one at a time, from the bottom up.
 
 ## 2. Primitives
 
@@ -349,30 +390,38 @@ check-math:
 ### 6.1 What the agents layer is
 
 Veriphy is built so that agents can do the writing: the list of claims in a paper, a formal statement, a proof.
-Veriphy checks what they write. The agents layer holds what an agent needs for that: each pack's *playbook*, which
-says how to check the pack's claims, and *skills*, which run the whole job in Claude Code.
+Veriphy checks what they write. The agents layer holds *skills*: each a directory `skills/<name>/` with a `SKILL.md`
+that names the skill, says when to use it, and gives the instructions, with any files it uses beside it. Claude Code
+runs skills as commands, such as `/veriphy:statistics`, and any other agent can read them:
 
 ```console
 $ veriphy layers agents list --pack statistics
-reproduce.md
 skills/reproduce/SKILL.md
-statistics.md
+skills/statistics/SKILL.md
 ```
 
-### 6.2 Why it exists
+### 6.2 How it uses the layers below
 
-An agent is not trusted. It writes, and Veriphy checks. The playbooks keep it on the workflow, and the agent steps
-record what it wrote, and who wrote it.
+A skill drives the workflow of layer 3: it asks `workflow next` for a claim's next step, writes the file an agent step
+asks for and records it, and lets `workflow run` run the steps of layer 1. Its report comes from the records, through
+the claims of layer 2. An agent is not trusted: it writes, and Veriphy checks.
 
 ### 6.3 Commands and what a pack adds
 
-`veriphy layers agents list` names the files of the workspace's packs, `show` prints one, and `path` says where a
-pack's are. Each pack ships a playbook named after it, such as `statistics.md`, and may ship skills. The
-[agents and skills page](skills.md) explains how to use them.
+`veriphy layers agents list` names the skills of the workspace's packs and the files they use, `show <skill>` prints
+one, and `path --pack <pack>` says where a pack's are. Each pack ships a skill named after it, which checks the pack's
+claims, and may ship more for longer jobs. The [agents and skills page](skills.md) explains how to use them.
 
 ## 7. Packs
 
-### 7.1 Choosing packs
+### 7.1 Two kinds of pack
+
+| Kind | What it is | Packs |
+|---|---|---|
+| cross-domain | a method any field can use | `ontology` |
+| domain | a field, or a subfield nested in it | `math`, `statistics`, `social-science`, `economics`, `physics`, `life-sciences`, `chemistry`, and their subfields |
+
+### 7.2 Choosing packs
 
 A workspace names its packs in `veriphy.yaml`. A pack's libraries come with its extra, and a workspace can't select a
 pack until they are installed:
@@ -382,23 +431,23 @@ version: 1
 packs: [social-science]
 ```
 
-A subfield pack brings its field: `econometrics` brings `economics`, which brings `statistics`. `veriphy config check`
-checks that the packs fit together:
+A subfield pack brings its field: `econometrics` brings `economics`, which brings `statistics`. A pack also brings the
+packs it requires: `social-science` brings `ontology`. `veriphy config check` checks that the packs fit together:
 
 ```console
 $ veriphy config check
 config: 4 packs, no problems
 ```
 
-### 7.2 Every pack has the same parts
+### 7.3 Every pack has the same parts
 
-| Part | Holds |
-|---|---|
-| `pack.yaml` | its description, its extra, the packs it builds on, its levels, conventions, tools, primitives, steps, workflows and commands |
-| `primitives/` | the Python its primitives call |
-| `agents/<pack>.md` | its playbook, and `agents/skills/` its skills if it has any |
-| its docs page | what it checks, how to install it, examples, and its steps, levels, conventions and workflows |
-| its examples | the claims its page checks, and their data |
+| Part | Holds | Layers |
+|---|---|---|
+| `pack.yaml` | its description, kind, extra, the packs it builds on, levels, conventions, tools, primitives, steps, workflows and commands | 0 to 3 |
+| `primitives/` | the Python its primitives call | 0 |
+| `agents/skills/<pack>/SKILL.md` | its skill, and beside it any other skills it ships | 4 |
+| its docs page | what it checks, how to install it, examples, and its steps, levels, conventions and workflows | |
+| its examples | the claims its page checks, and their data | |
 
 The [packs](../packs/index.md) pages list the shipped packs, and explain how to combine packs and write your own.
 
@@ -422,10 +471,9 @@ The [API reference](../api/index.md) documents the Python interface.
 | effective level | the lowest level among everything a claim rests on |
 | level | how far a claim is verified, such as `reproduced` or `lean-proof` |
 | pack | the checks of one field, declared in a `pack.yaml` |
-| playbook | the instructions a pack gives an agent for checking its claims |
 | primitive | one operation a step runs, which records nothing |
 | record | what a step checked and found, kept in `.veriphy/runs/` |
-| skill | a Claude Code command that does a whole job, following a workflow and a playbook |
+| skill | a directory with a `SKILL.md`: the instructions an agent follows for a job, run as a Claude Code command |
 | step | one recorded check |
 | trust class | the kind of evidence behind a level: `kernel`, `checker`, `reproduction` or `oracle` |
 | workflow | an ordered list of steps; the records decide which comes next |

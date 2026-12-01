@@ -27,18 +27,21 @@
 - [x] 4.4 An examples directory for every pack (math, physics, chemistry, the math subfields, particle physics, general relativity, ontology)
 - [x] 4.5 The generic `check` skill; the plugin lists every pack's skills
 - [x] 4.6 `tests/packs/test_structure.py`
+- [x] 4.7 Pack kinds: `kind: domain | cross-domain` in every `pack.yaml`, `ontology` cross-domain, the docs list the two kinds apart
+- [x] 4.8 Every pack's agent content as skills: `agents/skills/<name>/SKILL.md`, the playbooks merged in, the recipes in `certify`
+- [x] 4.9 Every skill in the standard sections, one per CLI layer, with a Method for each pack's skill; a test enforces them
 
 ## 5. Docs
 
-- [ ] 5.1 `docs/generate_packs.py`; every pack page rewritten to the standard; `math_guide.md`
-- [ ] 5.2 The user guide around the layers
-- [ ] 5.3 The agents page
-- [ ] 5.4 README, install, getting started and tutorial: packs selected explicitly, the extras, the ontology pack
-- [ ] 5.5 The docs test checks the hand-written pack pages' structure, and runs the agents page
+- [x] 5.1 `docs/generate_packs.py`; every pack page rewritten to the standard; `math_guide.md`
+- [x] 5.2 The user guide around the layers
+- [x] 5.3 The agents page
+- [x] 5.4 README, install, getting started and tutorial: packs selected explicitly, the extras, the ontology pack
+- [x] 5.5 The docs test checks the hand-written pack pages' structure, and runs the agents page
 
 ## 6. Tests and gate
 
-- [ ] 6.1 Fixtures that relied on the default write `veriphy.yaml`; the graph tests import `veriphy.packs.ontology`
-- [ ] 6.2 Tests for the gate, the mounts, `claims list`, `agents` search, and the bridge's resolution order
-- [ ] 6.3 `nox -s checks`, the docs build and the full suite pass
+- [x] 6.1 Fixtures that relied on the default write `veriphy.yaml`; the graph tests import `veriphy.packs.ontology`
+- [x] 6.2 Tests for the gate, the mounts, `claims list`, `agents` search, and the bridge's resolution order, run in Lean
+- [x] 6.3 `nox -s checks`, the docs build and the full suite pass
 - [ ] 6.4 CI is green

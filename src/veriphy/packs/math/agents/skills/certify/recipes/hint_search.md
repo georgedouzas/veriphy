@@ -3,11 +3,13 @@
 ## When to use
 
 - A polynomial inequality that `nlinarith` proves once it is given the right squares.
-- The squares are not obvious, and the inequality has no linear certificate (so not `farkas`) and is not a plain SOS (so not `sos`), for example because hypotheses must multiply.
+- The squares are not obvious, and the inequality has no linear certificate (so not `farkas`) and is not a plain SOS (so
+  not `sos`), for example because hypotheses must multiply.
 
 ## Template
 
-Copy it to the project's `.veriphy/certificates/hint_search.sage` (or a more specific name), adapt the lines marked `EDIT`, keep its `SCRIPT` declaration, and run it with `veriphy certify "<name>.sage"`.
+Copy it to the project's `.veriphy/certificates/hint_search.sage` (or a more specific name), adapt the lines marked
+`EDIT`, keep its `SCRIPT` declaration, and run it with `veriphy certify "<name>.sage"`.
 
 ```sage
 SCRIPT = {
@@ -51,5 +53,8 @@ example (a b : ℝ) : 0 ≤ a ^ 2 * b ^ 2 - 2 * a * b + 1 := by
 
 ## Failure modes
 
-- **"no combination of the candidate squares and hypothesis products gives the goal":** extend the candidate set in the template (add the factors you suspect), or raise `MAX_CANDIDATES`.
-- **`nlinarith` fails although the LP succeeded:** nlinarith's preprocessing differs from the LP. Replace the last line with `linear_combination` over the squares and hypothesis products the LP weighted, which checks the same certificate directly.
+- **"no combination of the candidate squares and hypothesis products gives the goal":** extend the candidate set in the
+  template (add the factors you suspect), or raise `MAX_CANDIDATES`.
+- **`nlinarith` fails although the LP succeeded:** nlinarith's preprocessing differs from the LP. Replace the last line
+  with `linear_combination` over the squares and hypothesis products the LP weighted, which checks the same certificate
+  directly.

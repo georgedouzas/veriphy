@@ -14,17 +14,16 @@ reporting the verification of every claim. What happens to the report is the cal
 Paths in this playbook are relative to its directory, which `veriphy layers agents path` prints. The
 playbooks ship with the installed `veriphy` package, at the version of its toolkit.
 
-## Setup
+## Workspace
 
 The claim graph is the `ontology` pack: the workspace's `veriphy.yaml` lists it in
 `packs`, with `math` for the claims proved in Lean. The first `reason` sets up the
 reasoner and the checker by itself and says so, which takes minutes where the
 checker is built.
 
-Sequence the work with the `verify-paper` workflow: `veriphy layers workflow next verify-paper <source>` names the next step, and
-`veriphy layers workflow run verify-paper <source>` runs the steps that are not yours until it needs you.
+## Method
 
-## Preconditions
+### Preconditions
 
 - The claim graph comes with every install. The first `reason` sets up the reasoner and the checker by itself and says
   so. When `VERIPHY_GRAPH_SETUP=off` forbids that, run
@@ -32,7 +31,7 @@ Sequence the work with the `verify-paper` workflow: `veriphy layers workflow nex
 - The workspace is a Lean workspace that requires Veriphy. Every graph command runs from inside it.
 - Only step 4 needs Sage. Without a checker the playbook still runs, and every graph result is reported `unchecked`.
 
-## Loop
+### Loop
 
 1. **Extract.** Follow `extraction.md`, beside this file. Write the source's claims, conventions, concepts and
    dependencies to `.veriphy/graph/sources/<source>.agent.ttl`. Never write to a `.human.ttl` file: those are the
@@ -71,6 +70,35 @@ Sequence the work with the `verify-paper` workflow: `veriphy layers workflow nex
    it. Say whether the run was checked. Never report a claim as proved when its effective level is below
    `lean-proof`, and never call an unchecked result checked.
 
+## Layer 3: the workflow
+
+```text
+veriphy layers workflow next verify-paper <source>
+veriphy layers step record-claims .veriphy/graph/sources/<source>.agent.ttl --claim <source> --by <your name>
+veriphy layers workflow run verify-paper <source>
+```
+
+`verify-paper` runs `record-claims`, `validate`, `reason` and `appendix`. Each claim is then proved with the `prove`
+skill, or tested.
+
+## Layer 1: the steps
+
+- `veriphy layers step validate` checks the extraction against the shapes.
+- `veriphy layers step sample <file> <declaration>` tests a claim once it is stated in Lean.
+- `veriphy layers step reason` derives what the claims establish, checked by `oo-horn`.
+- `veriphy layers step appendix <source> --format latex` writes the verification appendix.
+
+## Layer 0: the primitives
+
+`validate` runs `shacl.validate`, and `reason` runs the reasoner, then `horn.check`, which is `oo-horn`.
+
+## Layer 2: the claims
+
+- `veriphy layers claims levels --source <source>`: each claim's own and effective level, and what caps it.
+- `veriphy layers claims clashes`: claims resting on conventions that exclude each other.
+- `veriphy layers claims slice <source> <claim>`: the context to prove one claim.
+- `veriphy layers claims impact <source> <convention>` and `plan --against HEAD`: what a convention or an edit reaches.
+
 ## Rules
 
 - The agent writes only `.agent.ttl` files. Confirming an assertion, which moves it to the `.human.ttl` file, is the
@@ -79,8 +107,6 @@ Sequence the work with the `verify-paper` workflow: `veriphy layers workflow nex
   reported as checked.
 - `formalizedBy` claims that the Lean statement says what the prose says. Make that claim only after the round-trip
   check of the `prove` skill step 1.
-
-## Hard rules
 
 - Write only `.agent.ttl` files. Confirming an assertion is the user's act.
 - Report a graph conclusion with the checker's verdict word, or as `unchecked`.

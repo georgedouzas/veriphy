@@ -60,4 +60,4 @@ steps:
       claim: {optional: true, record: true, help: 'the claim, so its level follows the record'}
 
 workflows:
-  check-epidemiology: [record-claims, check-hazard-ratio, check-median-survival]
+  check-epidemiology: [record-claims, check-hazard-ratio]

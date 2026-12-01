@@ -12,14 +12,22 @@ them, and Lean checks the proof you emit. Sage is never trusted.
 Paths in this playbook are relative to its directory, which `veriphy layers agents path` prints. The
 playbooks ship with the installed `veriphy` package, at the version of its toolkit.
 
-## Setup
+## Workspace
+
+Check the workspace once per session: `veriphy pack list` lists `math`, selected in `veriphy.yaml`, and
+`veriphy config check` passes. If it names a missing module, ask the user to run `pip install 'veriphy[math]'` and
+stop. The Lean project must require Veriphy's library and build.
+
+## Method
+
+### In short
 
 Inspect the problem first. Reuse a saved script when one fits: `veriphy pack math certificates list` lists the
 project's. Otherwise adapt the matching recipe from `recipes/`, beside this file, reading only that one, and copy its
 template with `veriphy layers agents copy recipes/templates/<name>`. Run it with `veriphy certify`, iterate on the
 combined feedback, commit the emitted replacement, and keep the script in the project's `.veriphy/certificates/`.
 
-## The loop
+### The loop
 
 1. **Inspect the problem.** A first script can just print what it sees:
 
@@ -75,14 +83,14 @@ Shape the goal first. Introduce hypotheses (`intro`) and split conjunctions
 before calling `veriphy certify`, so the script sees a relation or `∃` it can work
 with, not an implication. An implication arrives as `goal_kind == 'other'`.
 
-## Project layout
+### Project layout
 
 Everything Veriphy-related in the project lives under `.veriphy/` at the workspace root: scripts in
 `.veriphy/certificates/` (run by bare name, `veriphy certify "<name>.sage"`), translation entries in
 `.veriphy/translations/`, copied Lean assets in `.veriphy/lean/`, coverage reports in `.veriphy/coverage/`. Never
 write Veriphy artifacts anywhere else, and never move the committed proofs into `.veriphy/`.
 
-## The toolkit, pre-bound in every script
+### The toolkit, pre-bound in every script
 
 - **Problem:** `problem`, `R`, `x0, x1, …`, `hyps`, `goal`, `goal_kind`,
   `binders`, `body`, `atoms`, `lhs`, `rhs`, `Hyp`.
@@ -114,6 +122,28 @@ write Veriphy artifacts anywhere else, and never move the committed proofs into 
 - **Sage itself:** everything in `sage.all` (`factor`, `lift`, `solve`,
   `matrix`, `real_roots`, …).
 
+## Layer 3: the workflow
+
+This skill has no workflow of its own. The `prove` skill calls it when `check-math` reaches the proof, for the
+computational core of a goal.
+
+## Layer 1: the steps
+
+- `veriphy layers step check <file>` has Lean check the file once the emitted replacement is in it.
+- `veriphy pack math certificates list`, `show <name>` and `tests` list the project's saved scripts and test records.
+
+## Layer 0: the primitives
+
+The `veriphy certify` tactic runs the `certify` primitive: `lean.serialize`, then `sage.search` for the certificate,
+then
+`lean.check`, which decides. `veriphy layers primitive describe certify` shows it, and `veriphy layers agents copy
+recipes/templates/<name>` copies a recipe's template into `.veriphy/certificates/`.
+
+## Layer 2: the claims
+
+A goal closed by a certificate gives its declaration the level `certificate`, of the `kernel` class, which
+`veriphy layers step levels <module>` records and `veriphy layers claims list` reports.
+
 ## Rules
 
 - `proof` must be a Lean tactic block (text, or a toolkit `Lean` value).
@@ -125,8 +155,6 @@ write Veriphy artifacts anywhere else, and never move the committed proofs into 
   dimension, a space or a function), test the claim with `#veriphy test` (`recipes/test_fallback.md`)
   and name the level it reached, `kernel-test` or `oracle-test`. A test never replaces a certificate, and
   is never reported as a proof.
-
-## Hard rules
 
 - Scripts belong to the project being proved (`.veriphy/certificates/`), never to Veriphy.
 - A function Veriphy does not translate gets an entry in the project's

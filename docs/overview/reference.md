@@ -27,6 +27,7 @@ A shipped pack holds its top-level keys in this order, each only when it uses it
 version: 1
 name: <pack>
 description: <one line>   # what the pack checks, and with which library; `veriphy pack list` shows it
+kind: domain | cross-domain   # a field or subfield, or a method any field can use
 install: {extra: <extra>, modules: [<module>, …]}   # a workspace can select the pack only when the modules import
 requires: [<pack>, …]     # besides the pack it is nested in, which it always builds on
 ```
