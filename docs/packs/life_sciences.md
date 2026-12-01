@@ -20,7 +20,7 @@ check-sequence sequences.fasta: accepted
   record: .veriphy/runs/check-sequence/….json
 $ veriphy layers step check-sequence sequences.fasta --length 717
 check-sequence sequences.fasta: refused
-  why: the length is 720, not 717
+  why: The length is 720, not 717
   record: .veriphy/runs/check-sequence/….json
 ```
 

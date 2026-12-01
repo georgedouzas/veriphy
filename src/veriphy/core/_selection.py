@@ -16,7 +16,7 @@ from veriphy.core._config import (
 from veriphy.core._errors import PackError
 from veriphy.core._packs import pack_dir, pack_packages, read_pack
 
-NO_PACK = 'Select a pack first with veriphy pack add <pack>.'
+NO_PACK = 'Select a pack first with `veriphy pack add <pack>`.'
 PACKS_KEY = re.compile(r'packs\s*:')
 
 
@@ -139,7 +139,7 @@ def nothing_listed(kind: str, resolved: Resolved) -> str:
 
     Examples:
         >>> nothing_listed('workflow', resolve(Path('/nonexistent')))
-        'Select a pack first with veriphy pack add <pack>.'
+        'Select a pack first with `veriphy pack add <pack>`.'
     """
     if all(pack.name == FRAMEWORK_PACK for pack in resolved.packs):
         return NO_PACK

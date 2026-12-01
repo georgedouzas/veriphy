@@ -32,7 +32,7 @@ def variant(inputs: dict[str, object]) -> dict[str, object]:
 
     match = VARIANT.match(str(inputs['variant']).strip())
     if match is None:
-        return {'status': 'failed', 'error': 'write the variant as chrom:position REF>ALT, such as chr17:7674220 C>T'}
+        return {'status': 'failed', 'error': 'Write the variant as chrom:position REF>ALT, such as chr17:7674220 C>T'}
     chrom, position = match['chrom'], int(match['pos'])
     ref, alt = match['ref'].upper(), match['alt'].upper()
     with pysam.VariantFile(str(inputs['vcf'])) as vcf:
@@ -48,7 +48,7 @@ def variant(inputs: dict[str, object]) -> dict[str, object]:
     if not sample:
         return found | {'status': 'accepted', 'id': called.id}
     if sample not in samples:
-        return {'status': 'failed', 'error': f"the file has no sample '{sample}': it has {', '.join(samples)}"}
+        return {'status': 'failed', 'error': f"The file has no sample '{sample}': it has {', '.join(samples)}"}
     alleles = called.samples[sample]['GT']
     separator = '|' if called.samples[sample].phased else '/'
     genotype = separator.join('.' if a is None else str(a) for a in alleles)
@@ -73,7 +73,7 @@ def coverage(inputs: dict[str, object]) -> dict[str, object]:
 
     match = REGION.match(str(inputs['region']).strip())
     if match is None:
-        return {'status': 'failed', 'error': 'write the region as chrom:start-end, such as chr1:101-200'}
+        return {'status': 'failed', 'error': 'Write the region as chrom:start-end, such as chr1:101-200'}
     chrom, start, end = match['chrom'], int(match['start']) - 1, int(match['end'])
     quality = int(str(inputs.get('quality') or 0))
     depth = [0] * (end - start)

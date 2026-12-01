@@ -104,7 +104,7 @@ def test_sequences_are_checked_with_biopython(tmp_path: Path) -> None:
     assert (status, level) == ('accepted', 'sequence-checked')
     status, level, outputs = _run(root, 'check-sequence', fasta='sequences.fasta', length=717)
     assert (status, level) == ('refused', None)
-    assert 'the length is 720, not 717' in str(outputs['errors'])
+    assert 'The length is 720, not 717' in str(outputs['errors'])
 
 
 def test_concepts_name_ontology_terms(tmp_path: Path) -> None:

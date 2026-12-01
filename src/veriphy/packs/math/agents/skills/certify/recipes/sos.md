@@ -73,7 +73,7 @@ example (a b : ℚ) : a * b ≤ (a ^ 2 + b ^ 2) / 2 := by
 
 ## Failure modes
 
-- **"rounding the SDP solution did not give an exact positive semidefinite Gram matrix":** `p` has real zeros, and every
+- **"Rounding the SDP solution did not give an exact positive semidefinite Gram matrix":** `p` has real zeros, and every
   Gram matrix sits on the boundary. Put the squares you expect in `HINTS` (the hinted route is exact).
 - **"the polynomial is not a sum of squares":** it may still be nonnegative (the Motzkin polynomial is one). Try
   `hint_search`, a `case_split` on signs, or multiply by a positive factor first.

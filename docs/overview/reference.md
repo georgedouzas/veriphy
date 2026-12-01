@@ -32,8 +32,7 @@ install: {extra: <extra>, modules: [<module>, …]}   # a workspace can select t
 requires: [<pack>, …]     # besides the pack it is nested in, which it always builds on
 ```
 
-When a module `install` names is missing, every command says `Install the <pack> pack with pip install
-'veriphy[<extra>]'.`
+When a module `install` names is missing, every command says ``Install the <pack> pack with `pip install 'veriphy[<extra>]'`.``
 
 ### `levels`
 

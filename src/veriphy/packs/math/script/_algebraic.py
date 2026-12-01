@@ -66,7 +66,7 @@ def nullstellensatz_proof(problem: Problem) -> Lean:
     eqs = _equalities(problem)
     ideal = problem.ring.ideal([h.poly for h in eqs])
     if 1 not in ideal:
-        message = 'the equalities have a common zero over ℂ: 1 is not in their ideal'
+        message = 'The equalities have a common zero over ℂ: 1 is not in their ideal'
         raise CertificateError(message)
     cofactors = problem.ring(1).lift(ideal)
     combination = linear_combination([(c, hyp(problem, h.name)) for c, h in zip(cofactors, eqs, strict=True)], problem)
@@ -89,7 +89,7 @@ def radical_proof(problem: Problem, max_power: int = 8) -> Lean:
     """
     goal = problem.goal
     if goal is None or goal.rel != 'eq' or goal.poly is None:
-        message = 'the goal must be a polynomial equality'
+        message = 'The goal must be a polynomial equality'
         raise CertificateError(message)
     eqs = _equalities(problem)
     ideal = problem.ring.ideal([h.poly for h in eqs])
@@ -102,13 +102,13 @@ def radical_proof(problem: Problem, max_power: int = 8) -> Lean:
                 return tactic(str(combination))
             sides = f'({problem.lhs.text}) - ({problem.rhs.text})' if problem.lhs and problem.rhs else None
             if sides is None:
-                message = 'the goal has no polynomial sides to state the power of'
+                message = 'The goal has no polynomial sides to state the power of'
                 raise CertificateError(message)
             return tactic(
                 f'have hk : ({sides}) ^ {k} = 0 := by {combination}\n'
                 f'exact sub_eq_zero.mp ((pow_eq_zero_iff (n := {k}) (by norm_num)).mp hk)',
             )
-    message = f'no power up to {max_power} of the goal is in the ideal of the equalities'
+    message = f'No power up to {max_power} of the goal is in the ideal of the equalities'
     raise CertificateError(message)
 
 
@@ -175,7 +175,7 @@ def positivstellensatz_proof(
         )
         strict = True
     if weights is None:
-        message = 'no Positivstellensatz certificate of this degree. Pass more squares or raise multiplier_degree'
+        message = 'No Positivstellensatz certificate of this degree. Pass more squares or raise multiplier_degree'
         raise CertificateError(message)
     kappa = sum(w * c for w, c in zip(weights, constants, strict=True))
     weighted: list[tuple[object, Lean]] = [(w, proof) for w, (_, _, proof) in zip(weights, facts, strict=False) if w]

@@ -34,7 +34,7 @@ def run(
     steps = load_steps(workspace)
     step = steps.get(verb)
     if step is None:
-        message = f"no operation is named '{verb}': the operations are {', '.join(sorted(steps))}"
+        message = f"No operation is named '{verb}': the operations are {', '.join(sorted(steps))}"
         raise StepError(message)
     params = dict(inputs)
     if target is not None and step.arguments:

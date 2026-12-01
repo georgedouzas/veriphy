@@ -40,7 +40,7 @@ def test_sos_decomposition_rejects_non_sos() -> None:
 
 def test_sos_decomposition_reports_inexact_rounding() -> None:
     """Report failure when every Gram matrix sits on the cone's boundary with an irrational kernel."""
-    with pytest.raises(CertificateError, match='rounding'):
+    with pytest.raises(CertificateError, match='Rounding'):
         sos_decomposition((X**2 + Y**2 - 1) ** 2 + (X - Y) ** 2)
 
 

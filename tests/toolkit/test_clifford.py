@@ -49,7 +49,7 @@ def test_refusals() -> None:
     gammas, eta = gamma_matrices()
     with pytest.raises(CertificateError, match='Clifford relation'):
         clifford_facts([2 * gammas[0], *gammas[1:]], eta)
-    with pytest.raises(CertificateError, match='unknown representation'):
+    with pytest.raises(CertificateError, match='Unknown representation'):
         gamma_matrices('majorana')
     with pytest.raises(CertificateError, match='Gaussian integer'):
         gaussian_matrix_term(matrix(QQ, [[QQ(1) / 2]]))

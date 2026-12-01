@@ -66,7 +66,7 @@ return found(instances)"
 
 -- a floating-point comparison is refused, naming the instance
 /--
-error: Sage session error: test: CertificateError: the instance at ['1']: floating-point values cannot decide it; use exact or interval ones
+error: Sage session error: test: CertificateError: The instance at ['1']: floating-point values cannot decide it. Use exact or interval ones
 -/
 #guard_msgs (warning, error, drop info) in
 #veriphy test SageTestTest.expGe "instances = [oracle_instance('1', lhs=RDF(2), rhs=RDF(1).exp(), relation='<=')]

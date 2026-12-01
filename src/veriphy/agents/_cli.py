@@ -110,13 +110,13 @@ def _resolve(name: str, packs: Sequence[str]) -> tuple[str, Path]:
     if len(matches) == 1:
         return matches[0][1], known[matches[0]]
     if matches:
-        message = f"'{name}' is ambiguous: {', '.join(f'{key} ({pack})' for pack, key in matches)}. Give --pack\n"
+        message = f"'{name}' is ambiguous: {', '.join(f'{key} ({pack})' for pack, key in matches)}. Give `--pack`.\n"
     else:
         # compare the name with the end of each path, as many parts deep as the name
         depth = name.count('/') + 1
         stems = {'/'.join(key.rsplit('.', 1)[0].split('/')[-depth:]): key for _, key in known}
         close = difflib.get_close_matches(name, list(stems), n=3)
-        message = f"no skill, recipe, template or asset named '{name}' in the packs {', '.join(packs)}"
+        message = f"No skill, recipe, template or asset named '{name}' in the packs {', '.join(packs)}"
         message += f". Closest: {', '.join(stems[c] for c in close)}\n" if close else '\n'
     sys.stderr.write(message)
     raise SystemExit(NOT_FOUND)

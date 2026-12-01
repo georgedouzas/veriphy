@@ -29,7 +29,7 @@ def _graph_tools() -> dict[str, str]:
 def _loaded(prepared: Prepared) -> ProjectGraph:
     """Return the graph a graph step loaded while preparing."""
     if not isinstance(prepared.context, ProjectGraph):
-        message = 'a graph step must prepare its graph'
+        message = 'A graph step must prepare its graph'
         raise TypeError(message)
     return prepared.context
 
@@ -93,7 +93,7 @@ def _prepare_report(root: Path, params: Params) -> Prepared:
     """Read the graph, the source and the format of the appendix."""
     fmt = str(params.get('format', 'markdown'))
     if fmt not in SUFFIXES:
-        message = f"unknown format '{fmt}' (known: {', '.join(SUFFIXES)})"
+        message = f"Unknown format '{fmt}' (known: {', '.join(SUFFIXES)})"
         raise ValueError(message)
     prepared = _prepare_graph(root, params)
     source = str(params['source'])

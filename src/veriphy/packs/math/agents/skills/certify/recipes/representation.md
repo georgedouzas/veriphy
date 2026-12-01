@@ -86,7 +86,7 @@ the 10 of SU(5).
 ## Failure modes
 
 - **"fill in REPRESENTATION …":** the template needs the matrices. Copy it and fill them in.
-- **"the matrices i and j do not satisfy the bracket relation":** the matrices are not a representation on that
+- **"The matrices i and j do not satisfy the bracket relation":** the matrices are not a representation on that
   basis. Check the order of the basis against the structure constants.
 - **"not diagonalizable over ℚ":** the Casimir has irrational eigenvalues or a Jordan block. The summands are not
   separated by it. Use another invariant, or give SUMMANDS directly.

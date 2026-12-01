@@ -68,6 +68,6 @@ example (x : ℝ) : Real.sin x ^ 2 + Real.cos x ^ 2 = 1 := by
 - **"no rewrite in the tables applies":** list the rewrites in `REWRITES`, as `(lemma, right_to_left, [side
   conditions])`, or add a rewrite entry to the project's `.veriphy/translations/` so that every later goal of this shape
   finds it. Find lemma names with `exact?` or the mathlib docs.
-- **"side condition … is not stated":** add the hypothesis, or prove it in place with `PROOFS = {'0 < x':
+- **"Side condition … is not stated":** add the hypothesis, or prove it in place with `PROOFS = {'0 < x':
   'positivity'}`.
 - **The rewrite leaves a goal:** set `CLOSE` to the tactic that finishes it (`ring`, `field_simp`, `norm_num`).

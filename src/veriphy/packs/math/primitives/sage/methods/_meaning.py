@@ -146,7 +146,7 @@ def _binders(problem: Problem) -> dict[str, tuple[Expression, str]]:
     binders: dict[str, tuple[Expression, str]] = {}
     for name, kind in problem.universal:
         if kind not in SCALARS:
-            message = f'the binder {name} : {kind} is not a scalar. Give the values with points'
+            message = f'The binder {name} : {kind} is not a scalar. Give the values with points'
             raise UndecidedError(message)
         var = by_text.get(name)
         binders[name] = (problem.symbols[var] if var else SR.var(f'unused_{name}'), kind)
@@ -156,11 +156,11 @@ def _binders(problem: Problem) -> dict[str, tuple[Expression, str]]:
 def _conclusion(problem: Problem) -> Hyp:
     """Return the conclusion to evaluate, `False` as `0 ≠ 0`, or raise `UndecidedError` when it has no usable form."""
     if problem.goal_kind == 'exists':
-        message = 'the statement is existential, and the meaning check evaluates universal statements'
+        message = 'The statement is existential, and the meaning check evaluates universal statements'
         raise UndecidedError(message)
     goal = Hyp(None, None, 'ne', 'False', SR(0), '(0) - (0)') if problem.goal_kind == 'false' else problem.goal
     if goal is None or goal.expr is None or goal.rel is None or isinstance(goal.expr, Matrix):
-        message = 'the conclusion has no symbolic form Sage can evaluate'
+        message = 'The conclusion has no symbolic form Sage can evaluate'
         raise UndecidedError(message)
     return goal
 
@@ -171,14 +171,14 @@ def _bind(problem: Problem) -> Statement:
     goal = _conclusion(problem)
     for h in problem.hyps:
         if h.expr is None or h.rel is None or isinstance(h.expr, Matrix):
-            message = f'the hypothesis {h.name} ({h.text}) has no symbolic form Sage can evaluate'
+            message = f'The hypothesis {h.name} ({h.text}) has no symbolic form Sage can evaluate'
             raise UndecidedError(message)
     known = {v for v, _ in binders.values()}
     for e in [goal.expr, *(h.expr for h in problem.hyps), *(c.expr for c in problem.domain)]:
         for v in SR(e).variables() if isinstance(e, Expression) else ():
             if v not in known and not str(v).endswith('_'):
                 text = problem.atoms.get(str(v), str(v))
-                message = f'the statement depends on {text}, which is not one of its binders'
+                message = f'The statement depends on {text}, which is not one of its binders'
                 raise UndecidedError(message)
     return Statement(problem, binders, problem.hyps, goal)
 

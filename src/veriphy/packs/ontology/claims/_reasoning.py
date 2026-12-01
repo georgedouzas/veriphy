@@ -238,7 +238,7 @@ def _check(directory: Path, checker: Path | None, setup: Setup) -> dict[str, obj
         return check_certificate(directory, checker)
     lookup = find_checker(release=setup.release)
     if lookup.path is None and (lookup.explicit or not setup_enabled()):
-        reason = 'the explicit checker is missing' if lookup.explicit else 'VERIPHY_GRAPH_SETUP is off'
+        reason = 'The explicit checker is missing' if lookup.explicit else 'VERIPHY_GRAPH_SETUP is off'
         return _unchecked('unchecked_no_checker', lookup.searched, reason)
     if setup.release != PINNED_RELEASE:
         return _check_release(directory, lookup, setup)

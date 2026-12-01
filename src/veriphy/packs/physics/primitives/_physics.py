@@ -33,7 +33,7 @@ def _evaluate(node: ast.AST, symbols: dict[str, pint.Quantity]) -> pint.Quantity
         return UNITS.Quantity(float(node.value), 'dimensionless')
     if isinstance(node, ast.Name):
         if node.id not in symbols:
-            message = f"the symbol '{node.id}' has no unit: give it one with --unit {node.id}=<unit>"
+            message = f"The symbol '{node.id}' has no unit: give it one with --unit {node.id}=<unit>"
             raise DimensionError(message)
         return symbols[node.id]
     if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.USub | ast.UAdd):
@@ -102,7 +102,7 @@ def dimensions(inputs: dict[str, object]) -> dict[str, object]:
     symbols = {'pi': UNITS.Quantity(1.0, 'dimensionless')}
     symbols |= {name.strip(): UNITS.Quantity(1.0, unit.strip()) for name, unit in pairs}
     if formula.count('=') != 1:
-        return {'status': 'failed', 'error': 'write the formula as one equation, lhs = rhs'}
+        return {'status': 'failed', 'error': 'Write the formula as one equation, lhs = rhs'}
     sides = [ast.parse(side.strip(), mode='eval').body for side in formula.split('=')]
     try:
         left, right = (_evaluate(side, symbols) for side in sides)
@@ -112,7 +112,7 @@ def dimensions(inputs: dict[str, object]) -> dict[str, object]:
     if left.dimensionality != right.dimensionality:
         return {
             'status': 'refused',
-            'error': f'the left side is {shown[0]} and the right side {shown[1]}',
+            'error': f'The left side is {shown[0]} and the right side {shown[1]}',
             'sides': shown,
         }
     return {

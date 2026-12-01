@@ -59,7 +59,7 @@ def _render(e: sp.Expr, guards: list[str]) -> str:
             return f'({_render(base, guards)} ^ {power})⁻¹'
         power = f'({_nat(exponent)})' if exponent.free_symbols else str(exponent)
         return f'({_render(base, guards)} ^ {power})'
-    message = f'cannot render {e} for Lean (use rationals, powers, binomial and factorial)'
+    message = f'Cannot render {e} for Lean (use rationals, powers, binomial and factorial)'
     raise CertificateError(message)
 
 
@@ -220,7 +220,7 @@ def solve_recurrence(coefficients: Sequence[object], initial: Sequence[object]) 
     equation = a(N + d) - sum(_sympy(c) * a(N + i) for i, c in enumerate(coefficients))
     solution = sp.rsolve(equation, a(N), {a(i): v for i, v in enumerate(initial)})
     if solution is None:
-        message = 'no closed form for the recurrence. Guess one with guess_recurrence and check it'
+        message = 'No closed form for the recurrence. Guess one with guess_recurrence and check it'
         raise CertificateError(message)
     return sp.simplify(solution)
 
@@ -249,7 +249,7 @@ def recurrence_proof(order: int, recurrence: str, initial: Sequence[str]) -> Lea
           | m + 2 => rw [hrec, ih m (by omega), ih (m + 1) (by omega)]; ring
     """
     if len(initial) != order:
-        message = f'a recurrence of order {order} needs {order} initial conditions, got {len(initial)}'
+        message = f'A recurrence of order {order} needs {order} initial conditions, got {len(initial)}'
         raise CertificateError(message)
     values = ''.join(f', ih {"m" if i == 0 else f"(m + {i})"} (by omega)' for i in range(order))
     cases = [f'  | {i} => rw [{h}]; norm_num' for i, h in enumerate(initial)]
@@ -279,11 +279,11 @@ def guess_recurrence(terms: Sequence[object], order: int = 2) -> object:
     try:
         guess = importlib.import_module('ore_algebra').guess
     except ImportError:
-        message = f'guessing a holonomic recurrence needs the ore_algebra package: {ORE_ALGEBRA}'
+        message = f'Guessing a holonomic recurrence needs the ore_algebra package: `{ORE_ALGEBRA}`'
         raise CertificateError(message) from None
     ring = PolynomialRing(QQ, 'n')
     try:
         return guess(list(terms), ring, order=order)
     except ValueError:
-        message = 'no recurrence of this order fits the terms. Give more terms or raise the order'
+        message = 'No recurrence of this order fits the terms. Give more terms or raise the order'
         raise CertificateError(message) from None

@@ -104,7 +104,7 @@ facts, and builds the S₃ intertwiner as a morphism of `Rep`.
 - **The goal's symbols differ from Sage's (`decide` fails on the goal's data):** set `TARGET` to the goal's data. The
   template prints the differing symbols and the gauge relating them (`KIND = 'gauge'` certifies it). "no gauge in the
   field relates the data" means a different category, or a gauge needing a field extension.
-- **"the naturality square fails at generator k":** the matrix is not an intertwiner. `intertwiners(rho, sigma)`
+- **"The naturality square fails at generator k":** the matrix is not an intertwiner. `intertwiners(rho, sigma)`
   computes a basis of those that are.
 - **Abstract categorical statements** (monoidal coherence, limits, adjunctions) stay with mathlib's automation
   (`aesop_cat`, `simp`, `coherence`): the bridge covers explicit finite data only.

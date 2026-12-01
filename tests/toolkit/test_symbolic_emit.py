@@ -102,7 +102,7 @@ def test_unmapped_function_is_rejected() -> None:
 
 def test_unknown_symbol_is_rejected() -> None:
     """Reject a symbol that is not an atom of the problem."""
-    with pytest.raises(CertificateError, match="symbol 'w'"):
+    with pytest.raises(CertificateError, match="Symbol 'w'"):
         symbolic(SR.var('w'), PROBLEM)
 
 
@@ -111,7 +111,7 @@ def test_polynomial_generator_renders_at_the_ring() -> None:
     problem = read_problem({'vars': [], 'atoms': [], 'atom_types': [], 'carrier': 'ℚ[X]', 'goal': {'kind': 'false'}})
     x = SR.var('X')
     assert str(symbolic(x**2 + 1, problem)) == '((Polynomial.X : ℚ[X]) ^ 2 + 1 : ℚ[X])'
-    with pytest.raises(CertificateError, match="symbol 'X'"):
+    with pytest.raises(CertificateError, match="Symbol 'X'"):
         symbolic(x, PROBLEM)
 
 

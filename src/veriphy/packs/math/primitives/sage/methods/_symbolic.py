@@ -72,7 +72,7 @@ def _sample_difference(names: list[str], evaluate: Evaluate, samples: int) -> Js
                 'difference': str(worst),
             }
     if tried == 0:
-        message = 'no sample point evaluated successfully'
+        message = 'No sample point evaluated successfully'
         raise VeriphyError(message)
     return {
         'equal': None,
@@ -141,7 +141,7 @@ def _check_matrix_identity(params: JsonObject) -> JsonObject:
         if all(SR(e).simplify_full().is_zero() for e in entries):
             return {'equal': True, 'method': 'symbolic', 'advisory': True}
         if not names:
-            message = 'entries did not simplify to zero and there are no vars to sample'
+            message = 'Entries did not simplify to zero and there are no vars to sample'
             raise VeriphyError(message)
         verdict = _sample_difference(
             names,

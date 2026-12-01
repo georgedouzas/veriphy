@@ -75,5 +75,5 @@ example (ω x₀ v₀ : ℝ) (hω : ω ≠ 0) :
 - **A missing nonzero condition** (`the derivative needs 'ω ≠ 0'`, or `field_simp` leaving a division): add the
   hypothesis to the goal, or a proof to `PROOFS`. Sage's `desolve` divides by parameters it assumes nonzero. The
   problem's `≠ 0` and sign hypotheses are passed to it as assumptions.
-- **"no hypothesis `x = fun s => …` defines a function of the goal":** the definition is not a hypothesis
+- **"No hypothesis `x = fun s => …` defines a function of the goal":** the definition is not a hypothesis
   `x = fun s => …`. Rewrite `x`'s definition into that form (`funext`), or `subst` it first.

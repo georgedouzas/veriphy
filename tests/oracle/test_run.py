@@ -74,12 +74,12 @@ def test_inline_body_returns(ok: Ok) -> None:
 def test_refuted_names_the_values(err: Err) -> None:
     """Report a refuted goal with the values where it fails."""
     error = err('run', problem=PROBLEM, script="return refuted({'a': 2, 'b': 2}, 'the left side is 16')")
-    assert 'the goal is false at a := 2, b := 2: the left side is 16' in error
+    assert 'The goal is false at a := 2, b := 2: the left side is 16' in error
 
 
 def test_unknown_gives_the_reason(err: Err) -> None:
     """Report a script that found nothing, with its reason."""
-    assert 'the script found nothing: no cofactor of degree 2' in err(
+    assert 'The script found nothing: no cofactor of degree 2' in err(
         'run',
         problem=PROBLEM,
         script="return unknown('no cofactor of degree 2')",

@@ -52,7 +52,7 @@ def composite(
     def register(body: Body) -> Body:
         """Register `body`, and return it unchanged."""
         if decides is not None and decides not in parts:
-            message = f"composite {name}: the deciding part '{decides}' is not among its parts"
+            message = f"Composite {name}: the deciding part '{decides}' is not among its parts"
             raise PrimitiveError(message)
         stub = Primitive(name, 'search', input_schema, output_schema, parts=parts, decides=decides, pack=pack)
         _COMPOSITES[name] = (stub, parts, decides, body)
@@ -87,7 +87,7 @@ class Registry:
         """
         primitive = self.primitives.get(name)
         if primitive is None:
-            message = f"no primitive is named '{name}': the primitives are {', '.join(sorted(self.primitives))}"
+            message = f"No primitive is named '{name}': the primitives are {', '.join(sorted(self.primitives))}"
             raise PrimitiveError(message)
         return primitive
 
@@ -149,7 +149,7 @@ class Registry:
         """Run a tool primitive by its tool's contract."""
         tool = self.tools.get(primitive.tool)
         if tool is None:
-            message = f"primitive {primitive.name}: its tool '{primitive.tool}' is not declared"
+            message = f"Primitive {primitive.name}: its tool '{primitive.tool}' is not declared"
             raise PrimitiveError(message)
         found = check_pin(tool, probe_files(tool))
         seed = inputs.get('seed') if primitive.seed == 'placeholder' else None
@@ -163,7 +163,7 @@ class Registry:
         def call_part(part: str, part_inputs: dict[str, object]) -> dict[str, object]:
             """Call one declared part."""
             if part not in primitive.parts:
-                message = f"composite {primitive.name} called '{part}', which is not among its parts"
+                message = f"Composite {primitive.name} called '{part}', which is not among its parts"
                 raise PrimitiveError(message)
             output = self.call(part, part_inputs)
             tools = output.get(TOOLS_KEY)

@@ -40,7 +40,7 @@ def test_cosine_squared_states_the_endpoint_facts() -> None:
 
 def test_refusals() -> None:
     """A wrong value and a goal without an integral are refused."""
-    with pytest.raises(CertificateError, match='the integral is 4/3'):
+    with pytest.raises(CertificateError, match='The integral is 4/3'):
         definite_integral_proof(_problem('i0_^2 + 2*i0_', '0', '1', '1', '1'))
     with pytest.raises(CertificateError, match='no interval integral'):
         definite_integral_proof(read_problem({'vars': [], 'atoms': [], 'goal': {'kind': 'false'}}))

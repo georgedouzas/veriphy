@@ -58,7 +58,7 @@ def hazard_ratio(inputs: dict[str, object]) -> dict[str, object]:
     covariates = _covariates(inputs)
     covariate = str(inputs.get('covariate') or (covariates[0] if covariates else ''))
     if covariate not in covariates:
-        return {'status': 'failed', 'error': f"the covariate '{covariate}' is not among the model's covariates"}
+        return {'status': 'failed', 'error': f"The covariate '{covariate}' is not among the model's covariates"}
     fitted = CoxPHFitter().fit(data[[duration, event, *covariates]], duration_col=duration, event_col=event)
     low, high = (math.exp(float(v)) for v in fitted.confidence_intervals_.loc[covariate])
     return {
@@ -89,7 +89,7 @@ def median_survival(inputs: dict[str, object]) -> dict[str, object]:
     duration, event = str(inputs['duration']), str(inputs['event'])
     median = float(KaplanMeierFitter().fit(data[duration], data[event]).median_survival_time_)
     if math.isinf(median):
-        return {'status': 'failed', 'error': 'fewer than half the subjects had the event: the median is not reached'}
+        return {'status': 'failed', 'error': 'Fewer than half the subjects had the event: the median is not reached'}
     return {
         'status': 'reported',
         'median': median,

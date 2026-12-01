@@ -79,7 +79,7 @@ def hyp(problem: Problem, name: str) -> Lean:
     """
     names = [h.name for h in problem.hyps]
     if name not in names:
-        message = f"unknown hypothesis '{name}' (known: {sorted(map(str, names))})"
+        message = f"Unknown hypothesis '{name}' (known: {sorted(map(str, names))})"
         raise CertificateError(message)
     return term(name)
 
@@ -111,7 +111,7 @@ def combination(weighted: Sequence[tuple[object, Lean]], problem: Problem) -> Le
             continue
         pieces.append(proof.text if coefficient.text == '1' else f'({coefficient}) * {proof}')
     if not pieces:
-        message = 'empty combination (every weight is zero)'
+        message = 'Empty combination (every weight is zero)'
         raise CertificateError(message)
     return term(' + '.join(pieces))
 
@@ -314,7 +314,7 @@ def calc_chain(start: object, steps: Sequence[tuple[str, object, Lean]], problem
             _ = x ^ 2 + 2 * x + 1 := by ring
     """
     if not steps:
-        message = 'a calc chain needs at least one step'
+        message = 'A calc chain needs at least one step'
         raise VeriphyError(message)
     lines = [f'calc {_as_term(start, problem)}']
     for relation, expression, proof in steps:
@@ -435,7 +435,7 @@ def refute(kappa: object, *, strict: bool, weighted: Sequence[tuple[object, Lean
         norm_num at hκ
     """
     if not problem.carrier:
-        message = 'refute needs the problem carrier type (such as ℚ) to state the constant'
+        message = 'Refute needs the problem carrier type (such as ℚ) to state the constant'
         raise VeriphyError(message)
     name = fresh_name(problem, 'hκ')
     relation = '<' if strict else '≤'
@@ -519,7 +519,7 @@ def steps(*blocks: Lean) -> Lean:
         positivity
     """
     if not blocks:
-        message = 'steps needs at least one tactic'
+        message = 'Steps needs at least one tactic'
         raise VeriphyError(message)
     text = '\n'.join(_expect(b, 'tactic', 'a step').text for b in blocks)
     return Lean(text, 'tactic', leaves_goals=blocks[-1].leaves_goals)

@@ -64,9 +64,9 @@ commutators and the truncated ladder operators.
 ## Failure modes
 
 - **"fill in MATRICES …":** copy the template and fill in one kind of identity.
-- **"the identity fails in Sage: the two sides differ by …":** the claimed operator identity is wrong. The difference,
+- **"The identity fails in Sage: the two sides differ by …":** the claimed operator identity is wrong. The difference,
   applied to `ψ`, is shown.
-- **"operators in several variables are supported up to second order":** higher orders need the symmetry of higher
+- **"Operators in several variables are supported up to second order":** higher orders need the symmetry of higher
   derivatives. Split the identity, or prove it in one variable.
 - **"is not in the span of the matrices":** a commutator leaves the span. Add the missing matrix.
 - **An unsolved goal after `simp`:** the goal states the operators differently (a library definition, a

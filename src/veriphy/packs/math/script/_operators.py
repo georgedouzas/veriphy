@@ -164,7 +164,7 @@ def _differentiability(coordinates: Coordinates, order: int, psi: str, smooth: s
             text = f'deriv ({text})'
         return facts
     if order > SECOND_ORDER:
-        message = 'operators in several variables are supported up to second order'
+        message = 'Operators in several variables are supported up to second order'
         raise CertificateError(message)
     facts = [f'have hd0 : Differentiable ℝ {psi} := {smooth}.differentiable (by norm_num)']
     if order == SECOND_ORDER:
@@ -215,7 +215,7 @@ def operator_identity(
     test = function('psi_')(*xs)
     difference = (lhs.act(test) - rhs.act(test)).expand()
     if difference != 0:
-        message = f'the identity fails in Sage: the two sides differ by {difference}'
+        message = f'The identity fails in Sage: the two sides differ by {difference}'
         raise CertificateError(message)
     order = max(lhs.order, rhs.order)
     facts = _differentiability(coordinates, order, psi, smooth, point)
@@ -361,7 +361,7 @@ def real_matrix_term(m: Matrix) -> str:
         squared = QQ(e**2)
         if squared.denominator() == 1 and e > 0:
             return f'Real.sqrt {squared}'
-        message = f'cannot render {e} as a rational or a square root'
+        message = f'Cannot render {e} as a rational or a square root'
         raise CertificateError(message)
 
     rows = '; '.join(', '.join(entry(x) for x in row) for row in m.rows())
@@ -450,7 +450,7 @@ def ladder_combination(coefficients: dict[str, object], xi: object = None, hbar:
     """
     unknown = set(coefficients) - {'a', 'a†', 'x', 'p'}
     if unknown:
-        message = f'unknown operators {sorted(unknown)}: combine a, a†, x and p'
+        message = f'Unknown operators {sorted(unknown)}: combine a, a†, x and p'
         raise CertificateError(message)
     lowering, raising = ladder_operators(xi, hbar)
     parts: dict[str, dict[str, object]] = {'a': lowering, 'a†': raising, 'x': {'x': 1}, 'p': {'p': 1}}

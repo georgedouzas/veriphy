@@ -59,7 +59,7 @@ def _run(name: str, source: Path | None) -> str:
     text = source.read_text() if source is not None else sys.stdin.read()
     inputs = json.loads(text)
     if not isinstance(inputs, dict):
-        message = 'the input must be a JSON object'
+        message = 'The input must be a JSON object'
         raise VeriphyError(message)
     output = _workspace().call(name, inputs)
     return json.dumps(output, indent=2, sort_keys=True, ensure_ascii=False) + '\n'
@@ -75,7 +75,7 @@ def _guarded(write: Callable[[], str]) -> None:
     try:
         sys.stdout.write(write())
     except json.JSONDecodeError as exc:
-        sys.stderr.write(f'primitive: the input is not JSON: {exc}\n')
+        sys.stderr.write(f'primitive: The input is not JSON: {exc}\n')
         raise SystemExit(USAGE_EXIT) from exc
     except VeriphyError as exc:
         sys.stderr.write(f'primitive: {exc}\n')

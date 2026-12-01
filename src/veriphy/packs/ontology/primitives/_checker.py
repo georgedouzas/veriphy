@@ -262,7 +262,7 @@ def _download_prebuilt(directory: Path, release: Release, notify: Notify) -> Pat
     digest = hashlib.sha256(data).hexdigest()
     if digest != release.prebuilt_sha256 or digest != listed:
         message = (
-            f'the downloaded {release.prebuilt} has SHA-256 {digest}, while Veriphy pins {release.prebuilt_sha256} '
+            f'The downloaded {release.prebuilt} has SHA-256 {digest}, while Veriphy pins {release.prebuilt_sha256} '
             f'and the release lists {listed}: it was not kept'
         )
         raise CheckerError(message)
@@ -324,7 +324,7 @@ def ensure_checker(
         message = f'{CHECKER_VARIABLE} names {lookup.searched[0]}, which is not an executable'
         raise CheckerError(message)
     if not setup_enabled(environ):
-        message = f'no checker at {", ".join(map(str, lookup.searched))}, and {SETUP_VARIABLE} is off'
+        message = f'No checker at {", ".join(map(str, lookup.searched))}, and {SETUP_VARIABLE} is off'
         raise CheckerError(message)
     return _setup_checker(environ, release, notify, prebuilt)
 

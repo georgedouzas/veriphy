@@ -53,13 +53,13 @@ def gamma_matrices(representation: str = 'dirac', signature: str = 'mostly_minus
     elif representation == 'weyl':
         gammas = [_block(zero, one, one, zero)] + [_block(zero, s, -s, zero) for s in PAULI]
     else:
-        message = f"unknown representation {representation!r}. Use 'dirac' or 'weyl'"
+        message = f"Unknown representation {representation!r}. Use 'dirac' or 'weyl'"
         raise CertificateError(message)
     eta = matrix(FIELD, 4, 4, lambda i, j: (1 if i == 0 else -1) if i == j else 0)
     if signature == 'mostly_plus':
         gammas, eta = [I * g for g in gammas], -eta
     elif signature != 'mostly_minus':
-        message = f"unknown signature {signature!r}. Use 'mostly_minus' or 'mostly_plus'"
+        message = f"Unknown signature {signature!r}. Use 'mostly_minus' or 'mostly_plus'"
         raise CertificateError(message)
     return gammas, eta
 
@@ -169,7 +169,7 @@ def clifford_facts(gammas: Sequence[Matrix], eta: Matrix) -> Lean:
     """
     failures = clifford_violations(gammas, eta)
     if failures:
-        message = f'the Clifford relation fails at (μ, ν) = {failures[0]}'
+        message = f'The Clifford relation fails at (μ, ν) = {failures[0]}'
         raise CertificateError(message)
     binders = '(G : Fin 4 → Matrix (Fin 4) (Fin 4) GaussianInt) (η : Fin 4 → Fin 4 → GaussianInt)'
     args = [_family(gammas), _metric(eta)]
@@ -247,7 +247,7 @@ def fierz_coefficients(gammas: Sequence[Matrix], eta: Matrix) -> Matrix:
         try:
             rows.append(list(system.solve_right(vector(FIELD, bilinear(x, swap=False)))))
         except ValueError:
-            message = 'the Fierz rearrangement has no solution in this basis'
+            message = 'The Fierz rearrangement has no solution in this basis'
             raise CertificateError(message) from None
     return matrix(FIELD, rows)
 

@@ -119,7 +119,7 @@ def christoffel_proof(g: Matrix, *, metric: str, unfold: Sequence[str] = ()) -> 
         names = ', '.join(['CoordinateGeometry.christoffel', 'CoordinateGeometry.pd', *unfold])
         return tactic(f'simp [{names}]')
     if g.det().simplify_full() == 0:
-        message = 'the metric is degenerate (its determinant vanishes)'
+        message = 'The metric is degenerate (its determinant vanishes)'
         raise CertificateError(message)
     inverse = matrix(SR, g).inverse().simplify_full()
     inverse_text = '!![' + '; '.join(', '.join(_render(e, n) for e in row) for row in inverse.rows()) + ']'
@@ -176,7 +176,7 @@ def primitive(omega: Sequence[object]) -> object:
     for i in range(len(omega)):
         for j in range(i + 1, len(omega)):
             if (SR(omega[j]).diff(xs[i]) - SR(omega[i]).diff(xs[j])).simplify_full() != 0:
-                message = f'the form is not closed: ∂{i} ω{j} ≠ ∂{j} ω{i}'
+                message = f'The form is not closed: ∂{i} ω{j} ≠ ∂{j} ω{i}'
                 raise CertificateError(message)
     f = SR(0)
     for i, x in enumerate(xs):

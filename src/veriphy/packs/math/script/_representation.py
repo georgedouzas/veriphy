@@ -164,7 +164,7 @@ def restrict(rho: Rep, basis: Matrix) -> Rep:
         try:
             restricted.append(basis.solve_right(x * basis))
         except ValueError:
-            message = f'the subspace is not invariant under the matrix {i}'
+            message = f'The subspace is not invariant under the matrix {i}'
             raise CertificateError(message) from None
     return restricted
 
@@ -219,7 +219,7 @@ def eigen_projectors(c: Matrix) -> list[tuple[object, Matrix]]:
     minimal = c.minimal_polynomial()
     roots = minimal.roots(QQ)
     if sum(m for _, m in roots) != minimal.degree() or any(m > 1 for _, m in roots):
-        message = f'the matrix is not diagonalizable over ℚ (minimal polynomial {minimal.factor()})'
+        message = f'The matrix is not diagonalizable over ℚ (minimal polynomial {minimal.factor()})'
         raise CertificateError(message)
     one = identity_matrix(QQ, c.nrows())
     projectors = []
@@ -266,7 +266,7 @@ def representation_relations(
         bracket = rho[i] * rho[j] - rho[j] * rho[i]
         expected = sum((QQ(c) * m for c, m in zip(table[i][j], rho, strict=True)), 0 * rho[0])
         if bracket != expected:
-            message = f'the matrices {i} and {j} do not satisfy the bracket relation of the algebra'
+            message = f'The matrices {i} and {j} do not satisfy the bracket relation of the algebra'
             raise CertificateError(message)
         rhs = smul_combination(table[i][j], terms)
         lines.append(
@@ -317,7 +317,7 @@ def projector_facts(projectors: Sequence[Matrix], rho: Rep) -> Lean:
                 f'{COMMUTE}',
             )
     if sum(projectors, 0 * one) != one:
-        message = 'the projectors do not sum to the identity'
+        message = 'The projectors do not sum to the identity'
         raise CertificateError(message)
     lines.append(f'have hsum : {" + ".join(terms)} = 1 := {EQUAL}')
     return tactic('\n'.join(lines))
@@ -398,7 +398,7 @@ def naturality_proof(
     """
     for k, (a, b) in enumerate(zip(rho_generators, sigma_generators, strict=True)):
         if t * a != b * t:
-            message = f'the naturality square fails at generator {k}: T ρ(g{k}) ≠ σ(g{k}) T'
+            message = f'The naturality square fails at generator {k}: T ρ(g{k}) ≠ σ(g{k}) T'
             raise CertificateError(message)
     count = len(rho_generators)
     pattern = 'rfl' if count == 1 else '(' + ' | '.join(['rfl'] * count) + ')'
@@ -426,7 +426,7 @@ def natural_iso_facts(t: Matrix, name: str | None = None) -> Lean:
         CertificateError: If `T` is not invertible.
     """
     if not (t.is_square() and t.det() != 0):
-        message = 'the transformation is not invertible: no natural isomorphism'
+        message = 'The transformation is not invertible: no natural isomorphism'
         raise CertificateError(message)
     term = _term(t, name)
     inverse = rational_matrix_term(t.inverse())
@@ -450,12 +450,12 @@ def decomposition(rho: Rep, summands: Sequence[Matrix]) -> tuple[Matrix, Rep]:
     """
     p = _augment(summands)
     if not p.is_square() or p.det() == 0:
-        message = 'the summands do not form a direct sum of the whole space'
+        message = 'The summands do not form a direct sum of the whole space'
         raise CertificateError(message)
     blocks = [block_diagonal_matrix([restrict([x], s)[0] for s in summands]) for x in rho]
     for x, b in zip(rho, blocks, strict=True):
         if x * p != p * b:
-            message = 'the change of basis does not block-diagonalize the representation'
+            message = 'The change of basis does not block-diagonalize the representation'
             raise CertificateError(message)
     return p, blocks
 
@@ -529,6 +529,6 @@ def clebsch_gordan(two_j1: int, two_j2: int) -> tuple[Matrix, list[int]]:
     t = inverse.inverse()
     for a, b in zip(product, target, strict=True):
         if t * a != b * t:
-            message = 'the Clebsch-Gordan matrix does not intertwine'
+            message = 'The Clebsch-Gordan matrix does not intertwine'
             raise CertificateError(message)
     return t, spins

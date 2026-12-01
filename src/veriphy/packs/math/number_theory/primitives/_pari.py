@@ -33,7 +33,7 @@ def factorization(inputs: dict[str, object]) -> dict[str, object]:
     number = int(str(inputs['number']))
     terms = [TERM.match(t.strip()) for t in str(inputs['claimed']).replace('·', '*').split('*')]
     if not all(terms):
-        return {'status': 'failed', 'error': 'write the factorization as a product of primes and powers: 2^3 * 3 * 5'}
+        return {'status': 'failed', 'error': 'Write the factorization as a product of primes and powers: 2^3 * 3 * 5'}
     factors = [(int(m[1]), int(m[2] or 1)) for m in terms if m]
     found = pari(number).factor()
     shown = ' * '.join(f'{p}^{e}' if e > 1 else f'{p}' for p, e in zip(found[0], found[1], strict=True))
@@ -42,7 +42,7 @@ def factorization(inputs: dict[str, object]) -> dict[str, object]:
     for prime, exponent in factors:
         product *= prime**exponent
     if product != number:
-        errors.append(f'the factors multiply to {product}, not {number}')
+        errors.append(f'The factors multiply to {product}, not {number}')
     status = 'refused' if errors else 'accepted'
     return {'status': status, 'factorization': shown, 'errors': [{'message': e} for e in errors], 'tools': _tools()}
 
@@ -72,5 +72,5 @@ def class_number(inputs: dict[str, object]) -> dict[str, object]:
         return found | {'status': 'undecided', 'error': 'PARI could not certify the class group without GRH'}
     claimed = int(str(inputs['claimed']))
     if claimed != number:
-        return found | {'status': 'refused', 'errors': [{'message': f'the class number is {number}, not {claimed}'}]}
+        return found | {'status': 'refused', 'errors': [{'message': f'The class number is {number}, not {claimed}'}]}
     return found | {'status': 'accepted'}

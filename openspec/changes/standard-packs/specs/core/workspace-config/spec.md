@@ -70,7 +70,7 @@ keys, and print the selected packs after the change.
 
 #### Scenario: A pack that is not installed
 - **WHEN** a user runs `veriphy pack add math` without the `math` extra
-- **THEN** the command exits with status 1, prints `Install the math pack with pip install 'veriphy[math]'.`, and the file is unchanged
+- **THEN** the command exits with status 1, prints ``Install the math pack with `pip install 'veriphy[math]'`.``, and the file is unchanged
 
 ### Requirement: Empty lists say why
 A layer's `list` command that finds nothing SHALL print one capitalised sentence saying why, never an empty output.
@@ -78,7 +78,7 @@ With no pack selected, it SHALL say how to select one.
 
 #### Scenario: No pack
 - **WHEN** a workspace selects no pack and a user runs `veriphy layers primitive list`
-- **THEN** it prints `Select a pack first with veriphy pack add <pack>.`
+- **THEN** it prints ``Select a pack first with `veriphy pack add <pack>`.``
 
 ### Requirement: Extras gate packs
 A pack MAY declare `install: {extra: <name>, modules: [<module>, …]}`. When a selected pack names a module that is not

@@ -54,7 +54,7 @@ def _mapping(value: object) -> dict[str, object]:
     if value is None:
         return {}
     if not isinstance(value, Mapping):
-        message = f'not a step record: expected an object, found {type(value).__name__}'
+        message = f'Not a step record: expected an object, found {type(value).__name__}'
         raise RecordError(message)
     return {str(key): item for key, item in value.items()}
 
@@ -90,10 +90,10 @@ class Record:
     def __post_init__(self) -> None:
         """Refuse an unknown kind, and a level on a kind that cannot grant one."""
         if self.kind not in KINDS:
-            message = f"step '{self.step}': unknown kind '{self.kind}' (known: {', '.join(KINDS)})"
+            message = f"Step '{self.step}': unknown kind '{self.kind}' (known: {', '.join(KINDS)})"
             raise RecordError(message)
         if self.level is not None and self.kind not in LEVELLED_KINDS:
-            message = f"step '{self.step}' is of kind '{self.kind}', which grants no level, but it gave '{self.level}'"
+            message = f"Step '{self.step}' is of kind '{self.kind}', which grants no level, but it gave '{self.level}'"
             raise RecordError(message)
 
     @property
@@ -122,7 +122,7 @@ class Record:
         missing = [key for key in ('step', 'kind', 'digest', 'config', 'status') if not isinstance(data.get(key), str)]
         seed, level = data.get('seed'), data.get('level')
         if missing or not (seed is None or isinstance(seed, int)) or not (level is None or isinstance(level, str)):
-            message = f'not a step record: missing or malformed {", ".join(missing) or "seed or level"}'
+            message = f'Not a step record: missing or malformed {", ".join(missing) or "seed or level"}'
             raise RecordError(message)
         return cls(
             step=str(data['step']),

@@ -83,5 +83,5 @@ def test_rerun_of_a_missing_record(recorded: Path) -> None:
 def test_floating_point_verdicts_are_refused() -> None:
     """A script comparing RDF values fails, naming the instance."""
     script = "return found([oracle_instance('1', lhs=RDF(2), rhs=RDF(1).exp(), relation='<=')])"
-    with pytest.raises(ScriptError, match=r"the instance at \['1'\]: floating-point values"):
+    with pytest.raises(ScriptError, match=r"The instance at \['1'\]: floating-point values"):
         run_test_script(PROBLEM, script, 60)

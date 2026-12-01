@@ -6,7 +6,7 @@ from veriphy.core import GraphError, ParamError, ReasonerMissingError, ScriptErr
 def test_param_error_names_parameter() -> None:
     """Name the parameter and the reason in the message."""
     error = ParamError('vars', 'missing')
-    assert str(error) == "parameter 'vars': missing"
+    assert str(error) == "Parameter 'vars': missing"
     assert (error.param, error.reason) == ('vars', 'missing')
     assert isinstance(error, VeriphyError)
 

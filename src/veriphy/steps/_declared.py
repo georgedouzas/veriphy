@@ -144,12 +144,12 @@ def scope_function(name: str, scopes: Mapping[str, object]) -> Scope:
     spec = scopes.get(name)
     target = spec.get('function') if isinstance(spec, dict) else None
     if not isinstance(target, str):
-        message = f"no digest scope is named '{name}': the scopes are {', '.join([*SCOPES, *scopes])}"
+        message = f"No digest scope is named '{name}': the scopes are {', '.join([*SCOPES, *scopes])}"
         raise StepError(message)
     module, _, function = target.partition(':')
     found = getattr(importlib.import_module(module), function)
     if not callable(found):
-        message = f"the scope '{name}' names {target}, which is not a function"
+        message = f"The scope '{name}' names {target}, which is not a function"
         raise StepError(message)
     return found
 
@@ -161,7 +161,7 @@ def _given(root: Path, spec: Input, params: Params) -> object:
         value = list(value)
     if value is None or value == []:
         if not spec.optional:
-            message = f"the input '{spec.name}' is required"
+            message = f"The input '{spec.name}' is required"
             raise KeyError(message)
         return None
     if spec.path:
@@ -209,7 +209,7 @@ def _check_grant(root: Path, step: str, primitive: str, level: str) -> None:
     granted = level_trust(resolve(root)).get(level)
     if granted != trust:
         message = (
-            f'step {step} would grant {level} ({granted or "an unknown level"}), which {primitive} ({trust}) cannot'
+            f'Step {step} would grant {level} ({granted or "an unknown level"}), which {primitive} ({trust}) cannot'
         )
         raise StepError(message)
 
@@ -291,6 +291,6 @@ def declared_step(name: str, spec: Mapping[str, object], scopes: Mapping[str, ob
     if kind == 'agent':
         arguments += (Argument('by', 'who wrote the artifact (default: agent)', option=True),)
     if kind not in {'agent', 'evidence', 'check', 'derived'}:
-        message = f"step {name}: kind '{kind}' is not one of agent, evidence, check, derived"
+        message = f"Step {name}: kind '{kind}' is not one of agent, evidence, check, derived"
         raise StepError(message)
     return Step(name, kind, prepare, execute, help=str(spec.get('help', '')), arguments=arguments)

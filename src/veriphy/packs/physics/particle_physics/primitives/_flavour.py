@@ -127,18 +127,18 @@ def pdg(inputs: dict[str, object]) -> dict[str, object]:
 
     name, wanted = str(inputs['particle']), str(inputs['property'])
     if wanted not in PROPERTIES:
-        return {'status': 'failed', 'error': f"the property '{wanted}' is not one of {', '.join(PROPERTIES)}"}
+        return {'status': 'failed', 'error': f"The property '{wanted}' is not one of {', '.join(PROPERTIES)}"}
     try:
         found = particle.Particle.from_pdgid(int(name)) if name.lstrip('-').isdigit() else None
         found = found or particle.Particle.from_name(name)
     except (particle.ParticleNotFound, particle.InvalidParticle):
         close = [p.name for p in particle.Particle.finditer(name.split('(', maxsplit=1)[0])][:5]
-        error = f"the PDG tables have no particle '{name}'. Close names: {', '.join(close)}"
+        error = f"The PDG tables have no particle '{name}'. Close names: {', '.join(close)}"
         return {'status': 'failed', 'error': error}
     attribute, unit = PROPERTIES[wanted]
     value = getattr(found, attribute)
     if value is None:
-        return {'status': 'failed', 'error': f'the PDG tables give no {wanted} for {found.name}'}
+        return {'status': 'failed', 'error': f'The PDG tables give no {wanted} for {found.name}'}
     if wanted == 'lifetime':
         uncertainty = 0.0
     else:

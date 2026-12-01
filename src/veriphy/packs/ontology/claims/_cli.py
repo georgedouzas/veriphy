@@ -43,7 +43,7 @@ def _out(text: str) -> None:
 def _exit_for(run: Run) -> None:
     """Exit with status 3 when the checker did not accept a complete run."""
     if not run.checked:
-        sys.stderr.write(f'run {run.directory.name}: {run.label} ({run.report.get("status")})\n')
+        sys.stderr.write(f'Run {run.directory.name}: {run.label} ({run.report.get("status")})\n')
         raise SystemExit(NOT_ACCEPTED)
 
 
@@ -102,10 +102,10 @@ def _cmd_slice(args: SimpleNamespace) -> None:
     piece = slice_claim(graph, run, resolve_term(args.claim, args.source))
     if piece.lost:
         lost = ''.join(f'- {" ".join(label_of(t) for t in triple)}\n' for triple in sorted(piece.lost))
-        sys.stderr.write(f'the slice loses consequences about {args.claim}, so it is not offered:\n{lost}')
+        sys.stderr.write(f'The slice loses consequences about {args.claim}, so it is not offered:\n{lost}')
         raise SystemExit(NOT_ACCEPTED)
     if not piece.keeps:
-        sys.stderr.write(f'the slice is unchecked: full run {piece.full.label}, slice run {piece.own.label}\n')
+        sys.stderr.write(f'The slice is unchecked: full run {piece.full.label}, slice run {piece.own.label}\n')
     _out(render_slice(graph, piece))
 
 

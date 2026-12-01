@@ -50,10 +50,10 @@ def test_square_roots_are_kept_opaque() -> None:
 def test_refusals() -> None:
     """A false identity, an identity that needs relations, and an unknown relation are refused."""
     problem = _problem(SQUARE)
-    with pytest.raises(CertificateError, match='the identity is false'):
+    with pytest.raises(CertificateError, match='The identity is false'):
         matrix_from_goal_proof(problem.goal, problem, relations=['Real.cosh_sq_sub_sinh_sq'])
     problem = _problem(BOOST)
     with pytest.raises(CertificateError, match='only by identities of their functions'):
         matrix_from_goal_proof(problem.goal, problem)
-    with pytest.raises(CertificateError, match='unknown side relation'):
+    with pytest.raises(CertificateError, match='Unknown side relation'):
         matrix_from_goal_proof(problem.goal, problem, relations=['Real.tan_eq_sin_div_cos'])

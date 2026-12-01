@@ -257,7 +257,7 @@ def add_triples(root: Path, source: str, provenance: str, triples: set[Triple]) 
         GraphError: When the provenance is not `agent` or `human`.
     """
     if provenance not in EDITABLE:
-        message = f"provenance must be 'agent' or 'human', not {provenance!r}"
+        message = f"Provenance must be 'agent' or 'human', not {provenance!r}"
         raise GraphError(message)
     path = graph_dir(root) / SOURCES_DIR / f'{source}.{provenance}.ttl'
     path.parent.mkdir(parents=True, exist_ok=True)

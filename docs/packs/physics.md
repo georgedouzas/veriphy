@@ -18,7 +18,7 @@ check-units E = m * c**2: accepted
   record: .veriphy/runs/check-units/….json
 $ veriphy layers step check-units "T = 2 * pi * sqrt(L * g)" --unit T=s --unit L=m --unit "g=m/s**2"
 check-units T = 2 * pi * sqrt(L * g): refused
-  why: the left side is [time] and the right side [length] / [time]
+  why: The left side is [time] and the right side [length] / [time]
   record: .veriphy/runs/check-units/….json
 ```
 

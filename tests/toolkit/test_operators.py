@@ -83,7 +83,7 @@ def test_ladder_commutators_from_the_canonical_relation() -> None:
 
 def test_ladder_refusals_and_proof_names() -> None:
     """Unknown operator names are refused, and the proof names the goal's index and oscillator."""
-    with pytest.raises(CertificateError, match='unknown operators'):
+    with pytest.raises(CertificateError, match='Unknown operators'):
         ladder_combination({'n': 1})
     proof = str(ladder_commutator_proof(index='j', oscillator='H'))
     assert 'have hξ := H.ξ_ofReal_ne_zero j' in proof

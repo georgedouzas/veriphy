@@ -68,11 +68,11 @@ entries, the field-strength invariant `trace (Fᵀ η F η) = 2 (B² - E²)`, an
 
 ## Failure modes
 
-- **"the identity is false: lhs - rhs = …":** the statement is wrong. The difference shows which entries disagree.
+- **"The identity is false: lhs - rhs = …":** the statement is wrong. The difference shows which entries disagree.
   With relations, the difference is computed with the functions' identities applied, so it is a real disagreement.
-- **"the entries vanish only by identities of their functions":** the identity holds, but Lean's `ring1` cannot see
+- **"The entries vanish only by identities of their functions":** the identity holds, but Lean's `ring1` cannot see
   it. Name the identities in `RELATIONS`.
-- **"an entry is not zero modulo the relations":** the named relations are not enough. Add the missing one, or
+- **"An entry is not zero modulo the relations":** the named relations are not enough. Add the missing one, or
   rewrite the entries (a double-angle form, say) before the template.
 - **"the goal has no symbolic form":** the matrices are named and their definitions are not literals (`σ₁` built
   from other definitions, `γ 0` with a parameter). Use `matrix_identity` and transcribe them, or unfold the names first

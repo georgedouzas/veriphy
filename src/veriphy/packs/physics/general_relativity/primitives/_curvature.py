@@ -42,7 +42,7 @@ def _residuals(inputs: dict[str, object], metric: sp.Matrix, coordinates: list[s
         names = {str(c): c for c in coordinates} | {str(s): s for s in metric.free_symbols}
         scalar = sp.sympify(claimed.split('=', 1)[1], locals=names)
         return [RicciScalar.from_metric(tensor).expr - scalar]
-    message = f"the property '{claimed}' is not one of {PROPERTIES}"
+    message = f"The property '{claimed}' is not one of {PROPERTIES}"
     raise ValueError(message)
 
 
@@ -83,7 +83,7 @@ def curvature(inputs: dict[str, object]) -> dict[str, object]:
     except (sp.SympifyError, ValueError, TypeError) as exc:
         return {'status': 'failed', 'error': str(exc)}
     if metric.shape != (len(coordinates), len(coordinates)):
-        return {'status': 'failed', 'error': f'the metric is {metric.shape}, for {len(coordinates)} coordinates'}
+        return {'status': 'failed', 'error': f'The metric is {metric.shape}, for {len(coordinates)} coordinates'}
     tools = [
         {'name': 'einsteinpy', 'version': einsteinpy.__version__, 'pin': 'version'},
         {'name': 'sympy', 'version': sp.__version__, 'pin': 'version'},

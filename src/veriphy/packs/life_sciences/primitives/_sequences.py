@@ -31,22 +31,22 @@ def sequence(inputs: dict[str, object]) -> dict[str, object]:
     found: dict[str, object] = {'record': record.id, 'length': len(seq), 'gc': round(gc_fraction(seq), 6)}
     errors: list[str] = []
     if inputs.get('length') is not None and int(str(inputs['length'])) != len(seq):
-        errors.append(f"the length is {len(seq)}, not {inputs['length']}")
+        errors.append(f"The length is {len(seq)}, not {inputs['length']}")
     if inputs.get('gc') is not None:
         text = str(inputs['gc'])
         decimals = len(text.split('.', 1)[1]) if '.' in text else 0
         if abs(gc_fraction(seq) - float(text)) > 0.5 * 10.0**-decimals:
-            errors.append(f'the GC fraction is {gc_fraction(seq):.4f}, not {text}')
+            errors.append(f'The GC fraction is {gc_fraction(seq):.4f}, not {text}')
     if inputs.get('motif'):
         motif = str(inputs['motif']).upper()
         found['motif_at'] = [i for i in range(len(seq)) if seq.startswith(motif, i)]
         if not found['motif_at']:
-            errors.append(f'the motif {motif} is not in the sequence')
+            errors.append(f'The motif {motif} is not in the sequence')
     if inputs.get('protein'):
         protein = str(seq.translate(to_stop=True))
         found['protein'] = protein
         if protein != str(inputs['protein']).upper():
-            errors.append(f'the translation is {protein}, not {inputs["protein"]}')
+            errors.append(f'The translation is {protein}, not {inputs["protein"]}')
     tools = [{'name': 'biopython', 'version': Bio.__version__, 'pin': 'version'}]
     status = 'refused' if errors else 'accepted'
     return {'status': status, **found, 'errors': [{'message': e} for e in errors], 'tools': tools}

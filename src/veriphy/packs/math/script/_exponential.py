@@ -74,7 +74,7 @@ def nilpotent_exponential(n: Matrix) -> tuple[Matrix, Lean]:
     """
     index = nilpotency_index(n)
     if index is None:
-        message = 'the matrix is not nilpotent. Use diagonalizable_exponential or a Jordan decomposition'
+        message = 'The matrix is not nilpotent. Use diagonalizable_exponential or a Jordan decomposition'
         raise CertificateError(message)
     e = sum((n**k / factorial(k) for k in range(index)), 0 * n)
     lines = [
@@ -116,7 +116,7 @@ def diagonalizable_exponential(a: Matrix, parameter: str = 't') -> tuple[Matrix,
     try:
         d, p = a.diagonalization()
     except ValueError:
-        message = 'the matrix is not diagonalizable over ℚ. Use a Jordan decomposition'
+        message = 'The matrix is not diagonalizable over ℚ. Use a Jordan decomposition'
         raise CertificateError(message) from None
     t = var(parameter)
     exp_d = diagonal_matrix(SR, [SR(lam * t).exp() for lam in d.diagonal()])

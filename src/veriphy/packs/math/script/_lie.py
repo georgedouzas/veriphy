@@ -21,12 +21,12 @@ Table = list[list[list[RingElement]]]
 def _coordinates(basis: Sequence[Matrix]) -> Matrix:
     """Return the basis flattened to the rows of one matrix over a common ring, checking independence."""
     if not basis:
-        message = 'the basis is empty'
+        message = 'The basis is empty'
         raise CertificateError(message)
     ring = SageSequence([entry for m in basis for entry in m.list()]).universe()
     rows = matrix(ring, [m.list() for m in basis])
     if rows.rank() < len(basis):
-        message = 'the basis matrices are linearly dependent'
+        message = 'The basis matrices are linearly dependent'
         raise CertificateError(message)
     return rows
 
@@ -52,7 +52,7 @@ def structure_constants(basis: Sequence[Matrix]) -> Table:
         >>> structure_constants([e, f])
         Traceback (most recent call last):
         ...
-        veriphy.core._errors.CertificateError: the basis is not closed under the bracket: ⁅e0, e1⁆ is not in its span
+        veriphy.core._errors.CertificateError: The basis is not closed under the bracket: ⁅e0, e1⁆ is not in its span
     """
     rows = _coordinates(basis)
     ring = rows.base_ring()
@@ -64,7 +64,7 @@ def structure_constants(basis: Sequence[Matrix]) -> Table:
             try:
                 solution = rows.solve_left(bracket)
             except ValueError:
-                message = f'the basis is not closed under the bracket: ⁅e{i}, e{j}⁆ is not in its span'
+                message = f'The basis is not closed under the bracket: ⁅e{i}, e{j}⁆ is not in its span'
                 raise CertificateError(message) from None
             table[i].append(list(solution))
     return table
@@ -138,7 +138,7 @@ def casimir(basis: Sequence[Matrix], form: Matrix | None = None) -> Matrix:
     """
     b = killing_form(structure_constants(basis)) if form is None else form
     if b.det() == 0:
-        message = 'the invariant form is degenerate. Pass a nondegenerate one (the algebra may not be semisimple)'
+        message = 'The invariant form is degenerate. Pass a nondegenerate one (the algebra may not be semisimple)'
         raise CertificateError(message)
     inverse = b.inverse()
     n = len(basis)
@@ -314,7 +314,7 @@ def jacobi_certificate(table: Table, name: str = 'hjacobi') -> Lean:
         True
     """
     if not all(c in QQ for plane in table for row in plane for c in row):
-        message = 'the structure constants are not rational. Choose a basis with rational constants'
+        message = 'The structure constants are not rational. Choose a basis with rational constants'
         raise CertificateError(message)
     table_term = structure_constants_term(table)
     return tactic(f'have {name} := VeriphyCheck.jacobi_of_check (c := {table_term}) (by decide +kernel)')
@@ -329,7 +329,7 @@ def _cartan_type(name: str) -> tuple[str, int]:
     digits = str(name).translate(str.maketrans('₀₁₂₃₄₅₆₇₈₉', '0123456789')).replace(' ', '')
     letter, rank = digits[:1].upper(), digits[1:]
     if letter not in 'ABCDEFG' or not rank.isdigit():
-        message = f"unknown Cartan type {name!r}. Write a letter A to G and a rank, as 'E8' or 'F4'"
+        message = f"Unknown Cartan type {name!r}. Write a letter A to G and a rank, as 'E8' or 'F4'"
         raise CertificateError(message)
     return letter, int(rank)
 
@@ -436,11 +436,11 @@ def det_certificate(m: Matrix) -> Lean:
         True
     """
     if not m.is_square() or not all(x in ZZ for x in m.list()):
-        message = 'the determinant certificate needs a square integer matrix'
+        message = 'The determinant certificate needs a square integer matrix'
         raise CertificateError(message)
     permutation, lower, upper = matrix(QQ, m).LU(pivot='nonzero')
     if permutation != 1:
-        message = 'the matrix needs pivoting (a leading minor vanishes). Reorder its rows and columns first'
+        message = 'The matrix needs pivoting (a leading minor vanishes). Reorder its rows and columns first'
         raise CertificateError(message)
     checks = ' '.join(['(by decide +kernel)'] * 4)
     return Lean(

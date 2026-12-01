@@ -81,7 +81,7 @@ def parity_of(m: Matrix, even_dim: int) -> int:
         return 0
     if odd and not even:
         return 1
-    message = 'the supermatrix is not homogeneous (both its diagonal and off-diagonal blocks are nonzero)'
+    message = 'The supermatrix is not homogeneous (both its diagonal and off-diagonal blocks are nonzero)'
     raise CertificateError(message)
 
 
@@ -107,7 +107,7 @@ def super_structure_constants(basis: Sequence[Matrix], parities: Sequence[int]) 
     """
     rows = matrix([m.list() for m in basis])
     if rows.rank() < len(basis):
-        message = 'the basis supermatrices are linearly dependent'
+        message = 'The basis supermatrices are linearly dependent'
         raise CertificateError(message)
     table: Table = []
     for i, (a, pa) in enumerate(zip(basis, parities, strict=True)):
@@ -117,7 +117,7 @@ def super_structure_constants(basis: Sequence[Matrix], parities: Sequence[int]) 
             try:
                 coefficients = list(rows.solve_left(vector(bracket.list())))
             except ValueError:
-                message = f'the basis is not closed under the graded bracket: [e{i}, e{j}}} is not in its span'
+                message = f'The basis is not closed under the graded bracket: [e{i}, e{j}}} is not in its span'
                 raise CertificateError(message) from None
             if any(c != 0 and parities[k] != (pa + pb) % 2 for k, c in enumerate(coefficients)):
                 message = f'[e{i}, e{j}}} has the wrong parity'
@@ -157,7 +157,7 @@ def super_casimir(basis: Sequence[Matrix], parities: Sequence[int], form: Matrix
         CertificateError: If the form is degenerate, or neither ordering commutes.
     """
     if form.det() == 0:
-        message = 'the invariant form is degenerate'
+        message = 'The invariant form is degenerate'
         raise CertificateError(message)
     inverse = form.inverse()
     n = len(basis)
@@ -172,7 +172,7 @@ def super_casimir(basis: Sequence[Matrix], parities: Sequence[int], form: Matrix
         )
         if all(c * x == x * c for x in basis):
             return c
-    message = 'no ordering of the inverse form gives a commuting Casimir (is the form invariant?)'
+    message = 'No ordering of the inverse form gives a commuting Casimir (is the form invariant?)'
     raise CertificateError(message)
 
 
@@ -409,7 +409,7 @@ def so7_spinor_gammas() -> list[Matrix]:
 
     gammas = extend([], 0)
     if gammas is None:
-        message = 'no Clifford basis found'
+        message = 'No Clifford basis found'
         raise CertificateError(message)
     return gammas
 

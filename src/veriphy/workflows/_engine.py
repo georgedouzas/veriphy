@@ -104,7 +104,7 @@ def _walk(
             if destination == STOP:
                 return Next(None, f'{name} used its {rules["attempts"]} attempts')
         position = _index(entries, destination) if isinstance(destination, str) else position + 1
-    message = 'the workflow loops without its records changing'
+    message = 'The workflow loops without its records changing'
     raise StepError(message)
 
 
@@ -125,7 +125,7 @@ def next_step(root: Path, workflow: str, target: str) -> Next:
     config = resolve(root)
     declared = config.section('workflows').get(workflow)
     if declared is None:
-        message = f"no workflow is named '{workflow}': the workflows are {', '.join(config.section('workflows'))}"
+        message = f"No workflow is named '{workflow}': the workflows are {', '.join(config.section('workflows'))}"
         raise StepError(message)
     agents = {name for name, step in load_steps(root).items() if step.kind == 'agent'}
     return _walk(workflow_entries(declared), agents, level_trust(config), _records(root, target))
@@ -246,5 +246,5 @@ def run_workflow(root: Path, workflow: str, target: str, inputs: Mapping[str, ob
             # a replayed record keeps the time it was written, older than the workflow's position: its time stamp
             # (not its content) moves to now, so the workflow reads it as this run's
             result.path.touch()
-    message = f'the workflow {workflow} did not reach an agent step or its end'
+    message = f'The workflow {workflow} did not reach an agent step or its end'
     raise StepError(message)

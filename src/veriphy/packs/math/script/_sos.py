@@ -36,7 +36,7 @@ def _gram_space(p: MPolynomial, basis: list[MPolynomial]) -> tuple[Matrix, list[
     try:
         particular = system.solve_right(target)
     except ValueError as exc:
-        message = 'no Gram matrix matches the polynomial (it is not a sum of squares of polynomials)'
+        message = 'No Gram matrix matches the polynomial (it is not a sum of squares of polynomials)'
         raise CertificateError(message) from exc
 
     def symmetric(values: Sequence[Rational]) -> Matrix:
@@ -61,7 +61,7 @@ def _maximize_margin(q0: Matrix, directions: list[Matrix]) -> tuple[list[float],
     solvers.options['show_progress'] = False
     solution = solvers.sdp(objective, Gl=bound, hl=cvx_matrix([1.0]), Gs=[lmi], hs=[lmi_rhs])
     if solution['x'] is None:
-        message = 'the semidefinite program found no Gram matrix (the polynomial is not a sum of squares)'
+        message = 'The semidefinite program found no Gram matrix (the polynomial is not a sum of squares)'
         raise CertificateError(message)
     values = list(solution['x'])
     return values[:-1], values[-1]
@@ -76,7 +76,7 @@ def _squares(q: Matrix, basis: list[MPolynomial]) -> list[tuple[Rational, MPolyn
     """Return the weighted squares `cᵢ qᵢ²` of an exact positive semidefinite Gram matrix."""
     permutation, lower, diagonal = q.block_ldlt()
     if any(diagonal[i, j] != 0 for i in range(q.nrows()) for j in range(q.nrows()) if i != j):
-        message = 'the Gram matrix has a 2x2 pivot block (it is not positive semidefinite)'
+        message = 'The Gram matrix has a 2x2 pivot block (it is not positive semidefinite)'
         raise CertificateError(message)
     combos = (lower.transpose() * permutation.transpose()) * vector(basis)
     return [(QQ(diagonal[i, i]), combos[i]) for i in range(q.nrows()) if diagonal[i, i] != 0]
@@ -113,7 +113,7 @@ def sos_decomposition(p: MPolynomial) -> list[tuple[Rational, MPolynomial]]:
     q0, directions = _gram_space(p, basis)
     weights, margin = _maximize_margin(q0, directions)
     if margin < MARGIN_TOLERANCE and directions:
-        message = f'the polynomial is not a sum of squares (best Gram margin {margin:.3g} < 0)'
+        message = f'The polynomial is not a sum of squares (best Gram margin {margin:.3g} < 0)'
         raise CertificateError(message)
     for denominator in DENOMINATORS:
         q = q0 + sum((_round(w, denominator) * n for w, n in zip(weights, directions, strict=True)), q0.parent()(0))
@@ -121,5 +121,5 @@ def sos_decomposition(p: MPolynomial) -> list[tuple[Rational, MPolynomial]]:
             squares = _squares(q, basis)
             if sum(c * s**2 for c, s in squares) == p:
                 return squares
-    message = 'rounding the SDP solution did not give an exact positive semidefinite Gram matrix'
+    message = 'Rounding the SDP solution did not give an exact positive semidefinite Gram matrix'
     raise CertificateError(message)

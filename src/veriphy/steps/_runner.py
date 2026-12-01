@@ -175,7 +175,7 @@ def run_step(step: Step, root: Path, params: Params | None = None, *, rerun: boo
         return Result(latest, store.variants(step.name, digest)[-1], replayed=True)
     outcome = step.execute(root, given, prepared)
     if outcome.level is not None and step.kind not in LEVELLED_KINDS:
-        message = f"step '{step.name}' is of kind '{step.kind}', which grants no level, but it gave '{outcome.level}'"
+        message = f"Step '{step.name}' is of kind '{step.kind}', which grants no level, but it gave '{outcome.level}'"
         raise StepError(message)
     record = Record(
         step=step.name,

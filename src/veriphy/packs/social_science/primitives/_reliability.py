@@ -17,7 +17,7 @@ def cronbach_alpha(inputs: dict[str, object]) -> dict[str, object]:
     items = [str(item) for item in inputs['items']] if isinstance(inputs['items'], list) else []
     missing = [item for item in items if item not in data.columns]
     if missing:
-        return {'status': 'failed', 'error': f"the data has no column {', '.join(missing)}"}
+        return {'status': 'failed', 'error': f"The data has no column {', '.join(missing)}"}
     answered = data[items].dropna()
     alpha, interval = pg.cronbach_alpha(data=answered)
     return {'status': 'reported', 'alpha': float(alpha), 'interval': [float(v) for v in interval], 'n': len(answered)}

@@ -91,11 +91,11 @@ def definite_integral_proof(problem: Problem, index: int = 0) -> Lean:
         CertificateError: If the goal has no integral, Sage finds no elementary antiderivative, or the value is wrong.
     """
     if index >= len(problem.integrals):
-        message = 'the goal has no interval integral the translation could read (∫ x in a..b, f x)'
+        message = 'The goal has no interval integral the translation could read (∫ x in a..b, f x)'
         raise CertificateError(message)
     integral: Integral = problem.integrals[index]
     if integral.body is None or integral.lower is None or integral.upper is None:
-        message = 'the integrand or a bound has no symbolic form'
+        message = 'The integrand or a bound has no symbolic form'
         raise CertificateError(message)
     x = SR.var(VARIABLE)
     body = integral.body.subs({integral.var: x})
@@ -104,12 +104,12 @@ def definite_integral_proof(problem: Problem, index: int = 0) -> Lean:
         message = f'Sage finds no elementary antiderivative of {body}'
         raise CertificateError(message)
     if not bool((antiderivative.diff(x) - body).simplify_full() == 0):
-        message = f'the antiderivative {antiderivative} does not differentiate back to {body}'
+        message = f'The antiderivative {antiderivative} does not differentiate back to {body}'
         raise CertificateError(message)
     goal = problem.goal
     if goal is None or goal.expr is None or not bool(SR(goal.expr).simplify_full() == 0):
         value = (antiderivative.subs({x: integral.upper}) - antiderivative.subs({x: integral.lower})).simplify_full()
-        message = f'the integral is {value}, not the goal\'s value'
+        message = f'The integral is {value}, not the goal\'s value'
         raise CertificateError(message)
     variable = VARIABLE[:-1]
     f_text = f'fun {variable} => {_lean(antiderivative, problem)}'

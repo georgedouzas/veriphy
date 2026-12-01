@@ -57,7 +57,7 @@ example : Submodule.span ℚ (Set.range ![![(-1 : ℚ), 1, 0], ![-1, 0, 1]]) =
 
 ## Failure modes
 
-- **"the family is dependent: … is a relation" / "the family is linearly independent":** the claim is false. The
+- **"The family is dependent: … is a relation" / "the family is linearly independent":** the claim is false. The
   message shows the relation or that none exists.
 - **"… is not in the span of the family":** the spans differ.
-- **"the family does not span the kernel":** a generator is outside the kernel, or the family is too small.
+- **"The family does not span the kernel":** a generator is outside the kernel, or the family is too small.

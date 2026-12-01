@@ -74,7 +74,7 @@ def parse_rdf(text: str, fmt: str, base: str | None = None) -> list[Triple]:
     triples = []
     for quad in quads:
         if isinstance(quad.subject, ox.BlankNode) or isinstance(quad.object, ox.BlankNode):
-            message = f'blank nodes are not allowed, give the node an IRI: {quad}'
+            message = f'Blank nodes are not allowed, give the node an IRI: {quad}'
             raise GraphError(message)
         triples.append((_spell(quad.subject), _spell(quad.predicate), _spell(quad.object)))
     return triples

@@ -51,7 +51,7 @@ def test_a_pack_without_its_modules_names_its_extra(tmp_path: Path) -> None:
     (tmp_path / 'lab').mkdir()
     install = "install: {extra: lab, modules: [json, veriphy_no_such_module]}\n"
     (tmp_path / 'lab' / 'pack.yaml').write_text(f'version: 1\nname: lab\n{install}')
-    message = "Install the lab pack with pip install 'veriphy\\[lab\\]'."
+    message = "Install the lab pack with `pip install 'veriphy\\[lab\\]'`."
     with pytest.raises(PackError, match=message):
         resolve(_workspace(tmp_path, 'version: 1\npacks: [./lab]\n'))
 

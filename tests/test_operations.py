@@ -98,10 +98,10 @@ def test_layers_config_and_packs(tmp_path: Path) -> None:
     assert commands() == ['config', 'help', 'layers', 'pack']
     assert commands('layers') == ['primitive', 'step', 'claims', 'workflow', 'agents']
     (tmp_path / 'veriphy.yaml').write_text('version: 1\npacks: [math]\n')
-    assert commands('pack') == ['list', 'math']
+    assert commands('pack') == ['add', 'available', 'list', 'math', 'remove']
     assert commands('pack', 'math') == ['certificates', 'translations']
     (tmp_path / 'veriphy.yaml').write_text('version: 1\npacks: [core]\n')
-    assert commands('pack') == ['list']
+    assert commands('pack') == ['add', 'available', 'list', 'remove']
 
 
 def test_a_step_cannot_take_a_group_command_name(tmp_path: Path) -> None:

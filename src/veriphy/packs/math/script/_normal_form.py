@@ -35,7 +35,7 @@ def smith_certificate(a: Matrix) -> tuple[Matrix, Matrix, Matrix, Lean]:
         [2, 4]
     """
     if not a.is_square() or not all(x in ZZ for x in a.list()):
-        message = 'the Smith form certificate needs a square integer matrix'
+        message = 'The Smith form certificate needs a square integer matrix'
         raise CertificateError(message)
     d, u, v = matrix(ZZ, a).smith_form()
     terms = {name: rational_matrix_term(m, 'ℤ') for name, m in (('A', a), ('D', d), ('U', u), ('V', v))}
@@ -69,7 +69,7 @@ def jordan_certificate(a: Matrix) -> tuple[Matrix, Matrix, Lean]:
     """
     a = matrix(QQ, a)
     if not a.charpoly().is_constant() and any(f.degree() > 1 for f, _ in a.charpoly().factor()):
-        message = f'the eigenvalues are not all rational (characteristic polynomial {a.charpoly().factor()})'
+        message = f'The eigenvalues are not all rational (characteristic polynomial {a.charpoly().factor()})'
         raise CertificateError(message)
     j, p = a.jordan_form(transformation=True, subdivide=False)
     term_a, term_j, term_p = (rational_matrix_term(m) for m in (a, j, p))

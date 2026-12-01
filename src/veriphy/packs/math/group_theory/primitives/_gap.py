@@ -46,10 +46,10 @@ def group(inputs: dict[str, object]) -> dict[str, object]:
     if not GROUP.match(text):
         return {
             'status': 'failed',
-            'error': f"name the group by a GAP constructor with integer arguments, not '{text}'",
+            'error': f"Name the group by a GAP constructor with integer arguments, not '{text}'",
         }
     if wanted not in PROPERTIES:
-        return {'status': 'failed', 'error': f"the property '{wanted}' is not one of {', '.join(PROPERTIES)}"}
+        return {'status': 'failed', 'error': f"The property '{wanted}' is not one of {', '.join(PROPERTIES)}"}
     value = getattr(libgap, PROPERTIES[wanted])(libgap.eval(text))
     if wanted == 'center-order':
         value = value.Size()
@@ -58,7 +58,7 @@ def group(inputs: dict[str, object]) -> dict[str, object]:
     result: dict[str, object] = {'group': text, 'property': wanted, 'value': found, 'tools': tools}
     claimed = str(inputs['claimed'])
     if _normal(found) != _normal(claimed):
-        error = f"it is {'' if found == 'true' else 'not '}{wanted}" if found in {'true', 'false'} else None
+        error = f"It is {'' if found == 'true' else 'not '}{wanted}" if found in {'true', 'false'} else None
         error = error or f'its {wanted} is {found}, not {claimed}'
         return result | {'status': 'refused', 'errors': [{'message': error}]}
     return result | {'status': 'accepted'}

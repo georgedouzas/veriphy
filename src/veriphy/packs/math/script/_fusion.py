@@ -123,7 +123,7 @@ def fibonacci() -> Fusion:
     equations = [lhs - rhs for lhs, rhs in _pentagon_sides(trial)]
     solutions = ring.ideal(equations).variety()
     if not solutions:
-        message = 'the Fibonacci pentagon equations have no solution in ℚ(√5) in this gauge'
+        message = 'The Fibonacci pentagon equations have no solution in ℚ(√5) in this gauge'
         raise CertificateError(message)
     s = next(x for x in solutions if x[p] != 0)
     data.f_values = {
@@ -489,7 +489,7 @@ def fusion_facts(data: Fusion, *, braided: bool, symbols: bool = True) -> Lean:
     if failure is not None:
         raise CertificateError(failure)
     if associativity_violations(data):
-        message = f'the fusion rules are not associative at {associativity_violations(data)[0]}'
+        message = f'The fusion rules are not associative at {associativity_violations(data)[0]}'
         raise CertificateError(message)
     term = fusion_data_term(data)
     if not symbols:
@@ -581,7 +581,7 @@ def find_gauge(reference: Fusion, target: Fusion) -> Gauge | None:
         True
     """
     if reference.rules != target.rules:
-        message = 'the fusion rules differ: no gauge relates the data'
+        message = 'The fusion rules differ: no gauge relates the data'
         raise CertificateError(message)
     triples = _admissible_triples(reference)
     ring = PolynomialRing(_field(reference), [f'u{i}' for i in range(len(triples))] + ['t'])

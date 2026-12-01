@@ -59,12 +59,12 @@ def _options(arguments: list[str]) -> dict[str, object]:
     while rest:
         flag = rest.pop(0)
         if not flag.startswith('--') or flag == '--':
-            message = f"expected an input as --name value, got '{flag}'"
+            message = f"Expected an input as --name value, got '{flag}'"
             raise click.UsageError(message)
         name, has_value, value = flag[2:].partition('=')
         if not has_value:
             if not rest:
-                message = f'the input {flag} has no value'
+                message = f'The input {flag} has no value'
                 raise click.UsageError(message)
             value = rest.pop(0)
         key = name.replace('-', '_')

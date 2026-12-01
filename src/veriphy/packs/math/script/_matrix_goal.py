@@ -117,7 +117,7 @@ def _instances(kernels: set[Expression], names: Sequence[str]) -> list[tuple[str
     instances = []
     for name in names:
         if name not in SIDE_RELATIONS:
-            message = f'unknown side relation {name!r}. The known ones are {sorted(SIDE_RELATIONS)}'
+            message = f'Unknown side relation {name!r}. The known ones are {sorted(SIDE_RELATIONS)}'
             raise CertificateError(message)
         relation = SIDE_RELATIONS[name]
         arguments = {_argument(k) for k in kernels if _kernel_name(k) in relation.kernels}
@@ -138,7 +138,7 @@ def _combinations(entries: Sequence[Expression], relations: Sequence[str], probl
     if not relations:
         if all(bool(_real(x).simplify_full() == 0) for x in entries):
             message = (
-                'the entries vanish only by identities of their functions. Name the identities in RELATIONS, '
+                'The entries vanish only by identities of their functions. Name the identities in RELATIONS, '
                 f'among {sorted(SIDE_RELATIONS)}'
             )
             raise CertificateError(message)
@@ -165,7 +165,7 @@ def _combinations(entries: Sequence[Expression], relations: Sequence[str], probl
         if p == 0:
             continue
         if p not in ideal:
-            message = f'an entry is not zero modulo the relations {list(relations)}: {_real(x).simplify_full()}'
+            message = f'An entry is not zero modulo the relations {list(relations)}: {_real(x).simplify_full()}'
             raise CertificateError(message)
         combination = _combination(p.lift(ideal), instances, back, problem)
         texts += [combination, f'-({combination})']
@@ -217,11 +217,11 @@ def matrix_from_goal_proof(
         CertificateError: If the goal has no symbolic form, or the identity is false (modulo the relations).
     """
     if goal is None or goal.expr is None:
-        message = 'the goal has no symbolic form. Transcribe the matrices with the matrix_identity recipe'
+        message = 'The goal has no symbolic form. Transcribe the matrices with the matrix_identity recipe'
         raise CertificateError(message)
     e = goal.expr
     if not all(bool(SR(x).simplify_full() == 0) for x in _entries(e)):
-        message = f'the identity is false: lhs - rhs = {e.simplify_full() if hasattr(e, "simplify_full") else e}'
+        message = f'The identity is false: lhs - rhs = {e.simplify_full() if hasattr(e, "simplify_full") else e}'
         raise CertificateError(message)
     opaque = parse_symbolic(goal.source, problem.symbols, functions=OPAQUE) if goal.source else None
     entries = _entries(opaque if opaque is not None else e)

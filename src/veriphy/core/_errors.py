@@ -14,7 +14,7 @@ class ParamError(VeriphyError):
     """
 
     def __init__(self, param: str, reason: str) -> None:
-        message = f"parameter '{param}': {reason}"
+        message = f"Parameter '{param}': {reason}"
         super().__init__(message)
         self.param = param
         self.reason = reason
@@ -79,7 +79,7 @@ class ReasonerMissingError(GraphError):
 
     def __init__(self, module: str) -> None:
         message = (
-            f"the claim graph's reasoner ('{module}') is not set up: run `veriphy layers claims checker build`, "
+            f"The claim graph's reasoner ('{module}') is not set up: run `veriphy layers claims checker build`, "
             'or unset VERIPHY_GRAPH_SETUP so the first command that needs it sets it up'
         )
         super().__init__(message)

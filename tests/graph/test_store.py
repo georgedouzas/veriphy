@@ -61,7 +61,7 @@ def test_load_graph_refuses_blank_nodes(workspace: Path) -> None:
     (workspace / SOURCES / 'chapter3.agent.ttl').write_text(
         '@prefix vp: <urn:veriphy:vocabulary#> .\n<#a> vp:uses [ vp:uses <#b> ] .\n',
     )
-    with pytest.raises(GraphError, match='blank nodes are not allowed'):
+    with pytest.raises(GraphError, match='Blank nodes are not allowed'):
         load_graph(workspace)
 
 

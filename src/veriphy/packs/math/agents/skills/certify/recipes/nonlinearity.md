@@ -44,6 +44,6 @@ example : ¬ ∃ f : (Fin 2 → ℝ) →ₗ[ℝ] (Fin 2 → ℝ) →ₗ[ℝ] ℝ
 
 ## Failure modes
 
-- **"the map passes additivity and homogeneity at every test point":** `g` may be linear. Check the claim.
+- **"The map passes additivity and homogeneity at every test point":** `g` may be linear. Check the claim.
 - **"the bilinear map vanishes at zero":** only a non-zero value at zero is certified for bilinear maps. Refute
   additivity in one argument by hand with `LinearMap.map_add₂`.

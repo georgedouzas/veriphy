@@ -73,5 +73,5 @@ example : ⁅Q.loweringCLM i + Q.raisingCLM i, 𝐩 i⁆ =
   compare with the printed value.
 - **Different coordinates (`[aᵢ, xⱼ]` with `i ≠ j`):** the commutators vanish through `δ[i,j]`. State the goal for one
   index, or case on `i = j` first.
-- **"unknown operators":** only `a`, `a†`, `x` and `p` combine. Products (such as the number operator) are handled
+- **"Unknown operators":** only `a`, `a†`, `x` and `p` combine. Products (such as the number operator) are handled
   by Physlib's `number_commutation_lowering` and its relatives.

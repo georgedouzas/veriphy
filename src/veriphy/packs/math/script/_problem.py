@@ -410,11 +410,11 @@ class Problem:
         """
         by_name = {h.name: h for h in self.hyps}
         if name not in by_name:
-            message = f"certificate names unknown hypothesis '{name}' (known: {sorted(map(str, by_name))})"
+            message = f"Certificate names unknown hypothesis '{name}' (known: {sorted(map(str, by_name))})"
             raise CertificateError(message)
         hyp = by_name[name]
         if hyp.rel not in allowed:
-            message = f"hypothesis '{name}' has relation '{hyp.rel}', not usable by {family}"
+            message = f"Hypothesis '{name}' has relation '{hyp.rel}', not usable by {family}"
             raise CertificateError(message)
         return hyp
 

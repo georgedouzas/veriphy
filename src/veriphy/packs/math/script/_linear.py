@@ -43,7 +43,7 @@ def nonzero_minor(m: Matrix, size: int) -> tuple[list[int], list[int]]:
         for cols in itertools.combinations(range(m.ncols()), size):
             if m.matrix_from_rows_and_columns(rows, list(cols)).det() != 0:
                 return rows, list(cols)
-    message = f'every {size} × {size} minor is singular: the rank is {m.rank()}'
+    message = f'Every {size} × {size} minor is singular: the rank is {m.rank()}'
     raise CertificateError(message)
 
 
@@ -68,7 +68,7 @@ def rank_factorization(m: Matrix) -> tuple[Matrix, Matrix]:
     b = m.matrix_from_columns(pivots)
     c = m.rref().matrix_from_rows(range(len(pivots)))
     if b * c != m:  # an invariant of the reduced echelon form
-        message = 'the rank factorisation failed to reproduce the matrix'
+        message = 'The rank factorisation failed to reproduce the matrix'
         raise CertificateError(message)
     return b, c
 
@@ -92,7 +92,7 @@ def dependence_relation(vectors: Sequence[Sequence[object]]) -> list[object]:
     m = matrix(QQ, vectors)
     kernel = m.left_kernel().basis()
     if not kernel:
-        message = 'the family is linearly independent: no relation exists'
+        message = 'The family is linearly independent: no relation exists'
         raise CertificateError(message)
     relation = kernel[0]
     scale = lcm_denominator(list(relation))
@@ -189,7 +189,7 @@ def symmetric_congruence(s: Matrix) -> tuple[Matrix, list[object]]:
         ([2, -1/2], True)
     """
     if s != s.transpose():
-        message = 'the matrix is not symmetric'
+        message = 'The matrix is not symmetric'
         raise CertificateError(message)
     n = s.nrows()
     a = matrix(QQ, s)
@@ -255,7 +255,7 @@ def nonlinearity_witness(g: Callable[[RingElement], RingElement]) -> tuple[str, 
     for x, y in itertools.product(points, repeat=2):
         if SR(g(x + y) - g(x) - g(y)).simplify_full() != 0:
             return 'map_add', [x, y]
-    message = 'the map passes additivity and homogeneity at every test point, so it may be linear'
+    message = 'The map passes additivity and homogeneity at every test point, so it may be linear'
     raise CertificateError(message)
 
 
@@ -377,7 +377,7 @@ def independence_proof(vectors: Sequence[Sequence[object]], *, negated: bool = F
     independent = m.rank() == m.nrows()
     if negated:
         if independent:
-            message = 'the family is linearly independent: its negation is false'
+            message = 'The family is linearly independent: its negation is false'
             raise CertificateError(message)
         c = dependence_relation(vectors)
         first = next(i for i, x in enumerate(c) if x != 0)
@@ -390,7 +390,7 @@ def independence_proof(vectors: Sequence[Sequence[object]], *, negated: bool = F
             ],
         )
     if not independent:
-        message = f'the family is dependent: {dependence_relation(vectors)} is a relation'
+        message = f'The family is dependent: {dependence_relation(vectors)} is a relation'
         raise CertificateError(message)
     _, cols = nonzero_minor(m, m.nrows())
     return f'exact Veriphy.Linear.linearIndependent_of_minor _ {_indices(cols)} (by {DET_NONZERO})'
@@ -428,12 +428,12 @@ def span_proof(
             lines.append('· ' + block.replace('\n', '\n  '))
         return '\n'.join(lines)
     if kernel_of is None:
-        message = 'give the other family (other=…) or the matrix of the kernel (kernel_of=…)'
+        message = 'Give the other family (other=…) or the matrix of the kernel (kernel_of=…)'
         raise CertificateError(message)
     a = matrix(QQ, kernel_of)
     v = matrix(QQ, vectors)
     if a * v.transpose() != 0 or v.rank() != a.right_kernel().dimension():
-        message = 'the family does not span the kernel'
+        message = 'The family does not span the kernel'
         raise CertificateError(message)
     rows, _ = nonzero_minor(v.transpose(), v.nrows())
     inverse = v.transpose().matrix_from_rows(rows).inverse()
@@ -482,7 +482,7 @@ def rank_proof(m: Matrix, kind: str = 'eq') -> str:
     """
     r = m.rank()
     if kind not in ('eq', 'ge', 'le'):
-        message = f'unknown rank goal {kind!r}. Use eq, ge or le'
+        message = f'Unknown rank goal {kind!r}. Use eq, ge or le'
         raise CertificateError(message)
     if r == m.nrows():
         upper = 'exact Matrix.rank_le_height _'
@@ -559,7 +559,7 @@ def intersection_dimension_proof(
     """
     u, w = matrix(QQ, first), matrix(QQ, second)
     if u.rank() != u.nrows() or w.rank() != w.nrows():
-        message = 'both families must be independent. Reduce each to a basis first'
+        message = 'Both families must be independent. Reduce each to a basis first'
         raise CertificateError(message)
     common = [list(b) for b in u.row_space().intersection(w.row_space()).basis()]
     joined = [*map(list, first), *map(list, second)]
@@ -621,7 +621,7 @@ def nonlinearity_proof(g: Callable[..., RingElement], arity: int = 1) -> str:
     """
     if arity == BILINEAR:
         if SR(g(0, 0)) == 0:
-            message = 'the bilinear map vanishes at zero. Only a non-zero value at zero is certified'
+            message = 'The bilinear map vanishes at zero. Only a non-zero value at zero is certified'
             raise CertificateError(message)
         return 'rintro ⟨f, hf⟩\nhave h := hf 0 0\nsimp at h'
     law, points = nonlinearity_witness(g)

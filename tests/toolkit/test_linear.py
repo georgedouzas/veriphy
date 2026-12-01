@@ -24,7 +24,7 @@ def test_minors_and_factorisations() -> None:
     """A rank-one matrix has a 1 × 1 minor, no 2 × 2 one, and factors through one column."""
     a = matrix(QQ, [[1, 2, 3], [2, 4, 6]])
     assert nonzero_minor(a, 1) == ([0], [0])
-    with pytest.raises(CertificateError, match='every 2 × 2 minor is singular'):
+    with pytest.raises(CertificateError, match='Every 2 × 2 minor is singular'):
         nonzero_minor(a, 2)
     b, c = rank_factorization(a)
     assert b * c == a
@@ -70,7 +70,7 @@ def test_emitters_refuse_false_claims() -> None:
         span_proof([[1, 0, 0]], kernel_of=matrix(QQ, [[1, 1, 1]]))
     with pytest.raises(CertificateError, match='must be independent'):
         intersection_dimension_proof([[1, 0], [2, 0]], [[0, 1]])
-    with pytest.raises(CertificateError, match='unknown rank goal'):
+    with pytest.raises(CertificateError, match='Unknown rank goal'):
         rank_proof(matrix(QQ, [[1]]), 'lt')
     with pytest.raises(CertificateError, match='vanishes at zero'):
         nonlinearity_proof(lambda x, y: x * y, 2)

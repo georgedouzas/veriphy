@@ -20,9 +20,9 @@ def statistic(inputs: dict[str, object]) -> dict[str, object]:
     data = pd.read_csv(str(inputs['data']))
     column, name = str(inputs['column']), str(inputs['statistic'])
     if column not in data.columns:
-        return {'status': 'failed', 'error': f"the data has no column '{column}': it has {', '.join(data.columns)}"}
+        return {'status': 'failed', 'error': f"The data has no column '{column}': it has {', '.join(data.columns)}"}
     if name not in STATISTICS:
-        return {'status': 'failed', 'error': f"the statistic '{name}' is not one of {', '.join(STATISTICS)}"}
+        return {'status': 'failed', 'error': f"The statistic '{name}' is not one of {', '.join(STATISTICS)}"}
     values = data[column].dropna().astype(float)
     first, last = float(values.iloc[0]), float(values.iloc[-1])
     periods = int(str(inputs.get('periods') or len(values) - 1))

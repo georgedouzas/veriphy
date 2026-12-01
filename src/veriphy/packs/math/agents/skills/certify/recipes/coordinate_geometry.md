@@ -75,7 +75,7 @@ its primitive, and `F_μν F^μν = 2 (B² - E²)`.
 ## Failure modes
 
 - **"fill in METRIC and NAME, or FORM":** copy the template and fill them in.
-- **"the metric is degenerate":** its determinant vanishes identically. A determinant vanishing only at some points
+- **"The metric is degenerate":** its determinant vanishes identically. A determinant vanishing only at some points
   needs a hypothesis excluding them (`Real.sin (x 0) ≠ 0` on the sphere), which `field_simp` uses.
 - **A component that `ring` leaves open:** large components (curvature of a generic metric) close better term by term.
   State intermediate facts for the Christoffel symbols first, then the curvature from them.

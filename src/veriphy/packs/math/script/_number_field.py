@@ -319,5 +319,5 @@ def check_matrix_identity(lhs: Matrix, rhs: Matrix) -> None:
         CertificateError: If they differ, showing the difference.
     """
     if lhs != rhs:
-        message = f'the identity fails in Sage. The difference is\n{lhs - rhs}'
+        message = f'The identity fails in Sage. The difference is\n{lhs - rhs}'
         raise CertificateError(message)

@@ -51,6 +51,6 @@ example (a : ℕ → ℤ) (h0 : a 0 = 0) (h1 : a 1 = 1) (hrec : ∀ n, a (n + 2)
 
 - **"fill in COEFFICIENTS and INITIAL":** copy the template and fill them in.
 - **"no closed form for the recurrence":** sympy found none. Guess one (`guess_recurrence`) or prove a weaker statement.
-- **"guessing a holonomic recurrence needs the ore_algebra package: sage -pip install ore_algebra":** install it.
+- **"Guessing a holonomic recurrence needs the ore_algebra package: `sage -pip install ore_algebra`":** install it.
 - **An unsolved step after `ring`:** the closed form is wrong, or the hypothesis names (`RECURRENCE`,
   `INITIAL_NAMES`) do not match the goal's.

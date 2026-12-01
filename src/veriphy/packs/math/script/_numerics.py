@@ -67,7 +67,7 @@ def _series_order(function: str, point: QQ, bound: QQ, *, upper: bool) -> int:
     value = _value(function, point)
     gap = (RIF(bound) - value) if upper else (value - RIF(bound))
     if gap.lower() <= 0:
-        message = f'the bound fails or is too tight: {function}({point}) ∈ {value.str(style="brackets")}'
+        message = f'The bound fails or is too tight: {function}({point}) ∈ {value.str(style="brackets")}'
         raise CertificateError(message)
     x = abs(RIF(point if function != 'log' else 1 - point))
     for n in range(1, MAX_ORDER):
@@ -80,7 +80,7 @@ def _series_order(function: str, point: QQ, bound: QQ, *, upper: bool) -> int:
         # the truncated sum is exact (rational), so the remainder must fit in the gap
         if (2 * remainder).upper() < gap.lower():
             return n
-    message = f'no truncation up to order {MAX_ORDER} proves the bound on {function}({point})'
+    message = f'No truncation up to order {MAX_ORDER} proves the bound on {function}({point})'
     raise CertificateError(message)
 
 
@@ -106,17 +106,17 @@ def bound_proof(function: str, point: Rational | int, bound: Rational | int, *, 
         >>> try:
         ...     bound_proof('gamma', QQ(1) / 3, 3)
         ... except CertificateError as error:
-        ...     print(str(error).split(';')[0])
-        no remainder bound is available for gamma in mathlib
+        ...     print(str(error).split('.')[0])
+        No remainder bound is available for gamma in mathlib
     """
     if function not in SUPPORTED:
-        message = f'no remainder bound is available for {function} in mathlib. Supported: {", ".join(SUPPORTED)}'
+        message = f'No remainder bound is available for {function} in mathlib. Supported: {", ".join(SUPPORTED)}'
         raise CertificateError(message)
     point, bound = QQ(point), QQ(bound)
     value = _value(function, point)
     holds = (value < RIF(bound)) if upper else (value > RIF(bound))
     if not holds:
-        message = f'the bound fails or is too tight: {function}({point}) ∈ {value.str(style="brackets")}'
+        message = f'The bound fails or is too tight: {function}({point}) ∈ {value.str(style="brackets")}'
         raise CertificateError(message)
     table = {'pi': (PI_UPPER if upper else PI_LOWER), 'exp': (E_UPPER if upper else E_LOWER) if point == 1 else []}
     direct = _from_table(table.get(function, []), bound, upper=upper)
@@ -125,7 +125,7 @@ def bound_proof(function: str, point: Rational | int, bound: Rational | int, *, 
     side = 'h.2' if upper else 'h.1'
     if function == 'exp':
         if abs(point) > 1:
-            message = 'the exponential series bound needs |x| ≤ 1. Write exp x as a power of exp (x / m)'
+            message = 'The exponential series bound needs |x| ≤ 1. Write exp x as a power of exp (x / m)'
             raise CertificateError(message)
         n = _series_order('exp', point, bound, upper=upper)
         lines = [
@@ -135,7 +135,7 @@ def bound_proof(function: str, point: Rational | int, bound: Rational | int, *, 
         ]
     elif function == 'log':
         if not 0 < point < LOG_RADIUS:
-            message = 'the logarithm series bound needs 0 < x < 2. Use log (a * b) = log a + log b first'
+            message = 'The logarithm series bound needs 0 < x < 2. Use log (a * b) = log a + log b first'
             raise CertificateError(message)
         n = _series_order('log', point, bound, upper=upper)
         lines = [
@@ -145,7 +145,7 @@ def bound_proof(function: str, point: Rational | int, bound: Rational | int, *, 
         ]
     else:
         if abs(point) > 1:
-            message = f'the {function} bound needs |x| ≤ 1'
+            message = f'The {function} bound needs |x| ≤ 1'
             raise CertificateError(message)
         lemma = 'Real.sin_bound' if function == 'sin' else 'Real.cos_bound'
         lines = [
@@ -269,7 +269,7 @@ def eigenvalue_proof(m: Matrix, matrix_lean: str, a: object, b: object) -> Lean:
         CertificateError: If the matrix is not 3 by 3, or the interval does not isolate a simple root.
     """
     if (m.nrows(), m.ncols()) != (3, 3):  # the determinant expands by `Matrix.det_fin_three`
-        message = 'eigenvalue certificates expand the determinant of 3 by 3 matrices'
+        message = 'Eigenvalue certificates expand the determinant of 3 by 3 matrices'
         raise CertificateError(message)
     p = characteristic_polynomial(m)
     p_lean = str(p).replace('^', ' ^ ').replace('*', ' * ')

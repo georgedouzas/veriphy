@@ -20,7 +20,7 @@ check-graph PetersenGraph(): accepted
   record: .veriphy/runs/check-graph/….json
 $ veriphy layers step check-graph "PetersenGraph()" hamiltonian true
 check-graph PetersenGraph(): refused
-  why: it is not hamiltonian
+  why: It is not hamiltonian
   record: .veriphy/runs/check-graph/….json
 ```
 

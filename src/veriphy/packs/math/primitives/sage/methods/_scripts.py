@@ -39,7 +39,7 @@ def _alarm(timeout: int) -> Iterator[None]:
 
     def on_alarm(_signum: int, _frame: FrameType | None) -> None:
         """Raise the timeout inside the running script."""
-        message = f'script exceeded {timeout}s'
+        message = f'Script exceeded {timeout}s'
         raise TimeoutError(message)
 
     previous = signal.signal(signal.SIGALRM, on_alarm)
@@ -121,13 +121,13 @@ def _returned(namespace: dict[str, object], name: str, out: str) -> object:
         return result.value
     if isinstance(result, Refuted):
         note = f': {result.note}' if result.note else ''
-        message = f'the goal is false at {show_values(result.values)}{note}'
+        message = f'The goal is false at {show_values(result.values)}{note}'
         raise ScriptError(message, out)
     if isinstance(result, Unknown):
-        message = f'the script found nothing: {result.reason}'
+        message = f'The script found nothing: {result.reason}'
         raise ScriptError(message, out)
     if result is None and not callable(namespace.get('run')):
-        message = f'the script returned nothing: return found({name}) from run(goal, inputs), or `return` inline'
+        message = f'The script returned nothing: return found({name}) from run(goal, inputs), or `return` inline'
         raise ScriptError(message, out)
     message = 'run(goal, inputs) must return found(...), refuted(...) or unknown(reason)'
     raise ScriptError(message, out)
@@ -137,7 +137,7 @@ def _read_proof(namespace: dict[str, object], out: str) -> tuple[str, bool]:
     """Return the Lean tactic block a script found, and whether it leaves goals open on purpose."""
     proof = _returned(namespace, 'proof', out)
     if proof is None:
-        message = 'the script returned no proof: return found(proof) from run(goal, inputs), proof a Lean tactic'
+        message = 'The script returned no proof: return found(proof) from run(goal, inputs), proof a Lean tactic'
         raise ScriptError(message, out)
     if isinstance(proof, Lean):
         if proof.kind != 'tactic':
@@ -186,7 +186,7 @@ def run_test_script(problem: object, script: str, timeout_s: int) -> dict[str, o
     out = _run_sage(script, namespace, timeout_s)
     chosen = _returned(namespace, 'instances', out)
     if chosen is None:
-        message = 'the script returned no instances: return found([...]) of kernel_instance and oracle_instance values'
+        message = 'The script returned no instances: return found([...]) of kernel_instance and oracle_instance values'
         raise ScriptError(message, out)
     if not isinstance(chosen, list | tuple):
         message = '`instances` must be a list'

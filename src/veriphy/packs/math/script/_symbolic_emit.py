@@ -64,7 +64,7 @@ def _function(name: str, e: Expression, problem: Problem) -> str:
                 return entry.lean
     known = sorted({f.sage for t in problem.tables for f in t.functions} | set(STRUCTURAL))
     message = (
-        f"no Lean rendering for the function '{name}' over {wanted} (known: {', '.join(known)}). "
+        f"No Lean rendering for the function '{name}' over {wanted} (known: {', '.join(known)}). "
         'Add an entry to the project\'s .veriphy/translations/'
     )
     raise CertificateError(message)
@@ -122,14 +122,14 @@ def _render_leaf(e: Expression, ctx: _Context) -> str:
         if name == 'X' and _is_polynomial_type(ring):
             # the generator of the goal's polynomial ring
             return f'(Polynomial.X : {ring})'
-        message = f"symbol '{name}' is not an atom of the problem"
+        message = f"Symbol '{name}' is not an atom of the problem"
         raise CertificateError(message)
     if e.is_numeric() and e in QQ:
         return str(rational(QQ(e)))
     constant = _constant('I' if e == I else str(e), ctx.problem)
     if constant is not None:
         return constant
-    message = f'no Lean rendering for the constant {e}'
+    message = f'No Lean rendering for the constant {e}'
     raise CertificateError(message)
 
 
@@ -180,7 +180,7 @@ def _render_derivative(op: FDerivativeOperator, args: Sequence[Expression], ctx:
     """Return a derivative of an unknown function of one variable: `deriv (deriv x) t`."""
     name = op.function().name()
     if name not in ctx.problem.functions or len(args) != 1:
-        message = f'no Lean rendering for the derivative of {name}. Only unknown functions of one variable render'
+        message = f'No Lean rendering for the derivative of {name}. Only unknown functions of one variable render'
         raise CertificateError(message)
     text = ctx.problem.functions[name][0]
     for _ in op.parameter_set():
@@ -243,7 +243,7 @@ def _render_product(args: Sequence[Expression], ctx: _Context) -> str:
         else:
             numerator.append(_operand(a, ctx))
     if denominator and ctx.lean_type in INTEGER_TYPES:
-        message = f'a quotient has no exact meaning at {ctx.lean_type}. Render this expression at a field type'
+        message = f'A quotient has no exact meaning at {ctx.lean_type}. Render this expression at a field type'
         raise CertificateError(message)
     text = ' * '.join(numerator) or '1'
     if denominator:
@@ -340,7 +340,7 @@ def matrix_term(m: Matrix, problem: Problem, index: MatrixIndex | None = None) -
         return term(literal(m))
     two_blocks = len(index.rows) == len(index.cols) == len(('inl', 'inr'))
     if not two_blocks or (m.nrows(), m.ncols()) != (sum(index.rows), sum(index.cols)):
-        message = f'a {m.nrows()} by {m.ncols()} matrix does not split into the blocks of {index.text}'
+        message = f'A {m.nrows()} by {m.ncols()} matrix does not split into the blocks of {index.text}'
         raise CertificateError(message)
     (r, _), (c, _) = index.rows, index.cols
     blocks = [m[:r, :c], m[:r, c:], m[r:, :c], m[r:, c:]]
@@ -372,7 +372,7 @@ def require_domain(
         >>> require_domain(prob)
         Traceback (most recent call last):
         ...
-        veriphy.core._errors.CertificateError: undischarged domain conditions: 0 < x (pass their proofs)
+        veriphy.core._errors.CertificateError: Undischarged domain conditions: 0 < x (pass their proofs)
         >>> names, haves = require_domain(prob, proofs={'0 < x': 'positivity'})
         >>> names, [str(h) for h in haves]
         (['hd'], ['have hd : 0 < x := by positivity'])
@@ -394,7 +394,7 @@ def require_domain(
             missing.append(c)
     if missing:
         listed = '; '.join(c.text for c in missing)
-        message = f'undischarged domain conditions: {listed} (pass their proofs)'
+        message = f'Undischarged domain conditions: {listed} (pass their proofs)'
         raise CertificateError(message)
     return names, haves
 
@@ -463,7 +463,7 @@ def lemma_rewrite(
         >>> lemma_rewrite('Real.log_exp', prob, side=['0 < u'])
         Traceback (most recent call last):
         ...
-        veriphy.core._errors.CertificateError: side condition '0 < u' of Real.log_exp is not stated; pass its proof
+        veriphy.core._errors.CertificateError: Side condition '0 < u' of Real.log_exp is not stated. Pass its proof
     """
     proofs = proofs or {}
     stated = {h.text: h.name for h in problem.hyps if h.name}
@@ -475,7 +475,7 @@ def lemma_rewrite(
         elif condition in stated:
             args.append(str(stated[condition]))
         else:
-            message = f"side condition '{condition}' of {lemma} is not stated. Pass its proof"
+            message = f"Side condition '{condition}' of {lemma} is not stated. Pass its proof"
             raise CertificateError(message)
     rule = ' '.join([f'{"← " if reverse else ""}{lemma}', *args])
     return leaving_goals(tactic(f'rw [{rule}]' + (f' at {at}' if at else '')))
@@ -524,7 +524,7 @@ class RewriteCandidate:
             elif condition in stated:
                 args.append('(by assumption)')
             else:
-                message = f"side condition '{condition}' of {self.lemma} is not stated. Pass its proof"
+                message = f"Side condition '{condition}' of {self.lemma} is not stated. Pass its proof"
                 raise CertificateError(message)
         rule = ' '.join([f'{"← " if self.reverse else ""}{self.lemma}', *args])
         return leaving_goals(tactic(f'rw [{rule}]' + (f' at {at}' if at else '')))
@@ -542,7 +542,7 @@ def _bindings(pattern: str, expr: Expression) -> dict[int, Expression] | None:
     wilds = {f'w{i}': SR.wild(i) for i in range(WILDCARDS)}
     compiled = parse_symbolic(pattern, wilds)
     if compiled is None:
-        message = f'rewrite pattern {pattern!r} does not parse'
+        message = f'Rewrite pattern {pattern!r} does not parse'
         raise CertificateError(message)
     for sub in expr.find(compiled):
         match = sub.match(compiled)

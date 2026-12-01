@@ -56,7 +56,7 @@ def _run(function: str, source: Path, target: Path) -> None:
     try:
         result = getattr(importlib.import_module(module), name)(json.loads(source.read_text()))
     except (ImportError, AttributeError) as exc:
-        sys.stderr.write(f"no function '{function}': {exc}\n")
+        sys.stderr.write(f"No function '{function}': {exc}\n")
         raise SystemExit(FAILED) from exc
     target.write_text(json.dumps(result))
 

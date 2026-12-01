@@ -70,7 +70,7 @@ def command_line(tool: Tool) -> list[str]:
             resolved.append(part)
     found = shutil.which(resolved[0])
     if found is None:
-        message = f"tool '{tool.name}' is not installed: '{resolved[0]}' is not on the path"
+        message = f"Tool '{tool.name}' is not installed: '{resolved[0]}' is not on the path"
         raise PrimitiveError(message)
     return [found, *resolved[1:]]
 
@@ -91,7 +91,7 @@ def _match_version(tool: Tool, text: str) -> str:
     """Return the version a tool printed, by its probe's pattern."""
     match = re.search(tool.version.pattern, text)
     if match is None:
-        message = f"tool '{tool.name}' did not report a version matching {tool.version.pattern!r}: {text[:200]}"
+        message = f"Tool '{tool.name}' did not report a version matching {tool.version.pattern!r}: {text[:200]}"
         raise PrimitiveError(message)
     return match.group(1)
 
@@ -119,14 +119,14 @@ def check_pin(tool: Tool, reported: str | None) -> Found:
         >>> check_pin(sage, '10.8')  # doctest: +ELLIPSIS
         Traceback (most recent call last):
         ...
-        veriphy.core._errors.PinError: tool 'sage' is pinned at version 10.9, and 10.8 was found: ...
+        veriphy.core._errors.PinError: Tool 'sage' is pinned at version 10.9, and 10.8 was found: ...
     """
     pin: Pin | None = tool.pin
     if pin is None:
         return Found(tool.name, reported or 'unknown', 'none')
     if pin.kind == 'version' and reported != pin.value:
         message = (
-            f"tool '{tool.name}' is pinned at version {pin.value}, and {reported} was found: "
+            f"Tool '{tool.name}' is pinned at version {pin.value}, and {reported} was found: "
             f'install {pin.value}, or change the pin'
         )
         raise PinError(message)
@@ -143,7 +143,7 @@ def _arguments(template: tuple[str, ...], paths: dict[str, str], inputs: dict[st
             name = key.removeprefix('file:')
             value = inputs.get(name)
             if not isinstance(value, str) or not Path(value).is_file():
-                message = f"the input '{name}' must name an existing file, got {value!r}"
+                message = f"The input '{name}' must name an existing file, got {value!r}"
                 raise PrimitiveError(message)
             return str(Path(value).resolve())
         return paths[key]
@@ -169,7 +169,7 @@ def _argv(
         return [base[0], *_arguments(tuple(base[1:]) + command, paths, inputs)]
     runtime = container_runtime()
     if runtime is None:
-        message = f"tool '{tool.name}' is pinned to the image {tool.pin.value}, which needs podman or docker"
+        message = f"Tool '{tool.name}' is pinned to the image {tool.pin.value}, which needs podman or docker"
         raise PinError(message)
     arguments = _arguments(tool.run + command, paths, inputs)
     mounts = {str(directory)} | {str(Path(a).parent) for a in arguments if Path(a).is_absolute() and Path(a).is_file()}
@@ -205,16 +205,16 @@ def run_files(tool: Tool, command: tuple[str, ...], inputs: dict[str, object], s
         if code != 0 or not result.is_file():
             detail = (err or out).strip()[-4000:]
             message = (
-                f"tool '{tool.name}' exited with status {code} and {'a' if result.is_file() else 'no'} result: {detail}"
+                f"Tool '{tool.name}' exited with status {code} and {'a' if result.is_file() else 'no'} result: {detail}"
             )
             raise PrimitiveError(message)
         try:
             value = json.loads(result.read_text())
         except json.JSONDecodeError as exc:
-            message = f"tool '{tool.name}' wrote a result that is not JSON: {exc}"
+            message = f"Tool '{tool.name}' wrote a result that is not JSON: {exc}"
             raise PrimitiveError(message) from exc
     if not isinstance(value, dict):
-        message = f"tool '{tool.name}' must write a JSON object to {{out}}"
+        message = f"Tool '{tool.name}' must write a JSON object to {{out}}"
         raise PrimitiveError(message)
     return value
 

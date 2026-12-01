@@ -59,7 +59,7 @@ def test_hyp_rejects_unknown_names() -> None:
 
 def test_combination_rejects_all_zero_weights() -> None:
     """Refuse to build an empty combination."""
-    with pytest.raises(CertificateError, match='empty'):
+    with pytest.raises(CertificateError, match='Empty'):
         combination([(0, term('h'))], PROBLEM)
 
 

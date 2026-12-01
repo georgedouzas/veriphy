@@ -133,18 +133,18 @@ def oracle_instance(
         ...     oracle_instance('2', lhs=RDF(4), rhs=RDF(4))
         ... except CertificateError as exc:
         ...     print(exc)
-        the instance at ['2']: floating-point values cannot decide it; use exact or interval ones
+        The instance at ['2']: floating-point values cannot decide it. Use exact or interval ones
     """
     if relation not in RELATIONS:
-        message = f'unknown relation {relation!r}. Use one of {list(RELATIONS)}'
+        message = f'Unknown relation {relation!r}. Use one of {list(RELATIONS)}'
         raise CertificateError(message)
     if _floating(lhs) or _floating(rhs):
         shown = [str(v) for v in values]
-        message = f'the instance at {shown}: floating-point values cannot decide it; use exact or interval ones'
+        message = f'The instance at {shown}: floating-point values cannot decide it. Use exact or interval ones'
         raise CertificateError(message)
     precisions = [q for q in (_interval_precision(lhs), _interval_precision(rhs)) if q is not None]
     if any(q < MIN_PRECISION for q in precisions):
-        message = f'interval evaluations need at least {MIN_PRECISION} bits, got {min(precisions)}'
+        message = f'Interval evaluations need at least {MIN_PRECISION} bits, got {min(precisions)}'
         raise CertificateError(message)
     if precisions:
         field = RealIntervalField(min(precisions))
@@ -252,10 +252,10 @@ def check_instances(instances: Sequence[object], binders: int) -> list[Instance]
     checked = []
     for k, instance in enumerate(instances):
         if not isinstance(instance, Instance):
-            message = f'instance {k} is not built with kernel_instance or oracle_instance'
+            message = f'Instance {k} is not built with kernel_instance or oracle_instance'
             raise CertificateError(message)
         if len(instance.values) != binders:
-            message = f'instance {k} gives {len(instance.values)} values for {binders} binders'
+            message = f'Instance {k} gives {len(instance.values)} values for {binders} binders'
             raise CertificateError(message)
         checked.append(instance)
     return checked
@@ -313,11 +313,11 @@ def default_cases(
                 continue
             match = MATRIX.match(kind)
             if match is None:
-                message = f"no default instances for the binder {name} : {kind}. List CASES by hand"
+                message = f"No default instances for the binder {name} : {kind}. List CASES by hand"
                 raise CertificateError(message)
             rows, cols = (int(d) if d.isdigit() else sizes.get(d) for d in match.groups()[:2])
             if rows is None or cols is None:
-                message = f'the size of {name} : {kind} is not a numeral or an earlier ℕ binder'
+                message = f'The size of {name} : {kind} is not a numeral or an earlier ℕ binder'
                 raise CertificateError(message)
             for m in [*Sampler.edge_matrices(rows, cols), sampler.matrix(rows, cols)]:
                 singular = rows != cols or rows == 0 or m.det() == 0

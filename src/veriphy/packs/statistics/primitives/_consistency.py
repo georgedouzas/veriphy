@@ -60,7 +60,7 @@ def p_value(inputs: dict[str, object]) -> dict[str, object]:
     """
     test = str(inputs['test'])
     if test not in TESTS:
-        return {'status': 'failed', 'error': f"the test '{test}' is not one of {', '.join(TESTS)}"}
+        return {'status': 'failed', 'error': f"The test '{test}' is not one of {', '.join(TESTS)}"}
     text = str(inputs['statistic'])
     statistic = float(text)
     df = tuple(float(d) for d in str(inputs.get('df') or '').split(',') if d.strip())

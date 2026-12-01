@@ -77,7 +77,7 @@ def _tests(root: Path, target: str | None) -> None:
         return
     path = tests.find(root, target)
     if path is None:
-        sys.stderr.write(f"no test record for '{target}' in {root / '.veriphy' / tests.TESTS_DIR}/\n")
+        sys.stderr.write(f"No test record for '{target}' in {root / '.veriphy' / tests.TESTS_DIR}/\n")
         raise SystemExit(NOT_FOUND)
     changes = tests.rerun(path)
     if changes:
@@ -120,7 +120,7 @@ def show(name: str, root: Path | None) -> None:
     directory = _directory(find_workspace_root(root))
     found = _find(directory, name)
     if found is None:
-        sys.stderr.write(f"no certificate script named '{name}' in {directory}/\n")
+        sys.stderr.write(f"No certificate script named '{name}' in {directory}/\n")
         raise SystemExit(NOT_FOUND)
     sys.stdout.write(found.read_text())
 

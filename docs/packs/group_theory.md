@@ -15,7 +15,7 @@ check-group SmallGroup(12, 3): accepted
   record: .veriphy/runs/check-group/….json
 $ veriphy layers step check-group "DihedralGroup(8)" abelian true
 check-group DihedralGroup(8): refused
-  why: it is not abelian
+  why: It is not abelian
   record: .veriphy/runs/check-group/….json
 ```
 

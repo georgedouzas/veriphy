@@ -55,7 +55,7 @@ class _Builder:
             return f'(by {self.proofs[condition]})'
         if condition in stated:
             return str(stated[condition])
-        message = f"the derivative needs '{condition}', which no hypothesis states. Pass its proof"
+        message = f"The derivative needs '{condition}', which no hypothesis states. Pass its proof"
         raise CertificateError(message)
 
     def build(self, e: Expression) -> str:
@@ -118,7 +118,7 @@ class _Builder:
         """Return a power's term: `.pow n` for a natural exponent, `.sqrt` for 1/2, `.rpow_const` otherwise."""
         inner = self._operand(base)
         if exponent.has(self.var):
-            message = f'the exponent of {base}^{exponent} depends on the variable. Rewrite it with exp and log'
+            message = f'The exponent of {base}^{exponent} depends on the variable. Rewrite it with exp and log'
             raise CertificateError(message)
         if exponent.is_numeric() and exponent in QQ and QQ(exponent).denominator() == 1 and QQ(exponent) >= 0:
             return f'({inner}.pow {QQ(exponent)})'
@@ -133,7 +133,7 @@ class _Builder:
         if name in NONZERO_LEMMAS:
             return f'({self._operand(args[0])}.{NONZERO_LEMMAS[name]} {self._nonzero(args[0])})'
         known = sorted({*FUNCTION_LEMMAS, *NONZERO_LEMMAS, 'sqrt', 'powers'})
-        message = f"no derivative lemma for '{name}' (known: {', '.join(known)})"
+        message = f"No derivative lemma for '{name}' (known: {', '.join(known)})"
         raise CertificateError(message)
 
 
@@ -214,7 +214,7 @@ def has_deriv_at(
         >>> has_deriv_at(log(t), t, prob.symbols['x0'], prob)
         Traceback (most recent call last):
         ...
-        veriphy.core._errors.CertificateError: the derivative needs 'a ≠ 0', which no hypothesis states. Pass its proof
+        veriphy.core._errors.CertificateError: The derivative needs 'a ≠ 0', which no hypothesis states. Pass its proof
     """
     builder = _Builder(var, SR(point), problem, proofs or {})
     built = builder.build(SR(expr))

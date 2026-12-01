@@ -77,5 +77,5 @@ their oracle instances.
 - **"Sage refutes `c` at …":** an oracle instance contradicts the claim. The claim is false there, and the report is
   `statement-suspect`.
 - **"floating-point values cannot decide it":** evaluate exactly, or in `RealIntervalField(53)` or finer.
-- **"no default instances for the binder …":** the binder's type is not one `default_cases` builds. List `CASES` by
+- **"No default instances for the binder …":** the binder's type is not one `default_cases` builds. List `CASES` by
   hand.

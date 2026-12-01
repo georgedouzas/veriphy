@@ -214,7 +214,7 @@ def _find_pack(name: str, root: Path, packages: Mapping[str, str]) -> Pack:
         directory = (root / name).resolve()
         path = directory / PACK_FILE
         if not path.is_file():
-            message = f"the pack '{name}' has no {PACK_FILE} at {path}"
+            message = f"The pack '{name}' has no {PACK_FILE} at {path}"
             raise PackError(message)
         declared = yaml.safe_load(path.read_text()) or {}
         validate(declared, str(path))
@@ -259,7 +259,7 @@ def order_packs(names: Sequence[str], root: Path, packages: Mapping[str, str] | 
             return
         check_install(pack)
         if pack.name in visiting:
-            message = f'the packs require each other in a cycle: {" → ".join([*visiting, pack.name])}'
+            message = f'The packs require each other in a cycle: {" → ".join([*visiting, pack.name])}'
             raise PackError(message)
         visiting.append(pack.name)
         for required in _direct(pack):
@@ -311,7 +311,7 @@ def check_install(pack: Pack) -> None:
     install = pack.declared.get('install')
     extra = install.get('extra') if isinstance(install, dict) else None
     if extra:
-        message = f"Install the {pack.name} pack with pip install 'veriphy[{extra}]'."
+        message = f"Install the {pack.name} pack with `pip install 'veriphy[{extra}]'`."
     else:
         message = f"The {pack.name} pack needs {', '.join(missing)}, which are not installed."
     raise PackError(message)
@@ -573,7 +573,7 @@ def _trust_problems(resolved: Resolved) -> list[str]:
     for below in {spec.get('above') for spec in levels.values() if isinstance(spec, dict)}:
         siblings = sorted(n for n, s in levels.items() if isinstance(s, dict) and s.get('above') == below)
         if len(siblings) > 1:
-            problems.append(f"levels {' and '.join(siblings)} are both directly above '{below}': set one's `above`")
+            problems.append(f"Levels {' and '.join(siblings)} are both directly above '{below}': set one's `above`")
     reached = set(level_order(resolved))
     problems += [f'levels.{name} is not on the chain from none' for name in levels if name not in reached]
     primitives = resolved.section('primitives')

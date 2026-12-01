@@ -23,7 +23,7 @@ def test_oracle_refusals() -> None:
         oracle_instance('1', lhs=RDF(1), rhs=RDF(1))
     with pytest.raises(CertificateError, match='at least 53 bits'):
         oracle_instance('1', lhs=RealIntervalField(20)(1), rhs=RealIntervalField(20)(1))
-    with pytest.raises(CertificateError, match='unknown relation'):
+    with pytest.raises(CertificateError, match='Unknown relation'):
         oracle_instance('1', lhs=QQ(1), rhs=QQ(1), relation='≈')
 
 
@@ -49,7 +49,7 @@ def test_default_cases_start_with_an_edge_case() -> None:
     cases = default_cases([('n', 'ℕ'), ('A', 'Matrix (Fin n) (Fin n) ℚ')], Sampler(0))
     assert cases[0] == (['0', '(0 : Matrix (Fin 0) (Fin 0) ℚ)'], True)
     assert default_cases([('x', 'ℚ')], Sampler(0))[0] == (['0'], True)
-    with pytest.raises(CertificateError, match='no default instances'):
+    with pytest.raises(CertificateError, match='No default instances'):
         default_cases([('f', 'ℝ → ℝ')], Sampler(0))
 
 

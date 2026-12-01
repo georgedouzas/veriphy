@@ -56,7 +56,7 @@ example : deriv (fun x : ℝ => x ^ 2 * Real.exp x) 1 = 3 * Real.exp 1 := by
 - **"the goal has no derivative Veriphy translates":** the function uses something outside the translation (a
   named function, an opaque constant). Unfold it, or add a translation entry for the function it uses.
 - **"Sage computes the derivative as …":** the stated value is wrong. The message shows Sage's value.
-- **"the derivative needs 'a ≠ 0'":** a quotient, `log` or `sqrt` needs its argument nonzero at the point. Add the
+- **"The derivative needs 'a ≠ 0'":** a quotient, `log` or `sqrt` needs its argument nonzero at the point. Add the
   hypothesis, or put a proof in `PROOFS`.
-- **"no derivative lemma for 'tan'":** the function has no composition lemma in the toolkit yet. Rewrite it (for
+- **"No derivative lemma for 'tan'":** the function has no composition lemma in the toolkit yet. Rewrite it (for
   example `tan = sin / cos`) or prove that step by hand.

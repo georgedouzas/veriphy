@@ -59,5 +59,5 @@ def encode(x: object, *, advisory: bool = False, depth: int = 0) -> JsonValue:
         return _encode_polynomial(x)
     if (isinstance(x, Element) and x.parent() in (QQ, ZZ)) or advisory:
         return str(x)
-    message = f'cannot encode {type(x).__name__} exactly'
+    message = f'Cannot encode {type(x).__name__} exactly'
     raise EncodingError(message)

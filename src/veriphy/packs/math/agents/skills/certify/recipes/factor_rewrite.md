@@ -43,7 +43,7 @@ example (x : ℚ) : x ^ 4 - 1 = (x - 1) * (x + 1) * (x ^ 2 + 1) := by
 
 ## Failure modes
 
-- **"the goal must be a polynomial equality lhs = rhs":** the goal has no polynomial form. Normalize it first
+- **"The goal must be a polynomial equality lhs = rhs":** the goal has no polynomial form. Normalize it first
   (`field_simp`, `push_cast`).
 - **The factored form does not help:** factor over QQ only. Irrational factors need a substitution (see
   `calc_derivation`).

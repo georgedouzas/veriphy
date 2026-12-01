@@ -44,7 +44,7 @@ statistics  an analysis rerun from its own script and data, its robustness, and 
 A workspace can't select a pack whose libraries are missing. Every command then says which extra to install:
 
 ```text
-Error: Install the chemistry pack with pip install 'veriphy[chemistry]'.
+Error: Install the chemistry pack with `pip install 'veriphy[chemistry]'`.
 ```
 
 ## Mathematics

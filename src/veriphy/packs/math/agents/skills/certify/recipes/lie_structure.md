@@ -88,12 +88,12 @@ example : (CartanMatrix.E 8).det = 1 := by
 
 ## Failure modes
 
-- **"the basis is not closed under the bracket: ⁅e0, e1⁆ is not in its span":** the matrices do not span a Lie
+- **"The basis is not closed under the bracket: ⁅e0, e1⁆ is not in its span":** the matrices do not span a Lie
   algebra. Add the bracket the message names to the basis, or check the matrices.
 - **"has non-rational structure constants":** the basis has irrational constants (Gell-Mann's `λ₈` direction carries
   `√3`). Choose a basis with rational constants (for `su(n)`, `i(Eⱼⱼ - Eₖₖ)`, `Eⱼₖ - Eₖⱼ`, `i(Eⱼₖ + Eₖⱼ)`), or work
   over a number field.
-- **"the invariant form is degenerate":** the Killing form of an algebra that is not semisimple. Pass another
+- **"The invariant form is degenerate":** the Killing form of an algebra that is not semisimple. Pass another
   invariant form to `casimir`, such as the trace form of a faithful representation.
 - **"the matrix needs pivoting":** a leading minor vanishes. Reorder the rows and columns (a Cartan matrix never
   needs it).

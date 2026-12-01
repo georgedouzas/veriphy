@@ -6,7 +6,7 @@ import pytest
 
 from veriphy.__main__ import main
 
-NO_PACK = 'Select a pack first with veriphy pack add <pack>.'
+NO_PACK = 'Select a pack first with `veriphy pack add <pack>`.'
 
 
 @pytest.mark.parametrize(

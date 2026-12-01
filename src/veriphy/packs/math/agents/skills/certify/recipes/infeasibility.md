@@ -65,9 +65,9 @@ example (x : ℝ) (h : x ^ 2 = 0) : x = 0 := by
 
 ## Failure modes
 
-- **"the equalities have a common zero over ℂ":** the system is consistent over ℂ. A real contradiction needs the
+- **"The equalities have a common zero over ℂ":** the system is consistent over ℂ. A real contradiction needs the
   Positivstellensatz (add an inequality, or state the goal over ℝ with order hypotheses).
-- **"no Positivstellensatz certificate of this degree":** pass squares the argument needs in `SQUARES` (from a
+- **"No Positivstellensatz certificate of this degree":** pass squares the argument needs in `SQUARES` (from a
   sketch of the human proof), or raise `MULTIPLIER_DEGREE`. A consistent system has no certificate at all: check the
   statement numerically.
-- **"no power up to 8 of the goal is in the ideal":** the goal does not follow from the equalities alone.
+- **"No power up to 8 of the goal is in the ideal":** the goal does not follow from the equalities alone.

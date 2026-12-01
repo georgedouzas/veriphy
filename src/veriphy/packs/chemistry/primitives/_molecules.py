@@ -37,12 +37,12 @@ def molecule(inputs: dict[str, object]) -> dict[str, object]:
     formula, mass = rdMolDescriptors.CalcMolFormula(mol), Descriptors.MolWt(mol)
     errors = []
     if inputs.get('formula') and str(inputs['formula']) != formula:
-        errors.append(f"the formula is {formula}, not {inputs['formula']}")
+        errors.append(f"The formula is {formula}, not {inputs['formula']}")
     if inputs.get('mass'):
         text = str(inputs['mass'])
         decimals = len(text.split('.', 1)[1]) if '.' in text else 0
         if abs(mass - float(text)) > 0.5 * 10.0**-decimals:
-            errors.append(f'the molar mass is {mass:.3f} g/mol, not {text}')
+            errors.append(f'The molar mass is {mass:.3f} g/mol, not {text}')
     return {
         'status': 'refused' if errors else 'accepted',
         'formula': formula,
@@ -82,7 +82,7 @@ def reaction(inputs: dict[str, object]) -> dict[str, object]:
     """
     text = str(inputs['reaction'])
     if text.count('>>') != 1:
-        return {'status': 'failed', 'error': 'write the reaction as reactants >> products'}
+        return {'status': 'failed', 'error': 'Write the reaction as reactants >> products'}
     sides = [_side(side) for side in text.split('>>')]
     unread = [side for side in sides if isinstance(side, str)]
     if unread:

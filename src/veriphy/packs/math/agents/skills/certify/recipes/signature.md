@@ -49,4 +49,4 @@ example : Veriphy.Linear.HasSignature !![(1 : ℚ), 0, 0, 0; 0, -1, 0, 0; 0, 0, 
 ## Failure modes
 
 - **The counts fail:** the stated signature is wrong. The template prints the counts Sage finds.
-- **"the matrix is not symmetric":** symmetrise the form first.
+- **"The matrix is not symmetric":** symmetrise the form first.

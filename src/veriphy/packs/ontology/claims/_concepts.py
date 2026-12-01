@@ -27,7 +27,7 @@ def _ontology_labels(path: Path) -> dict[str, str]:
     try:
         import pronto  # noqa: PLC0415 - an optional library, which only an ontology needs
     except ModuleNotFoundError as exc:
-        message = f"reading {path.name} needs pronto: install it with `pip install 'veriphy[life-sciences]'`"
+        message = f"Reading {path.name} needs pronto: install it with `pip install 'veriphy[life-sciences]'`"
         raise StepError(message) from exc
     ontology = pronto.Ontology(str(path))
     return {f"<{OBO}{term.id.replace(':', '_')}>": term.name or term.id for term in ontology.terms()}

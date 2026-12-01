@@ -39,7 +39,7 @@ def graph(inputs: dict[str, object]) -> dict[str, object]:
 
     text, wanted = str(inputs['graph']).strip(), str(inputs['property'])
     if wanted not in PROPERTIES:
-        return {'status': 'failed', 'error': f"the property '{wanted}' is not one of {', '.join(PROPERTIES)}"}
+        return {'status': 'failed', 'error': f"The property '{wanted}' is not one of {', '.join(PROPERTIES)}"}
     named = NAMED.match(text)
     if named and hasattr(graphs, named[1]):
         arguments = [int(a) for a in (named[2] or '').split(',') if a.strip()]
@@ -55,7 +55,7 @@ def graph(inputs: dict[str, object]) -> dict[str, object]:
     result: dict[str, object] = {'property': wanted, 'value': found, 'vertices': built.order(), 'tools': tools}
     claimed = str(inputs['claimed']).strip().lower()
     if found != claimed:
-        error = f"it is {'' if found == 'true' else 'not '}{wanted}" if found in {'true', 'false'} else None
+        error = f"It is {'' if found == 'true' else 'not '}{wanted}" if found in {'true', 'false'} else None
         error = error or f'its {wanted} is {found}, not {claimed}'
         return result | {'status': 'refused', 'errors': [{'message': error}]}
     return result | {'status': 'accepted'}

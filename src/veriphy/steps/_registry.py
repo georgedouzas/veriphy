@@ -41,7 +41,7 @@ def register(*steps: Step, pack: str = '') -> None:
     for step in steps:
         known = _STEPS.get(step.name)
         if known is not None and known is not step:
-            message = f"two steps are named '{step.name}': rename one of them"
+            message = f"Two steps are named '{step.name}': rename one of them"
             raise StepError(message)
         _STEPS[step.name] = step
         _OWNERS[step.name] = pack

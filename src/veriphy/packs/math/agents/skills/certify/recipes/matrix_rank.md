@@ -48,5 +48,5 @@ example : Matrix.rank !![(1 : ℚ), 2, 3; 2, 4, 6] = 1 := by
 
 ## Failure modes
 
-- **"every r × r minor is singular":** the stated rank is too large. The message gives Sage's rank.
+- **"Every r × r minor is singular":** the stated rank is too large. The message gives Sage's rank.
 - **The upper bound fails:** the stated rank is too small. `print` shows the rank Sage computes.

@@ -20,7 +20,7 @@ check-factorization 147573952589676412927: refused
   record: .veriphy/runs/check-factorization/….json
 $ veriphy layers step check-class-number "x^2 + 23" 1
 check-class-number x^2 + 23: refused
-  why: the class number is 3, not 1
+  why: The class number is 3, not 1
   record: .veriphy/runs/check-class-number/….json
 ```
 

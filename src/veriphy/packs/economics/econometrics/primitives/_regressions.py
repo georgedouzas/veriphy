@@ -29,23 +29,23 @@ def regression(inputs: dict[str, object]) -> dict[str, object]:
     formula, name = str(inputs['formula']), str(inputs['coefficient'])
     covariance = str(inputs.get('covariance') or 'unadjusted')
     if covariance not in COVARIANCES:
-        return {'status': 'failed', 'error': f"the covariance '{covariance}' is not one of {', '.join(COVARIANCES)}"}
+        return {'status': 'failed', 'error': f"The covariance '{covariance}' is not one of {', '.join(COVARIANCES)}"}
     entity, time = str(inputs.get('entity') or ''), str(inputs.get('time') or '')
     missing = [c for c in (entity, time) if c and c not in data.columns]
     if missing:
-        return {'status': 'failed', 'error': f"the data has no column '{missing[0]}': it has {', '.join(data.columns)}"}
+        return {'status': 'failed', 'error': f"The data has no column '{missing[0]}': it has {', '.join(data.columns)}"}
     if entity and time:
         estimator = 'PanelOLS'
         clustered = {'cov_type': 'clustered', 'cluster_entity': True} if covariance == 'clustered' else {}
         model = PanelOLS.from_formula(formula, data.set_index([entity, time]))
         fitted = model.fit(**(clustered or {'cov_type': covariance}))
     elif covariance == 'clustered':
-        return {'status': 'failed', 'error': 'clustered errors are by entity: name the entity and time columns'}
+        return {'status': 'failed', 'error': 'Clustered errors are by entity: name the entity and time columns'}
     else:
         estimator = 'IV2SLS' if '[' in formula else 'OLS'
         fitted = IV2SLS.from_formula(formula, data).fit(cov_type=covariance)
     if name not in fitted.params.index:
-        error = f"the model has no coefficient '{name}': it has {', '.join(fitted.params.index)}"
+        error = f"The model has no coefficient '{name}': it has {', '.join(fitted.params.index)}"
         return {'status': 'failed', 'error': error}
     tools = [{'name': 'linearmodels', 'version': linearmodels.__version__, 'pin': 'version'}]
     return {

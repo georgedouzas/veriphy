@@ -132,7 +132,7 @@ def verify_definition(problem: Problem, proofs: Mapping[str, str] | None = None)
         rewrite = [tactic(f'simp only [{", ".join(names)}]')] if names else []
         lines = [tactic(f'subst {definition.hyp}'), *facts, *rewrite, tactic(EQUATION_CLOSE)]
         return tactic('\n'.join(str(line) for line in lines))
-    message = 'no hypothesis `x = fun s => …` defines a function of the goal'
+    message = 'No hypothesis `x = fun s => …` defines a function of the goal'
     raise CertificateError(message)
 
 
@@ -164,7 +164,7 @@ def _initial_values(conditions: list[Expression], function: str, order: int) -> 
                 values[k] = solved[0].rhs()
                 point = at
     if point is None or any(v is None for v in values):
-        message = f'need {order} initial conditions at one point to solve the equation'
+        message = f'Need {order} initial conditions at one point to solve the equation'
         raise CertificateError(message)
     return [point, *values]
 
@@ -198,14 +198,14 @@ def solve_exists(
     """
     ef = problem.exists_function
     if ef is None:
-        message = 'the goal is not an existential over an unknown function'
+        message = 'The goal is not an existential over an unknown function'
         raise CertificateError(message)
     f = problem.symbols[ef.function]
     t, s = SR.var('t'), SR.var('s_')
     equations = [e.subs({v: t}) for v, e in ef.conjuncts if v is not None and e is not None]
     conditions = [e for v, e in ef.conjuncts if v is None and e is not None]
     if not equations:
-        message = 'the existential has no equation `∀ t, …` in the function'
+        message = 'The existential has no equation `∀ t, …` in the function'
         raise CertificateError(message)
     order = max(derivative_order(e, ef.function) for e in equations)
     if solution is None:

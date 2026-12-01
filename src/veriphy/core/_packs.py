@@ -65,7 +65,7 @@ def pack_dir(package: str) -> Path:
     try:
         importlib.import_module(package)
     except ModuleNotFoundError as exc:
-        message = f"no pack package '{package}': install it, or remove it from the packs"
+        message = f"No pack package '{package}': install it, or remove it from the packs"
         raise PackError(message) from exc
     return Path(str(files(package)))
 

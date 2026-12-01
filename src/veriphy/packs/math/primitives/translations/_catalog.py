@@ -128,6 +128,6 @@ def show(name: str, root: Path | None) -> None:
     """Print the entry of one name."""
     found = _find(_tables(root, everything=True), name)
     if found is None:
-        sys.stderr.write(f"no translation entry for '{name}'\n")
+        sys.stderr.write(f"No translation entry for '{name}'\n")
         raise SystemExit(NOT_FOUND)
     sys.stdout.write(found)

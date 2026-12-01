@@ -28,7 +28,7 @@ def _data_digest(inputs: dict[str, object]) -> tuple[str, dict[str, object] | No
     expected = inputs.get('sha256')
     if expected is None or found == expected:
         return found, None
-    message = f"the data {inputs['data']} has SHA-256 {found}, and the claim names {expected}: the analysis was not run"
+    message = f"The data {inputs['data']} has SHA-256 {found}, and the claim names {expected}: the analysis was not run"
     return found, {'status': 'refused', 'error': message, 'sha256': found, 'expected': expected}
 
 

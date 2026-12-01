@@ -12,7 +12,7 @@ def test_matrix_goal_proof_switches_on_size_and_carrier() -> None:
     assert str(matrix_goal_proof('mul', 8, 'ℚ')).startswith('ext i j')
     assert str(matrix_goal_proof('bracket', 9, 'ℚ')) == 'exact VeriphyCheck.bracket_eq_of_check (by decide +kernel)'
     assert str(matrix_goal_proof('mul', 40, 'ℂ')).startswith('ext i j')
-    with pytest.raises(CertificateError, match='unknown matrix goal kind'):
+    with pytest.raises(CertificateError, match='Unknown matrix goal kind'):
         matrix_goal_proof('det', 9, 'ℤ')
 
 
