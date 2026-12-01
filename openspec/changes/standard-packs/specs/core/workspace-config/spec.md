@@ -56,6 +56,30 @@ imported only when it is named, and `veriphy pack list` SHALL list the selected 
 
 ## ADDED Requirements
 
+### Requirement: Selecting packs from the command line
+`veriphy pack available` SHALL list every shipped pack with its kind, whether its extra is installed and, when it is
+not, the command that installs it. `veriphy pack add <pack>…` SHALL add packs to the workspace's `packs`, creating
+`veriphy.yaml` with `version: 1` when there is none, and SHALL refuse a pack that is unknown or not installed, leaving
+the file unchanged. `veriphy pack remove <pack>…` SHALL remove packs from `packs`. Both SHALL keep the file's other
+keys, and print the selected packs after the change.
+
+#### Scenario: A new workspace
+- **WHEN** a directory has no `veriphy.yaml` and a user runs `veriphy pack add statistics`
+- **THEN** `veriphy.yaml` holds `version: 1` and `packs: [statistics]`, and `veriphy pack list` lists `core` and
+  `statistics`
+
+#### Scenario: A pack that is not installed
+- **WHEN** a user runs `veriphy pack add math` without the `math` extra
+- **THEN** the command exits with status 1, prints `Install the math pack with pip install 'veriphy[math]'.`, and the file is unchanged
+
+### Requirement: Empty lists say why
+A layer's `list` command that finds nothing SHALL print one capitalised sentence saying why, never an empty output.
+With no pack selected, it SHALL say how to select one.
+
+#### Scenario: No pack
+- **WHEN** a workspace selects no pack and a user runs `veriphy layers primitive list`
+- **THEN** it prints `Select a pack first with veriphy pack add <pack>.`
+
 ### Requirement: Extras gate packs
 A pack MAY declare `install: {extra: <name>, modules: [<module>, …]}`. When a selected pack names a module that is not
 importable, resolving the workspace SHALL fail. The error SHALL name the pack, the missing modules and the command

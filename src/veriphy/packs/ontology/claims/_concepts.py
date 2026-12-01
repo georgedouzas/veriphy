@@ -1,7 +1,7 @@
 """The framework's step `check-concepts`: the constructs of the claim graph against a vocabulary of the field.
 
 A construct a claim uses is a `vp:Concept`, linked by `owl:sameAs` to a concept of a vocabulary: a SKOS thesaurus in
-Turtle, such as ELSST for the social sciences or the JEL classification for economics, read with rdflib; or an OBO or
+Turtle, such as ELSST for the social sciences or the JEL classification for economics, read with rdflib, or an OBO or
 OWL ontology, such as the Gene Ontology, read with pronto (`veriphy[life-sciences]`). The step checks that every
 construct names a concept the vocabulary defines, and reports the label it gives each one. It is evidence about
 definitions, not about a claim, so it grants no level.

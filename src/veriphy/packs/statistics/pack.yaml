@@ -88,7 +88,7 @@ steps:
     inputs:
       script: {scope: file, path: true, help: 'the analysis script, defining run(data, inputs)'}
       data: {scope: file, path: true, help: the data, as CSV}
-      variations: {many: true, flag: --variation, help: 'a variation declared before running, such as "y ~ x + z"; repeat for each'}
+      variations: {many: true, flag: --variation, help: 'a variation declared before running, such as "y ~ x + z". Repeat for each'}
       sha256: {optional: true, help: "the data's SHA-256, as the claim names it: other data is refused"}
       claim: {optional: true, record: true, help: 'the claim, so its level follows the record'}
   check-p-value:

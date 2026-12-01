@@ -35,7 +35,7 @@ check-prediction BR(Bs->mumu): agrees
   record: .veriphy/runs/check-prediction/….json
 ```
 
-The observable is flavio's name for it; `--arguments 1.1,6` gives a q² bin.
+The observable is flavio's name for it, and `--arguments 1.1,6` gives a q² bin.
 
 ### Running coefficients
 
@@ -65,4 +65,4 @@ check-pdg B(s)0: differs from the claim
   record: .veriphy/runs/check-pdg/….json
 ```
 
-Masses and widths are in MeV, lifetimes in ns; a particle is named as the PDG names it, or by its Monte Carlo number.
+Masses and widths are in MeV, lifetimes in ns. A particle is named as the PDG names it, or by its Monte Carlo number.

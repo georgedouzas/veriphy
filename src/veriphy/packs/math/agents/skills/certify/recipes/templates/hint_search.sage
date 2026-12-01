@@ -3,7 +3,7 @@ SCRIPT = {
     'serves': 'certify',
     'technique': 'nlinarith hint search (squares chosen by an exact LP)',
     'goal': 'an inequality that nlinarith proves once it is given the right squares',
-    'description': 'Pick squares whose nonnegative combination, plus the hypotheses, gives the goal; nlinarith checks.',
+    'description': 'Pick squares whose nonnegative combination, plus the hypotheses, gives the goal, and nlinarith checks.',
     'inputs': {},
 }
 

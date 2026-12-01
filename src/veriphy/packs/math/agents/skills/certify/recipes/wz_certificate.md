@@ -10,7 +10,7 @@
   shift). Lean proves the summand identity (`Nat.choose_succ_succ'`, `field_simp`, `ring`), telescopes it with
   `Finset.sum_range_sub`, and concludes by induction that the normalized sum is 1.
 - Indefinite sums get a **Gosper antidifference**: Sage finds `S`, and Lean proves the closed form by induction.
-- Use `sum_induction` when the closed form is a polynomial you can guess by evaluation; use this recipe when the
+- Use `sum_induction` when the closed form is a polynomial you can guess by evaluation. Use this recipe when the
   summand is hypergeometric.
 
 ## Template
@@ -24,7 +24,7 @@ SCRIPT = {
     'serves': 'certify',
     'technique': 'Wilf-Zeilberger pairs and Gosper antidifferences, with telescoping and induction proofs',
     'goal': '∑ k ∈ Finset.range (n + 1), F n k = S n (a hypergeometric F), or ∑ k ∈ Finset.range n, f k = S n',
-    'description': "Sympy's Gosper algorithm finds the certificate; Lean checks the summand identity and telescopes.",
+    'description': "Sympy's Gosper algorithm finds the certificate. Lean checks the summand identity and telescopes.",
     'inputs': {},
 }
 
@@ -32,7 +32,7 @@ import sympy as sp
 from veriphy.packs.math.script._summation import N as n, K as k
 SUMMAND = None  # EDIT: the summand in n, k (sympy: sp.binomial(n, k), sp.factorial(k), 2**n, …)
 CLOSED_FORM = None  # EDIT: S(n) (sympy), for a definite sum over k ≤ n
-CLOSED_FORM_LEAN = None  # EDIT: S n as the goal writes it in Lean, e.g. '(2 : ℚ) ^ n'; None for an indefinite sum
+CLOSED_FORM_LEAN = None  # EDIT: S n as the goal writes it in Lean, e.g. '(2 : ℚ) ^ n', or None for an indefinite sum
 
 
 def run(goal, inputs):
@@ -60,9 +60,9 @@ example (n : ℕ) : ∑ k ∈ Finset.range n, (k * k.factorial : ℚ) = n.factor
 
 ## Failure modes
 
-- **"not Gosper-summable in k: no WZ pair":** the sum has no WZ pair with this normalization; check the closed form
+- **"not Gosper-summable in k: no WZ pair":** the sum has no WZ pair with this normalization. Check the closed form
   (a wrong `S` has none), or find a recurrence in `n` with Zeilberger's algorithm (the `recurrence` recipe).
 - **"not Gosper-summable: no hypergeometric closed form":** the indefinite sum has no hypergeometric closed form.
-- **An unsolved summand identity:** the mate's denominators need a nonzero condition on the range (`n + 1 - k ≠ 0`);
-  state it, or rewrite the binomials with `Nat.choose_symm_diff` first.
-- **Boundaries:** the definite proof needs `F n k = 0` for `k = n + 1`; sums over other ranges need reindexing first.
+- **An unsolved summand identity:** the mate's denominators need a nonzero condition on the range (`n + 1 - k ≠ 0`).
+  State it, or rewrite the binomials with `Nat.choose_symm_diff` first.
+- **Boundaries:** the definite proof needs `F n k = 0` for `k = n + 1`. Sums over other ranges need reindexing first.

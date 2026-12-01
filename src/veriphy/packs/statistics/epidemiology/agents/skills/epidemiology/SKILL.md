@@ -87,7 +87,7 @@ veriphy layers step check-hazard-ratio <data> <duration> <event> --covariate <co
 - `<data>` (required): the data, a row per subject, as CSV
 - `<duration>` (required): the column of times to the event or to censoring
 - `<event>` (required): the column saying whether the event happened: 1 or 0
-- `--covariate` (required): a covariate of the model; repeat for each, the claim's first
+- `--covariate` (required): a covariate of the model. Repeat for each, the claim's first
 - `--claimed` (optional): the hazard ratio the claim reports
 
 It grants `recomputed` when it agrees with the claim.
@@ -128,10 +128,10 @@ on conventions that exclude each other.
 
 For each claim, report:
 
-- the claim and where the source states it;
+- the claim and where the source states it,
 - each step's result in its own words (`agrees`, `differs`, `accepted`, `refused`), with what it found and what the
-  claim says;
-- the level with its trust class, as `claims list` prints it;
+  claim says,
+- the level with its trust class, as `claims list` prints it,
 - the records' paths, from the steps' output.
 
 ## Rules

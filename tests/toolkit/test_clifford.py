@@ -21,7 +21,7 @@ from veriphy.packs.math.script import (
 @pytest.mark.parametrize('representation', ['dirac', 'weyl'])
 @pytest.mark.parametrize('signature', ['mostly_minus', 'mostly_plus'])
 def test_clifford_relation_and_gamma5(representation: str, signature: str) -> None:
-    """Every representation and signature satisfies the Clifford relation; γ⁵ squares to 1 and anticommutes."""
+    """Every representation and signature satisfies the Clifford relation, and γ⁵ squares to 1 and anticommutes."""
     gammas, eta = gamma_matrices(representation, signature)
     assert clifford_violations(gammas, eta) == []
     g5 = gamma5(gammas, eta)

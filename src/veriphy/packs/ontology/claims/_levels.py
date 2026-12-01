@@ -58,7 +58,7 @@ def own_level(graph: ProjectGraph, claim: str) -> str:
     """Return a claim's own level: the highest of its exported level, its formalization's, and its records'.
 
     A record gives a claim a level when its inputs name the claim, by its label, or the Lean declaration that
-    formalizes it; a claim with none of these is at `none`.
+    formalizes it. A claim with none of these is at `none`.
 
     Args:
         graph: The research graph.
@@ -156,7 +156,7 @@ def shown_level(level: str, trusts: Mapping[str, str]) -> str:
         trusts: Each level's trust class.
 
     Returns:
-        The level, as `certificate (kernel)`; `none` alone.
+        The level, as `certificate (kernel)`, or `none` alone.
 
     Examples:
         >>> shown_level('reproduced', {'reproduced': 'reproduction'}), shown_level('none', {'none': ''})
@@ -171,7 +171,7 @@ def level_report(rows: tuple[LevelRow, ...], run: Run, graph: ProjectGraph | Non
     Args:
         rows: The rows, from `claim_levels`.
         run: The run the rows come from.
-        graph: The graph, whose workspace's packs give the levels; every installed pack's when `None`.
+        graph: The graph, whose workspace's packs give the levels, or every installed pack's when `None`.
 
     Returns:
         The report as Markdown.

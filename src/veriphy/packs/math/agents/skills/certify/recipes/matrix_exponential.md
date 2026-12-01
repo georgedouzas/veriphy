@@ -20,7 +20,7 @@ SCRIPT = {
     'serves': 'certify',
     'technique': "closed forms of matrix exponentials, proved against mathlib's NormedSpace.exp",
     'goal': 'NormedSpace.exp N = E for nilpotent N, or NormedSpace.exp (t • A) = E for A diagonalizable over ℚ',
-    'description': 'A nilpotent series stops; otherwise A = P D P⁻¹ and Matrix.exp_conj, Matrix.exp_diagonal give the entries.',
+    'description': 'A nilpotent series stops. Otherwise A = P D P⁻¹ and Matrix.exp_conj, Matrix.exp_diagonal give the entries.',
     'inputs': {},
 }
 
@@ -51,7 +51,7 @@ example (φ : ℝ) : NormedSpace.exp (φ • !![(0 : ℝ), 1, 0, 0; 1, 0, 0, 0; 
 
 - **"fill in MATRIX":** copy the template and fill in the matrix.
 - **"not diagonalizable over ℚ":** a Jordan block needs `exp (D + N) = exp D * exp N` for commuting `D`, `N`
-  (`Matrix.exp_add_of_commute`) and the nilpotent series for `N`; a rotation generator has eigenvalues `±i` and is
+  (`Matrix.exp_add_of_commute`) and the nilpotent series for `N`. A rotation generator has eigenvalues `±i` and is
   diagonalizable only over ℂ.
 - **An entry that `simp; ring` leaves open:** the goal writes the entry in another form (`exp (-φ)` against
-  `1 / exp φ`); rewrite the goal's side first.
+  `1 / exp φ`). Rewrite the goal's side first.

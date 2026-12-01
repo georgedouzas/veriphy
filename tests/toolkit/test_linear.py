@@ -77,6 +77,6 @@ def test_emitters_refuse_false_claims() -> None:
 
 
 def test_rank_proof_shapes() -> None:
-    """A full-rank square matrix is bounded by its height; a rank-one one by a factorisation."""
+    """A full-rank square matrix is bounded by its height, and a rank-one one by a factorisation."""
     assert 'Matrix.rank_le_height' in rank_proof(matrix(QQ, [[1, 2], [3, 4]]))
     assert 'rank_le_of_factor' in rank_proof(matrix(QQ, [[1, 2, 3], [2, 4, 6]]))

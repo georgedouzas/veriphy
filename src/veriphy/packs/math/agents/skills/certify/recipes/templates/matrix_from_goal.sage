@@ -3,7 +3,7 @@ SCRIPT = {
     'serves': 'certify',
     'technique': 'matrix computation read from the goal, checked entrywise, modulo side relations',
     'goal': 'an identity, determinant or trace of explicit matrices or vectors, written in the goal (!![…], ![…], *, ᵀ, *ᵥ, det, trace)',
-    'description': 'Sage evaluates lhs - rhs from the goal itself; Lean proves it entry by entry or by expanding det or trace.',
+    'description': 'Sage evaluates lhs - rhs from the goal itself. Lean proves it entry by entry or by expanding det or trace.',
     'inputs': {},
 }
 

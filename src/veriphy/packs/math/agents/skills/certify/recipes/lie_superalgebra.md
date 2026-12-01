@@ -4,7 +4,7 @@
 
 - The goal is about a **ℤ/2-graded** Lie algebra given concretely:
   - graded brackets of explicit supermatrices (`sl(1|1)`, `osp(1|2)`, `gl(m|n)` elements): anticommutators of odd
-    elements, commutators otherwise;
+    elements, commutators otherwise,
   - the super-Jacobi identity of a superalgebra given by structure constants, including the exceptional
     `D(2,1;α)` (for every α at once), `G(3)` and `F(4)`.
 - Sage builds the brackets. For supermatrices, `parity_of(m, even_dim)`, `graded_commutator`, `supertrace`,
@@ -26,9 +26,9 @@ marked `EDIT`, keep its `SCRIPT` declaration, and run it with `veriphy certify "
 SCRIPT = {
     'name': 'lie_superalgebra',
     'serves': 'certify',
-    'technique': 'Lie superalgebras of supermatrices or by structure constants; graded brackets and super-Jacobi checked by Lean',
+    'technique': 'Lie superalgebras of supermatrices or by structure constants: graded brackets and super-Jacobi checked by Lean',
     'goal': 'graded brackets of explicit supermatrices, or the super-Jacobi identity of sl(m|n), osp, D(2,1;α), G(3), F(4)',
-    'description': 'Sage builds the brackets (the moment map for the exceptional families); the kernel checks each identity.',
+    'description': 'Sage builds the brackets (the moment map for the exceptional families). The kernel checks each identity.',
     'inputs': {},
 }
 
@@ -78,14 +78,14 @@ example : qp * qm + qm * qp = -h ∧ qp * qp + qp * qp = 2 • e := by
 ## Failure modes
 
 - **"fill in SUPERMATRICES … or ALGEBRA":** copy the template and choose what to prove.
-- **"the supermatrix is not homogeneous":** an element mixes even and odd blocks; split it.
+- **"the supermatrix is not homogeneous":** an element mixes even and odd blocks. Split it.
 - **"has the wrong parity":** the parities given do not match the brackets (an even element labelled odd).
-- **"N independent moment-map coefficients satisfy super-Jacobi; pass them":** the construction admits a family
-  (as `D(2,1;α)` does); pass the coefficients of the member you want.
-- **"super-Jacobi fails at (i, j, k, m)":** the table is not a Lie superalgebra; the message names a basis triple and
+- **"N independent moment-map coefficients satisfy super-Jacobi. Pass them":** the construction admits a family
+  (as `D(2,1;α)` does). Pass the coefficients of the member you want.
+- **"super-Jacobi fails at (i, j, k, m)":** the table is not a Lie superalgebra. The message names a basis triple and
   coordinate.
-- **Slow kernel checks:** the sparse check costs about the number of nonzero products; raise `maxHeartbeats` (0
+- **Slow kernel checks:** the sparse check costs about the number of nonzero products. Raise `maxHeartbeats` (0
   disables the limit). Integral constants (`integral_rescaling`) check faster than rational ones.
-- **Abstract superalgebras** (no supermatrices or structure constants in the goal): out of scope; mathlib has no
+- **Abstract superalgebras** (no supermatrices or structure constants in the goal): out of scope. Mathlib has no
   Lie superalgebra structure yet, so state the claim on structure constants (`VeriphyCheck.superJacobiAt`) and
   report `blocked-library-gap` for the abstract statement.

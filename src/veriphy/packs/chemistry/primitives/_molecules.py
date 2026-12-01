@@ -53,7 +53,7 @@ def molecule(inputs: dict[str, object]) -> dict[str, object]:
 
 
 def _side(text: str) -> Counter[str] | str:
-    """Return the atoms of one side of a reaction, by element, hydrogens included; or the term that doesn't parse."""
+    """Return the atoms of one side of a reaction, by element, hydrogens included, or the term that doesn't parse."""
     atoms: Counter[str] = Counter()
     for term in text.split(' + '):
         match = TERM.match(term)

@@ -30,14 +30,14 @@ def test_wz_pair_satisfies_the_telescoping_identity() -> None:
 
 
 def test_gosper_and_its_refusal() -> None:
-    """Σ k·k! = n! - 1; Σ 1/k has no hypergeometric closed form."""
+    """Σ k·k! = n! - 1, but Σ 1/k has no hypergeometric closed form."""
     assert sp.combsimp(gosper_closed_form(K * sp.factorial(K))) == sp.factorial(N) - 1
     with pytest.raises(CertificateError, match='Gosper-summable'):
         gosper_closed_form(1 / (K + 1))
 
 
 def test_recurrences() -> None:
-    """a(n+2) = 5a(n+1) - 6a(n) gives 3ⁿ - 2ⁿ; a missing initial value is refused."""
+    """a(n+2) = 5a(n+1) - 6a(n) gives 3ⁿ - 2ⁿ, and a missing initial value is refused."""
     assert sp.expand(solve_recurrence([-6, 5], [0, 1]) - (3**N - 2**N)) == 0
     with pytest.raises(CertificateError, match='initial conditions'):
         recurrence_proof(2, 'hrec', ['h0'])

@@ -6,7 +6,7 @@ Applies to goals about Physlib's harmonic oscillator (`Physlib.QuantumMechanics.
 
 - The goal is a commutator of combinations of Physlib's lowering and raising operators `Q.loweringCLM i`,
   `Q.raisingCLM i`, positions `𝐱 i` and momenta `𝐩 i` (one coordinate), equal to a scalar times the identity:
-  `⁅A, B⁆ = c • ContinuousLinearMap.id ℂ 𝓢(Space d, ℂ)`. Physlib proves `[aᵢ, aⱼ†] = δᵢⱼ`; this recipe covers the
+  `⁅A, B⁆ = c • ContinuousLinearMap.id ℂ 𝓢(Space d, ℂ)`. Physlib proves `[aᵢ, aⱼ†] = δᵢⱼ`. This recipe covers the
   rest, such as `[aᵢ, xᵢ] = ξᵢ/√2` or `[aᵢ + aᵢ†, pᵢ] = √2 iℏ/ξᵢ`.
 - Physlib's convention is `aᵢ = (xᵢ/ξᵢ + i ξᵢ pᵢ/ℏ)/√2` and `aᵢ† = (xᵢ/ξᵢ - i ξᵢ pᵢ/ℏ)/√2`. With `LEFT` and `RIGHT`
   filled in, Sage computes `c` from `[x, p] = iℏ` (in the symbols `xi` and `hbar`), so the goal can be stated with
@@ -27,7 +27,7 @@ SCRIPT = {
     'serves': 'certify',
     'technique': "commutators of Physlib's ladder operators, positions and momenta, by bilinearity and [x, p] = iℏ",
     'goal': '⁅A, B⁆ = c • ContinuousLinearMap.id ℂ 𝓢(Space d, ℂ), A and B combinations of Q.loweringCLM i, Q.raisingCLM i, 𝐱 i, 𝐩 i',
-    'description': "Sage computes the scalar c; Lean unfolds the ladder operators and applies Physlib's commutation lemmas.",
+    'description': "Sage computes the scalar c. Lean unfolds the ladder operators and applies Physlib's commutation lemmas.",
     'inputs': {},
 }
 
@@ -69,9 +69,9 @@ example : ⁅Q.loweringCLM i + Q.raisingCLM i, 𝐩 i⁆ =
 
 - **`failed to synthesize LieRing`:** the bracket of operators needs
   `attribute [local instance 100] LieRing.ofAssociativeRing` in the goal's file.
-- **The scalar identity stays open after `field_simp`:** the goal's `c` is wrong; fill in `LEFT` and `RIGHT` and
+- **The scalar identity stays open after `field_simp`:** the goal's `c` is wrong. Fill in `LEFT` and `RIGHT` and
   compare with the printed value.
-- **Different coordinates (`[aᵢ, xⱼ]` with `i ≠ j`):** the commutators vanish through `δ[i,j]`; state the goal for one
+- **Different coordinates (`[aᵢ, xⱼ]` with `i ≠ j`):** the commutators vanish through `δ[i,j]`. State the goal for one
   index, or case on `i = j` first.
-- **"unknown operators":** only `a`, `a†`, `x` and `p` combine; products (such as the number operator) are handled
+- **"unknown operators":** only `a`, `a†`, `x` and `p` combine. Products (such as the number operator) are handled
   by Physlib's `number_commutation_lowering` and its relatives.

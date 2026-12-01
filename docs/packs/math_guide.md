@@ -108,7 +108,7 @@ It ends with one of these, and leaves commits and PRs to you:
 | Report | Meaning |
 |---|---|
 | `proved` | a verified Lean proof, naming the recipes and scripts used |
-| `tested` | no certificate is feasible, and `#veriphy test` checked the claim at instances; the report gives the level and the counts |
+| `tested` | no certificate is feasible, and `#veriphy test` checked the claim at instances, and the report gives the level and the counts |
 | `statement-suspect` | `sample` contradicted the claim, and the report gives the counterexample |
 | `blocked-library-gap` | the statement needs theory that doesn't exist yet, named in the report |
 | `blocked-missing-building-block` | the toolkit lacks a Sage computation or a Lean emitter, named in the report |
@@ -228,11 +228,11 @@ the lines a copy edits. A script that returns nothing is refused. The helpers a 
 | ODE in `deriv x`, `x` given by `hx : x = fun s => …` or asked for by `∃ x` | `ode_solution` |
 | bracket relations, Casimirs, Cartan-matrix facts of explicit matrices | `lie_structure` |
 | representations, decompositions, branching, Clebsch-Gordan | `representation` |
-| `False` from nonlinear polynomial hypotheses; `p = 0` from `pᵏ` in the ideal | `infeasibility` |
+| `False` from nonlinear polynomial hypotheses, `p = 0` from `pᵏ` in the ideal | `infeasibility` |
 | `Nat.Prime p` for a large explicit `p` | `primality` |
 | Smith or Jordan form, diagonalization of an explicit matrix | `matrix_normal_form` |
 | `NormedSpace.exp` of an explicit matrix (nilpotent, diagonalizable) | `matrix_exponential` |
-| commutators of explicit or differential operators; gamma-matrix identities | `operator_identity` |
+| commutators of explicit or differential operators, gamma-matrix identities | `operator_identity` |
 | Christoffel symbols, Killing vectors, exact forms, contractions in coordinates | `coordinate_geometry` |
 | hypergeometric sums (binomials, factorials): WZ pairs, Gosper | `wz_certificate` |
 | closed forms of linear recurrences | `recurrence` |
@@ -259,8 +259,8 @@ family by family.
 Veriphy translates Lean terms to Sage through tables in three namespaces, resolved in order:
 
 1. `mathlib`, the core: field arithmetic, elementary and inverse trigonometric functions, `rpow`, `logb`, sums and
-   products, integer functions, derivatives, matrices and polynomials;
-2. library packs shipped with Veriphy, such as `physlib`, active only when the library is imported;
+   products, integer functions, derivatives, matrices and polynomials,
+2. library packs shipped with Veriphy, such as `physlib`, active only when the library is imported,
 3. your project's entries in `.veriphy/translations/*.json`.
 
 A later namespace never overrides an earlier one. `#veriphy translations` prints the namespaces in force,
@@ -310,8 +310,8 @@ A local function `x : ℝ → ℝ` (or of a type that views as `ℝ`, `ℂ` or `
 symbolic function `F_x`, and `deriv x t`, `deriv (deriv x) t` and a pack's derivative notations (`∂ₜ x t`) to its
 derivatives. A script sees:
 
-- `problem.functions`, the unknown functions;
-- `problem.definitions`, hypotheses `hx : x = fun s => …` that define one explicitly;
+- `problem.functions`, the unknown functions,
+- `problem.definitions`, hypotheses `hx : x = fun s => …` that define one explicitly,
 - `problem.exists_function`, a goal `∃ x, (∀ t, ODE) ∧ x t₀ = y₀ ∧ …`, split into its conjuncts.
 
 The `ode_solution` recipe proves that an explicit function solves the equation by differentiating it, rather than by

@@ -2,7 +2,7 @@
 
 Two routes, chosen by Sage:
 
-- a nilpotent `N` (`Nᵏ = 0`): `exp N = Σ_{n<k} Nⁿ / n!`, from `exp_eq_tsum_rat` and the finite support of the series;
+- a nilpotent `N` (`Nᵏ = 0`): `exp N = Σ_{n<k} Nⁿ / n!`, from `exp_eq_tsum_rat` and the finite support of the series.
 - a matrix `A` diagonalizable over ℚ, `A = P D P⁻¹`: `exp (t • A) = P exp (t • D) P⁻¹`, from `Matrix.exp_conj` and
   `Matrix.exp_diagonal`, and the entries are matched with the goal's (exponentials, `cosh`, `sinh`) by `simp` and
   `ring`.
@@ -74,7 +74,7 @@ def nilpotent_exponential(n: Matrix) -> tuple[Matrix, Lean]:
     """
     index = nilpotency_index(n)
     if index is None:
-        message = 'the matrix is not nilpotent; use diagonalizable_exponential or a Jordan decomposition'
+        message = 'the matrix is not nilpotent. Use diagonalizable_exponential or a Jordan decomposition'
         raise CertificateError(message)
     e = sum((n**k / factorial(k) for k in range(index)), 0 * n)
     lines = [
@@ -116,7 +116,7 @@ def diagonalizable_exponential(a: Matrix, parameter: str = 't') -> tuple[Matrix,
     try:
         d, p = a.diagonalization()
     except ValueError:
-        message = 'the matrix is not diagonalizable over ℚ; use a Jordan decomposition'
+        message = 'the matrix is not diagonalizable over ℚ. Use a Jordan decomposition'
         raise CertificateError(message) from None
     t = var(parameter)
     exp_d = diagonal_matrix(SR, [SR(lam * t).exp() for lam in d.diagonal()])

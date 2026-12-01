@@ -7,8 +7,8 @@ Lets scripts use SageManifolds to compute Christoffel symbols, curvature, Ricci 
 
 ### Requirement: Reference coordinate definitions
 Veriphy SHALL ship, as a recipe asset that a project copies into `.veriphy/lean/`, a Lean file defining these for a metric given as a matrix of functions of coordinates `Fin n → ℝ`:
-- Christoffel symbols of the second kind;
-- the Riemann and Ricci tensors and the scalar curvature;
+- Christoffel symbols of the second kind,
+- the Riemann and Ricci tensors and the scalar curvature,
 - the Killing equation.
 
 #### Scenario: Definitions present
@@ -24,9 +24,9 @@ The reference definitions SHALL be stated through partial derivatives and the in
 
 ### Requirement: Components checked one by one
 The toolkit SHALL compute, with SageManifolds, each requested component for an explicit metric, and emit a Lean proof that the component defined by the reference file equals Sage's expression at an arbitrary point. The proof combines:
-- unfolding;
-- the partial-derivative proof terms;
-- the inverse-metric identity, proved as a matrix identity with its determinant nonzero as a domain condition;
+- unfolding,
+- the partial-derivative proof terms,
+- the inverse-metric identity, proved as a matrix identity with its determinant nonzero as a domain condition,
 - `field_simp` and `ring`.
 
 #### Scenario: Christoffel symbol of the 2-sphere
@@ -39,8 +39,8 @@ The toolkit SHALL compute, with SageManifolds, each requested component for an e
 
 ### Requirement: Geometry recipe
 The recipe set SHALL include a `coordinate_geometry` recipe covering metrics, Christoffel symbols, curvature components, Ricci flatness and Killing vectors in coordinates. Its failure modes SHALL include:
-- metrics whose determinant vanishes at the point;
-- components too large to close by `ring` (then split per term);
+- metrics whose determinant vanishes at the point,
+- components too large to close by `ring` (then split per term),
 - goals stated with the abstract manifold API, which are out of scope for the bridge.
 
 #### Scenario: Killing vector

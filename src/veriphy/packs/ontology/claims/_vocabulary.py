@@ -154,7 +154,7 @@ def graph_levels(root: Path | None = None) -> tuple[str, ...]:
     """Return the levels of a workspace's packs, from the lowest, `none`.
 
     Args:
-        root: The workspace root; the framework pack alone when `None`.
+        root: The workspace root, or the framework pack alone when `None`.
 
     Returns:
         The levels in order.
@@ -170,7 +170,7 @@ def level_turtle(root: Path | None = None) -> str:
     """Return the vocabulary's level individuals, their trust classes and their order, as Turtle.
 
     Args:
-        root: The workspace root; the framework pack alone when `None`.
+        root: The workspace root, or the framework pack alone when `None`.
 
     Returns:
         The Turtle lines.
@@ -191,7 +191,7 @@ def vocabulary_text(root: Path | None = None) -> str:
     """Return the vocabulary as Turtle, with the levels of the workspace's packs.
 
     Args:
-        root: The workspace root; the framework pack alone when `None`.
+        root: The workspace root, or the framework pack alone when `None`.
 
     Returns:
         The vocabulary document.
@@ -207,7 +207,7 @@ def vocabulary_triples(root: Path | None = None) -> list[Triple]:
     """Return the vocabulary's triples, with the levels of the workspace's packs.
 
     Args:
-        root: The workspace root; the framework pack alone when `None`.
+        root: The workspace root, or the framework pack alone when `None`.
 
     Returns:
         The triples of the vocabulary document.
@@ -219,7 +219,7 @@ def vocabulary_terms(root: Path | None = None) -> frozenset[str]:
     """Return the terms the vocabulary declares, in N-Triples spelling, with the levels of the workspace's packs.
 
     Args:
-        root: The workspace root; the framework pack alone when `None`.
+        root: The workspace root, or the framework pack alone when `None`.
 
     Returns:
         Every subject of the vocabulary in its namespace.
@@ -255,7 +255,7 @@ def generate_axioms(conventions: Iterable[str], levels: Sequence[str] | None = N
 
     Args:
         conventions: The conventions of the graph, in N-Triples spelling.
-        levels: The levels in order, from the lowest; those of every installed pack by default.
+        levels: The levels in order, from the lowest, or those of every installed pack by default.
 
     Returns:
         The axioms, whose generated classes are IRIs under `urn:veriphy:axiom:`.

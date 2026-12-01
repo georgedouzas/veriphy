@@ -188,6 +188,6 @@ def main() -> None:
             page.write(render(pack, (DOCS / name).read_text()))
 
 
-# gen-files runs the script by its path; a test imports it under its own name, to render pages
+# gen-files runs the script by its path, and a test imports it under its own name, to render pages
 if __name__ in {'__main__', '<run_path>'}:
     main()

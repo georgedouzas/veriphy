@@ -3,14 +3,14 @@
 Two sources of superalgebras:
 
 - supermatrices of a `(m|n)` grading (`sl(1|1)`, `osp(1|2)`), whose graded commutator, supertrace form and Casimir
-  are computed directly, every relation a kernel-checked matrix identity;
+  are computed directly, every relation a kernel-checked matrix identity.
 - the construction `g = g₀ ⊕ V` from a Lie algebra `g₀` acting on `V` with an invariant symplectic form `ω`: the odd
   bracket is the moment map `[v, w] = Σₛ kₛ μₛ(v, w)` over the simple factors of `g₀`, and the super-Jacobi
   identity on three odd vectors is linear in the coefficients `kₛ`, which Sage solves for. This gives `D(2,1;α)`
   (a one-parameter family), `G(3)` and `F(4)`.
 
 Lean receives structure constants with their parities and checks the super-Jacobi identity on every basis triple
-with `VeriphyCheck.superJacobi_of_check`; for the family `D(2,1;α)`, three rational values of `α` prove it for all.
+with `VeriphyCheck.superJacobi_of_check`. For the family `D(2,1;α)`, three rational values of `α` prove it for all.
 """
 
 import itertools
@@ -142,7 +142,7 @@ def supertrace_form(basis: Sequence[Matrix], even_dim: int) -> Matrix:
 def super_casimir(basis: Sequence[Matrix], parities: Sequence[int], form: Matrix) -> Matrix:
     """Return the quadratic Casimir `Σ (B⁻¹) eᵢ eⱼ` for an invariant form, checked to commute with every basis element.
 
-    The order of the inverse form's indices differs between conventions for superalgebras; Sage tries both and keeps
+    The order of the inverse form's indices differs between conventions for superalgebras, so Sage tries both and keeps
     the one that commutes.
 
     Args:
@@ -318,18 +318,18 @@ def contragredient_superalgebra(
         even_ops: A basis of `g₀`, as matrices acting faithfully on `V`.
         factors: The simple factor of each basis element.
         omega: An invariant antisymmetric form on `V`.
-        coefficients: The moment-map coefficients `kₛ`; Sage's unique solution when `None`.
+        coefficients: The moment-map coefficients `kₛ`, or Sage's unique solution when `None`.
 
     Returns:
         The table (even basis first, then the basis of `V`) and the parities.
 
     Raises:
-        CertificateError: If the coefficients are not unique (a family; pass them), or no bracket exists.
+        CertificateError: If the coefficients are not unique (a family: pass them), or no bracket exists.
     """
     if coefficients is None:
         solutions = moment_coefficients(even_ops, factors, omega)
         if len(solutions) != 1:
-            message = f'{len(solutions)} independent moment-map coefficients satisfy super-Jacobi; pass them'
+            message = f'{len(solutions)} independent moment-map coefficients satisfy super-Jacobi. Pass them'
             raise CertificateError(message)
         coefficients = solutions[0]
     table = _assemble(even_ops, _moment_maps(even_ops, factors, omega), coefficients)
@@ -436,7 +436,7 @@ def sparse_rows_term(table: Table, ring: str | None = None) -> str:
 
     Args:
         table: Rational structure constants.
-        ring: `ℤ` or `ℚ`; `ℤ` when every constant is an integer and `None` is given.
+        ring: `ℤ` or `ℚ`, and `ℤ` when every constant is an integer and `None` is given.
 
     Returns:
         The term `Fin n → Fin n → List (Fin n × R)`.
@@ -499,11 +499,11 @@ def integral_rescaling(table: Table, parities: Sequence[int]) -> tuple[Table, tu
 def super_jacobi_certificate(table: Table, parities: Sequence[int], name: str = 'hsuper') -> Lean:
     """Return a fact that the structure constants satisfy the super-Jacobi identity on every basis triple.
 
-    Sage checks it first; the kernel checks it again on the sparse table (`VeriphyCheck.Sparse.superJacobiCheck`),
+    Sage checks it first, and the kernel checks it again on the sparse table (`VeriphyCheck.Sparse.superJacobiCheck`),
     at a cost that follows the nonzero products of constants.
 
     Args:
-        table: Rational structure constants (integers check fastest; see `integral_rescaling`).
+        table: Rational structure constants (integers check fastest, see `integral_rescaling`).
         parities: The basis parities.
         name: The fact's name.
 

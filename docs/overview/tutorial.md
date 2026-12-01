@@ -36,11 +36,20 @@ pip install 'veriphy[social-science]'
 ## 1. Set up the workspace
 
 A *workspace* is the directory Veriphy works in. Its `veriphy.yaml` names the *packs* it uses. A pack holds the checks
-of one field. Here you need the `social-science` pack:
+of one field. `pack available` lists the packs, and the command that installs each one you don't have yet:
 
 ```console
-$ printf 'version: 1\npacks: [social-science]\n' > veriphy.yaml
-$ veriphy pack list
+$ veriphy pack available
+ontology            cross-domain  installed
+…
+social-science      domain        installed
+…
+```
+
+Here you need the `social-science` pack. `pack add` selects it, and writes `veriphy.yaml`:
+
+```console
+$ veriphy pack add social-science
 core            the framework every workspace has: the level none, and the steps that record what agents write
 statistics      an analysis rerun from its own script and data, its robustness, and reported p-values and means, with pandas, SciPy and statsmodels
 ontology        a source's claims as a graph, with what each rests on, the conventions it assumes, and reasoning checked by oo-horn
@@ -49,6 +58,28 @@ social-science  a study's scales and constructs: their reliability with pingouin
 
 `social-science` builds on `statistics` and `ontology`, so all three are in use. `core` is always there: it is the
 framework every workspace has. Each pack's line says what it checks.
+
+`pack add` takes more than one pack, `pack remove` takes them out, and `pack list` prints the selection at any time:
+
+```console
+$ veriphy pack add econometrics
+core            the framework every workspace has: the level none, and the steps that record what agents write
+statistics      an analysis rerun from its own script and data, its robustness, and reported p-values and means, with pandas, SciPy and statsmodels
+ontology        a source's claims as a graph, with what each rests on, the conventions it assumes, and reasoning checked by oo-horn
+social-science  a study's scales and constructs: their reliability with pingouin, and their concepts against a thesaurus
+economics       statistics of a paper's tables recomputed from its data with pandas
+econometrics    published regressions refitted with linearmodels: OLS, instrumental variables, and panel models with fixed effects
+$ veriphy pack remove econometrics
+core            the framework every workspace has: the level none, and the steps that record what agents write
+statistics      an analysis rerun from its own script and data, its robustness, and reported p-values and means, with pandas, SciPy and statsmodels
+ontology        a source's claims as a graph, with what each rests on, the conventions it assumes, and reasoning checked by oo-horn
+social-science  a study's scales and constructs: their reliability with pingouin, and their concepts against a thesaurus
+$ veriphy pack list
+core            the framework every workspace has: the level none, and the steps that record what agents write
+statistics      an analysis rerun from its own script and data, its robustness, and reported p-values and means, with pandas, SciPy and statsmodels
+ontology        a source's claims as a graph, with what each rests on, the conventions it assumes, and reasoning checked by oo-horn
+social-science  a study's scales and constructs: their reliability with pingouin, and their concepts against a thesaurus
+```
 
 `veriphy help` lists what you can run here:
 
@@ -324,7 +355,7 @@ validate: conforms
   record: .veriphy/runs/validate/….json
 $ veriphy layers step check-concepts thesaurus.ttl
 check-concepts thesaurus.ttl: conforms
-  concepts: education is "educational attainment"; social-trust is "social trust"
+  concepts: education is "educational attainment", social-trust is "social trust"
   record: .veriphy/runs/check-concepts/….json
 ```
 

@@ -39,7 +39,7 @@ Both are evidence about a paper's reporting, not about its claims, so they grant
 ### Reproducing an analysis
 
 `reproduce` runs the authors' script on their data in a fresh Python process and compares its estimate with the
-claim; `robustness` reruns it under each declared variation. The [`social-science`](social_science.md) page walks
+claim, and `robustness` reruns it under each declared variation. The [`social-science`](social_science.md) page walks
 through both on an example study.
 
 The script defines `run(data, inputs)`. `data` is the CSV, read by `pandas.read_csv`. `inputs['variation']` is the

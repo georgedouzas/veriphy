@@ -28,12 +28,12 @@ such as `social-science`, in `veriphy.yaml`'s `packs`. If it names a missing mod
 
 For each estimate the paper reports, write down, before running anything:
 
-- the claim: its label and its statement, in the paper's words;
-- the data: the file the authors published, as CSV, and its SHA-256 (`shasum -a 256 <file>`);
+- the claim: its label and its statement, in the paper's words,
+- the data: the file the authors published, as CSV, and its SHA-256 (`shasum -a 256 <file>`),
 - the script: a Python file defining `run(data, inputs)`, where `data` is a list of rows (each a mapping from column
-  to value, numbers as floats), returning `{'estimate': ..., 'se': ...}` for the authors' model; `inputs['variation']`
-  is the model to fit instead, empty for the model as published;
-- the variations to test, fixed now, before any result is seen: other controls, another period;
+  to value, numbers as floats), returning `{'estimate': ..., 'se': ...}` for the authors' model. `inputs['variation']`
+  is the model to fit instead, empty for the model as published,
+- the variations to test, fixed now, before any result is seen: other controls, another period,
 - the identification assumption it rests on, such as `parallel-trends`, as a convention in the claim graph.
 
 Record the extraction: `veriphy layers step record-claims claims.md --by agent`.
@@ -55,7 +55,7 @@ veriphy layers step robustness analysis.py data.csv --sha256 <digest> --variatio
 ```
 
 Give `--variation` once per declared variation. `robust` when the estimate keeps its sign and its significance under
-every one; `fragile` names the variations that break it. Never add a variation after seeing a result.
+every one. `fragile` names the variations that break it. Never add a variation after seeing a result.
 
 ### 4. Reason and report
 

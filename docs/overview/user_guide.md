@@ -9,7 +9,11 @@ The examples use the study from [getting started](getting_started.md). Its files
 the test suite runs every console session on this page, in order, in a directory holding them:
 
 ```console
-$ printf 'version: 1\npacks: [social-science]\n' > veriphy.yaml
+$ veriphy pack add social-science
+core            the framework every workspace has: the level none, and the steps that record what agents write
+statistics      an analysis rerun from its own script and data, its robustness, and reported p-values and means, with pandas, SciPy and statsmodels
+ontology        a source's claims as a graph, with what each rests on, the conventions it assumes, and reasoning checked by oo-horn
+social-science  a study's scales and constructs: their reliability with pingouin, and their concepts against a thesaurus
 ```
 
 ## 1. Overview
@@ -29,7 +33,7 @@ Veriphy is built in five layers, each using only the layers below it:
 
 | Layer | What it is | Takes | Gives | Commands |
 |---|---|---|---|---|
-| 0. Primitives | one operation, such as Lean checking a file or SciPy recomputing a p-value | a JSON input | a JSON output, with the tool's version; no record | `veriphy layers primitive` |
+| 0. Primitives | one operation, such as Lean checking a file or SciPy recomputing a p-value | a JSON input | a JSON output, with the tool's version, and no record | `veriphy layers primitive` |
 | 1. Steps | a check: runs a primitive on declared inputs and compares the result with the claim | the inputs and the claimed value | a record, with a level when the check agrees | `veriphy layers step` |
 | 2. Claims | the records, read by claim | the records that name a claim | each claim's level and trust class, and with the claim graph what holds it down | `veriphy layers claims` |
 | 3. Workflows | the order of the steps for one claim | the claim's records | the next step, and the command for it | `veriphy layers workflow` |
@@ -54,7 +58,7 @@ Agents act only at layer 4, and only through the layers below. They never write 
 The layers are the framework, and they know nothing of any field. A *pack* adds a field's content to every layer:
 primitives and tools at layer 0, steps and levels at layer 1, conventions and commands at layer 2, workflows at layer
 3, and skills at layer 4. Packs come in two kinds: *cross-domain* packs, methods any field can use, such as `ontology`,
-the claim graph; and *domain* packs, one per field or subfield, such as `statistics` or `physics`.
+the claim graph, and *domain* packs, one per field or subfield, such as `statistics` or `physics`.
 
 A *workspace*, the directory Veriphy works in, selects its packs in its `veriphy.yaml`. No pack is selected by default:
 
@@ -254,8 +258,8 @@ nobody checked should show as `none`, not disappear.
 Claims also rest on each other, and on choices such as how a quantity is measured. The `ontology` pack adds the
 *claim graph*, which records these links and reasons over them:
 
-- a claim's *effective level* is the lowest level among everything it rests on;
-- a *clash* is a claim that rests on two choices that exclude each other;
+- a claim's *effective level* is the lowest level among everything it rests on,
+- a *clash* is a claim that rests on two choices that exclude each other,
 - the *impact* of a choice is every claim that rests on it.
 
 A source's claims go in `.veriphy/graph/sources/`, in Turtle, an RDF format. A file ending in `.agent.ttl` holds what
@@ -423,12 +427,22 @@ claims, and may ship more for longer jobs. The [agents and skills page](skills.m
 
 ### 7.2 Choosing packs
 
-A workspace names its packs in `veriphy.yaml`. A pack's libraries come with its extra, and a workspace can't select a
-pack until they are installed:
+A workspace names its packs in `veriphy.yaml`, and `pack add` and `pack remove` change them. A pack's libraries come
+with its extra, and a workspace can't select a pack until they are installed:
 
-```yaml
-version: 1
-packs: [social-science]
+```console
+$ veriphy pack add econometrics
+core            the framework every workspace has: the level none, and the steps that record what agents write
+statistics      an analysis rerun from its own script and data, its robustness, and reported p-values and means, with pandas, SciPy and statsmodels
+ontology        a source's claims as a graph, with what each rests on, the conventions it assumes, and reasoning checked by oo-horn
+social-science  a study's scales and constructs: their reliability with pingouin, and their concepts against a thesaurus
+economics       statistics of a paper's tables recomputed from its data with pandas
+econometrics    published regressions refitted with linearmodels: OLS, instrumental variables, and panel models with fixed effects
+$ veriphy pack remove econometrics
+core            the framework every workspace has: the level none, and the steps that record what agents write
+statistics      an analysis rerun from its own script and data, its robustness, and reported p-values and means, with pandas, SciPy and statsmodels
+ontology        a source's claims as a graph, with what each rests on, the conventions it assumes, and reasoning checked by oo-horn
+social-science  a study's scales and constructs: their reliability with pingouin, and their concepts against a thesaurus
 ```
 
 A subfield pack brings its field: `econometrics` brings `economics`, which brings `statistics`. A pack also brings the
@@ -467,7 +481,7 @@ The [API reference](../api/index.md) documents the Python interface.
 | Term | Meaning |
 |---|---|
 | claim | something a source asserts: a theorem, an estimate, a quotation |
-| convention | a choice a claim assumes, such as how a quantity is measured; choices for one aspect exclude each other |
+| convention | a choice a claim assumes, such as how a quantity is measured. Choices for one aspect exclude each other |
 | effective level | the lowest level among everything a claim rests on |
 | level | how far a claim is verified, such as `reproduced` or `lean-proof` |
 | pack | the checks of one field, declared in a `pack.yaml` |
@@ -476,5 +490,5 @@ The [API reference](../api/index.md) documents the Python interface.
 | skill | a directory with a `SKILL.md`: the instructions an agent follows for a job, run as a Claude Code command |
 | step | one recorded check |
 | trust class | the kind of evidence behind a level: `kernel`, `checker`, `reproduction` or `oracle` |
-| workflow | an ordered list of steps; the records decide which comes next |
+| workflow | an ordered list of steps. The records decide which comes next |
 | workspace | the directory Veriphy works in, with its `veriphy.yaml` |

@@ -20,7 +20,7 @@ SCRIPT = {
     'serves': 'certify',
     'technique': 'linear independence from a non-singular minor, dependence from a relation, spans from coordinates',
     'goal': 'LinearIndependent K v, ¬ LinearIndependent K v, or span K (range v) = span K (range w) or = ker A.mulVecLin',
-    'description': 'Sage finds the minor, the relation or the coordinates; Lean checks them by evaluation.',
+    'description': 'Sage finds the minor, the relation or the coordinates. Lean checks them by evaluation.',
     'inputs': {},
 }
 
@@ -57,7 +57,7 @@ example : Submodule.span ℚ (Set.range ![![(-1 : ℚ), 1, 0], ![-1, 0, 1]]) =
 
 ## Failure modes
 
-- **"the family is dependent: … is a relation" / "the family is linearly independent":** the claim is false; the
+- **"the family is dependent: … is a relation" / "the family is linearly independent":** the claim is false. The
   message shows the relation or that none exists.
 - **"… is not in the span of the family":** the spans differ.
 - **"the family does not span the kernel":** a generator is outside the kernel, or the family is too small.

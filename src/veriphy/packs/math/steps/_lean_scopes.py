@@ -39,7 +39,7 @@ def lean_imports(root: Path, value: object) -> str:
         value: The file.
 
     Returns:
-        Canonical JSON of the digests; an edit to a file it does not import leaves it unchanged.
+        Canonical JSON of the digests. An edit to a file it does not import leaves it unchanged.
     """
     modules = _modules(root)
     start = Path(str(value))

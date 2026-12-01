@@ -1,16 +1,16 @@
 """What a script returns: `found(...)`, `refuted(...)` or `unknown(reason)`, which its verb turns into a status.
 
 A script declares `SCRIPT = {'name': …, 'serves': …, 'inputs': {…}}` and defines `run(goal, inputs)`, where `goal` is
-the goal proposition (as `problem.goal`) and `inputs` the values the caller gave; the whole `problem` and its parts
+the goal proposition (as `problem.goal`) and `inputs` the values the caller gave. The whole `problem` and its parts
 (`lhs`, `rhs`, `hyps`, …) are bound as before. For `certify`, `found` carries the proof (a Lean tactic, as
-text or a `Lean` value); for `test`, the list of instances.
+text or a `Lean` value), and for `test`, the list of instances.
 """
 
 from dataclasses import dataclass, field
 
 from veriphy.packs.math.script._problem import Hyp
 
-# the goal proposition: `goal.poly`, `goal.rel`, `goal.text`, `goal.expr`; `None` for a goal with no such form
+# the goal proposition: `goal.poly`, `goal.rel`, `goal.text`, `goal.expr`, or `None` for a goal with no such form
 Goal = Hyp | None
 
 

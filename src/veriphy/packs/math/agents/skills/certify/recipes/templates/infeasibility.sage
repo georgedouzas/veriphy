@@ -2,8 +2,8 @@ SCRIPT = {
     'name': 'infeasibility',
     'serves': 'certify',
     'technique': 'Nullstellensatz, radical membership and Positivstellensatz certificates',
-    'goal': 'False from polynomial equalities or real inequalities that farkas cannot refute; or p = 0 from pᵏ in the ideal',
-    'description': 'Gröbner lifts and an exact LP over products and squares find the certificate; linear_combination checks it.',
+    'goal': 'False from polynomial equalities or real inequalities that farkas cannot refute, or p = 0 from pᵏ in the ideal',
+    'description': 'Gröbner lifts and an exact LP over products and squares find the certificate, and linear_combination checks it.',
     'inputs': {},
 }
 

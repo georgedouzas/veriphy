@@ -1,90 +1,41 @@
 # Veriphy
 
-Veriphy is a framework for verifying claims: a theorem, a computed value, an estimate from a regression, the units of
-a formula, how a paper's conclusions rest on each other. It runs each check with the tool that can decide it, such as
-Lean's kernel, SageMath, or the authors' own analysis script. It records every check, and it says how far each claim is
-verified, by what kind of evidence.
+Veriphy is a framework for verifying claims: a theorem, a computed value, an estimate from a regression, the units of a formula,
+how a paper's conclusions rest on each other. It runs each check with the tool that can decide it, such as Lean's kernel,
+SageMath, or the authors' own analysis script. It records every check, and it says how far each claim is verified, by what kind of
+evidence.
 
-Agents can do the writing: the claims of a paper, a Lean statement, a proof. Veriphy checks what they write. An agent
-is never trusted: a claim's level comes from Veriphy's records, never from what the agent says.
+## Layers
 
-Veriphy is built in five layers. *Packs* bring each field to every layer.
+Veriphy is built in five layers. Each layer uses only the layers below it, and each has its own command group. The examples
+check one claim of a [study](https://github.com/georgedouzas/veriphy/tree/main/docs/examples/social-science), in a workspace
+using the `statistics` pack: each extra year of education raises social trust by 0.127 points.
 
-## The five layers
+### Primitives
 
-Each layer uses only the layers below it, and each has its own command group:
+One operation, such as Lean checking a file or SciPy recomputing a p-value. The same input gives the same output, and nothing is
+recorded.
 
-```text
- 4  Agents      skills that do a whole job: read a source, write the claims, follow a workflow     veriphy layers agents
-       │ follow
- 3  Workflows   the order of the steps for one claim; the records decide the next step            veriphy layers workflow
-       │ run
- 2  Claims      each claim's level, from the records that name it; how claims rest on each other  veriphy layers claims
-       │ read
- 1  Steps       checks: a primitive run on declared inputs, compared with the claim, recorded     veriphy layers step
-       │ run
- 0  Primitives  single operations on JSON: Lean checks a file, SciPy recomputes a p-value         veriphy layers primitive
+```console
+$ veriphy layers primitive list
+analysis.exec        reproduction  statistics  available
+analysis.robustness  reproduction  statistics  available
+analysis.run         reproduction  statistics  available
+stats.grim           reproduction  statistics  available
+stats.p-value        reproduction  statistics  available
+$ printf '{"mean": "3.48", "n": 25}' > grim.json
+$ veriphy layers primitive run stats.grim --input grim.json
+{
+…
+  "status": "agrees",
+…
+}
 ```
 
-| Layer | What it is | What it gives the layer above |
-|---|---|---|
-| 0. Primitives | one operation, such as Lean checking a file or SciPy recomputing a p-value. Same input, same output. It records nothing. | an output, with the tool and its version |
-| 1. Steps | a check. It runs a primitive on declared inputs, compares the result with the claim, grants a *level* when they agree, and writes a *record*. A record is named by its inputs' digest, so the same inputs replay it. | records |
-| 2. Claims | the records, read by claim. A claim's level is the highest its records grant, and every level carries a *trust class*: `kernel` (a proof Lean checked), `checker`, `reproduction` or `oracle`. With the claim graph, a claim is only as verified as the claims it rests on. | each claim's level and what holds it down |
-| 3. Workflows | the order of the steps for one claim, with what each result leads to. The records decide the next step, so work can stop and resume, and two agents take the same path. | the next step, and the command for it |
-| 4. Agents | skills that do a whole job: check a paper's claims, prove a statement, reproduce an analysis. They ask the workflow for the next step, write what the agent steps ask for, and let the workflow run the rest. | the report, from the records |
+### Steps
 
-Agents work at layer 4 and act only through the layers below. They write files, such as a source's claims or a Lean
-proof, which *agent steps* record with their author. They never write records or levels: the steps do.
-
-## Packs
-
-The layers know nothing of any field. A *pack* adds a field's content to every layer:
-
-| Layer | A pack adds |
-|---|---|
-| 0. Primitives | its operations and the tools they run, such as RDKit or Lean |
-| 1. Steps | its checks, each becoming a `veriphy layers step <name>` command, and the levels they grant |
-| 2. Claims | its conventions, the choices its claims assume, and commands such as the claim graph's |
-| 3. Workflows | a workflow named `check-<pack>`, and any others |
-| 4. Agents | a skill named after the pack, and any others |
-
-Every pack has the same parts: a `pack.yaml` declaring all of the above, its Python, its skills, a docs page and
-examples. Each pack installs with an extra of the same name, and a project selects its packs in `veriphy.yaml`. No
-pack is selected by default.
-
-Packs come in two kinds:
-
-| Kind | Packs |
-|---|---|
-| Cross-domain: a method any field can use | `ontology`: the claim graph, with what each claim rests on, the conventions it assumes, and clashes, reasoned over with every derivation checked by `oo-horn` |
-| Domain: a field, or a subfield nested in it | `math` (`number-theory`, `group-theory`, `graph-theory`), `statistics` (`epidemiology`), `social-science`, `economics` (`econometrics`), `physics` (`particle-physics`, `general-relativity`), `life-sciences` (`genomics`), `chemistry` |
-
-Each domain pack checks claims with its field's standard libraries: Lean and SageMath for mathematics, pandas, SciPy
-and statsmodels for statistics, pint for units, Biopython for sequences, RDKit for molecules.
-
-## The command line, by layer
-
-```text
-veriphy layers primitive list | describe <name> | run <name> --input <file>     layer 0: run an operation by hand
-veriphy layers step <step> <inputs> [--claim <claim>]                            layer 1: run a check and record it
-veriphy layers step list | records                                               layer 1: the steps, and the records
-veriphy layers claims list                                                       layer 2: each claim's level
-veriphy layers claims levels | clashes | impact | slice | plan | …               layer 2: the claim graph (ontology)
-veriphy layers workflow list | next <workflow> <claim> | run <workflow> <claim>  layer 3: what comes next, and running it
-veriphy layers agents list | show <skill> | path --pack <pack>                   layer 4: the skills agents follow
-veriphy pack list                                                                the workspace's packs
-veriphy config show | check                                                      the configuration the packs resolve to
-```
-
-In Claude Code, the skills are commands: `/veriphy:check` checks a source's claims with whatever packs the project
-has, `/veriphy:statistics` or `/veriphy:physics` checks one field's claims, and `/veriphy:prove` proves a statement in
-Lean.
-
-## An example
-
-A study claims that each extra year of education raises social trust by 0.127 points. With the `statistics` pack, a
-step reruns the authors' script on their data:
+It runs a primitive on declared inputs, compares the result with the claim, grants a *level* when they agree, and writes a
+*record*. A record is named by its inputs' digest, so the same inputs replay it.
 
 ```console
 $ veriphy layers step reproduce analysis.py survey.csv --claimed 0.127 --claim trust-education
@@ -94,10 +45,138 @@ reproduce analysis.py: agrees
   record: .veriphy/runs/reproduce/….json
 ```
 
-The script gives 0.126513, which rounds to the 0.127 the paper reports, so the step agrees and grants the level
-`reproduced`, of the `reproduction` class. The record holds the inputs, the tools and the result.
-`veriphy layers claims list` now shows the claim at that level. A workflow would have named this step as the next one
-for the claim, and an agent's skill would have run it.
+The authors' script gives 0.126513, which rounds to the 0.127 the study reports, so the step grants the level `reproduced`.
+`veriphy layers step list` lists the steps, and `veriphy layers step records` the records.
+
+### Claims
+
+The records, read by claim. A claim's level is the highest its records grant, and every level carries a *trust class*: `kernel`
+(a proof Lean checked), `checker`, `reproduction` or `oracle`. With the claim graph, a claim is only as verified as the claims it
+rests on.
+
+```console
+$ veriphy layers claims list
+trust-education  reproduced (reproduction)  1
+```
+
+The columns are the claim, its level with its trust class, and the number of records that name it.
+
+### Workflows
+
+The order of the steps for one claim, with what each result leads to. The records decide the next step, so work can stop and
+resume, and two agents take the same path.
+
+```console
+$ veriphy layers workflow list
+check-statistics  record-claims, reproduce, robustness
+$ veriphy layers workflow next check-statistics trust-education
+check-statistics on trust-education: next is record-claims, an agent step: record the file holding the claims an agent extracted from a source, with their author
+  write the file, then record it:
+  veriphy layers step record-claims <file> --claim trust-education --by <your name>
+$ veriphy layers step record-claims claims.md --claim trust-education --by alice
+record-claims claims.md: recorded
+  written by alice
+  record: .veriphy/runs/record-claims/….json
+$ veriphy layers workflow run check-statistics trust-education --script analysis.py --data survey.csv --claimed 0.127 --variation "trust_index ~ education_years + age"
+reproduce analysis.py: agrees
+…
+robustness analysis.py: robust under every variation
+  level: robust (reproduction)
+  record: .veriphy/runs/robustness/….json
+check-statistics on trust-education: done
+```
+
+`reproduce` replays its record, since its inputs did not change, and `robustness` raises the claim to `robust`.
+
+### Agents
+
+Skills that do a whole job: check a paper's claims, prove a statement, reproduce an analysis. They ask the workflow for the next
+step, write what the agent steps ask for, and let the workflow run the rest. An agent never writes records or levels: the steps
+do.
+
+```console
+$ veriphy layers agents list --pack statistics
+skills/reproduce/SKILL.md
+skills/statistics/SKILL.md
+$ veriphy layers agents show statistics
+---
+name: statistics
+…
+```
+
+In Claude Code, the skills are commands: `/veriphy:statistics` runs the skill above on a claim, `/veriphy:check` checks a
+source's claims with whatever packs the project has, and `/veriphy:prove` proves a statement in Lean.
+
+## Packs
+
+The layers know nothing of any field. A *pack* adds a field's content to every layer:
+
+| Layer | A pack adds |
+|---|---|
+| Primitives | its operations and the tools they run, such as RDKit or Lean |
+| Steps | its checks, each becoming a `veriphy layers step <name>` command, and the levels they grant |
+| Claims | its conventions, the choices its claims assume, and commands such as the claim graph's |
+| Workflows | a workflow named `check-<pack>`, and any others |
+| Agents | a skill named after the pack, and any others |
+
+### Selecting packs
+
+Each pack installs with an extra of the same name. No pack is selected by default, so a new workspace has only `core`.
+`pack available` lists the packs, and `pack add` selects one in `veriphy.yaml`, creating the file:
+
+```console
+$ veriphy pack available
+ontology            cross-domain  installed
+math                domain        pip install 'veriphy[math]'
+…
+$ veriphy pack add statistics
+core        the framework every workspace has: the level none, and the steps that record what agents write
+statistics  an analysis rerun from its own script and data, its robustness, and reported p-values and means, with pandas, SciPy and statsmodels
+```
+
+`pack list` shows the selection, and `pack remove` takes a pack out.
+
+### Cross-domain packs
+
+A method any field can use. The `ontology` pack adds the claim graph: what each claim rests on, the conventions it assumes, and
+clashes, reasoned over with every derivation checked by `oo-horn`.
+
+With the study's three claims extracted to `.veriphy/graph/sources/chapter3.agent.ttl`, `reason` builds the graph and `levels`
+shows each claim's own level, from its records, and its effective level, the lowest among everything it rests on:
+
+```console
+$ veriphy pack add ontology
+core        the framework every workspace has: the level none, and the steps that record what agents write
+statistics  an analysis rerun from its own script and data, its robustness, and reported p-values and means, with pandas, SciPy and statsmodels
+ontology    a source's claims as a graph, with what each rests on, the conventions it assumes, and reasoning checked by oo-horn
+$ veriphy layers step reason
+reason: entailed: oo-horn accepted the derivation
+  record: .veriphy/runs/reason/….json
+$ veriphy layers claims levels --source chapter3
+Run …: entailed
+
+| claim | own | effective | capped by | Lean |
+|---|---|---|---|---|
+| policy | none | none |  |  |
+| trust-education | robust (reproduction) | robust (reproduction) |  |  |
+| trust-item | none | none |  |  |
+
+robust: 1, reproduced: 0, recomputed: 0, none: 2
+```
+
+### Domain packs
+
+A field, or a subfield nested in it: `math` (`number-theory`, `group-theory`, `graph-theory`), `statistics` (`epidemiology`),
+`social-science`, `economics` (`econometrics`), `physics` (`particle-physics`, `general-relativity`), `life-sciences`
+(`genomics`), `chemistry`. Each checks claims with its field's standard libraries: Lean and SageMath for mathematics, pandas,
+SciPy and statsmodels for statistics, pint for units, Biopython for sequences, RDKit for molecules. A subfield brings its field, as in a new workspace:
+
+```console
+$ veriphy pack add epidemiology
+core          the framework every workspace has: the level none, and the steps that record what agents write
+statistics    an analysis rerun from its own script and data, its robustness, and reported p-values and means, with pandas, SciPy and statsmodels
+epidemiology  hazard ratios and median survival recomputed with lifelines
+```
 
 ## Install
 
@@ -105,15 +184,8 @@ for the claim, and an agent's skill would have run it.
 pip install 'veriphy[statistics]'   # the extra of each pack you need, such as math, physics or ontology
 ```
 
-Then select the packs in the project's `veriphy.yaml`:
-
-```yaml
-version: 1
-packs: [statistics]
-```
-
-Mathematics also needs Lean: see [installation](https://georgedouzas.github.io/veriphy/overview/install/). The Claude
-Code plugin adds the skills:
+Mathematics also needs Lean: see [installation](https://georgedouzas.github.io/veriphy/overview/install/). The Claude Code
+plugin adds the skills:
 
 ```sh
 claude plugin marketplace add https://github.com/georgedouzas/veriphy

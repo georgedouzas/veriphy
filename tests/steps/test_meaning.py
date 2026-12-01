@@ -34,7 +34,7 @@ def _sage_session_and_records(monkeypatch: pytest.MonkeyPatch, forget_own_record
 
 
 def test_meaning_records_a_counterexample_as_evidence(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
-    """Record a counterexample with the agent's reading, as evidence with no level; replay it; exit with status 1."""
+    """Record a counterexample with the agent's reading, as evidence with no level, replay it and exit with status 1."""
     path = tmp_path / 'Claim.lean'
     path.write_text(CLAIM)
     params = {'file': str(path), 'declaration': 'wrong', 'informal': 'the square root of x squared is minus x'}

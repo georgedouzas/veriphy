@@ -7,7 +7,15 @@ from pathlib import Path
 
 import click
 
-from veriphy.core import find_workspace_root, layer_commands, pack_commands, resolve
+from veriphy.core import (
+    PackError,
+    available_packs,
+    change_packs,
+    find_workspace_root,
+    layer_commands,
+    pack_commands,
+    resolve,
+)
 from veriphy.core._commands import run_command
 from veriphy.core._config_cli import config
 from veriphy.steps import load_steps
@@ -183,6 +191,40 @@ def pack_list(ctx: click.Context, paths: bool) -> None:
     for pack in resolve(_root(ctx)).packs:
         about = str(pack.directory) if paths else str(pack.declared.get('description', ''))
         sys.stdout.write(f'{pack.name}\t{about}\n')
+
+
+@packs.command(name='available', help='every pack you can select, with its kind and whether it is installed')
+def pack_available() -> None:
+    """List every pack with its kind, and the command that installs it when it is not installed."""
+    for pack in available_packs():
+        state = pack.install or 'installed'
+        sys.stdout.write(f'{pack.name}\t{pack.kind}\t{state}\n')
+
+
+def _change(ctx: click.Context, add: tuple[str, ...] = (), remove: tuple[str, ...] = ()) -> None:
+    """Change the selection, then list the selected packs, or exit with status 1 naming the problem."""
+    try:
+        resolved = change_packs(_root(ctx), add=add, remove=remove)
+    except PackError as exc:
+        sys.stderr.write(f'{exc}\n')
+        raise SystemExit(1) from exc
+    sys.stdout.write(''.join(f"{p.name}\t{p.declared.get('description', '')}\n" for p in resolved.packs))
+
+
+@packs.command(name='add', help='select packs in veriphy.yaml, creating it when there is none')
+@click.argument('names', nargs=-1, required=True, metavar='PACK...')
+@click.pass_context
+def pack_add(ctx: click.Context, names: tuple[str, ...]) -> None:
+    """Add packs to the workspace's selection."""
+    _change(ctx, add=names)
+
+
+@packs.command(name='remove', help='remove packs from veriphy.yaml')
+@click.argument('names', nargs=-1, required=True, metavar='PACK...')
+@click.pass_context
+def pack_remove(ctx: click.Context, names: tuple[str, ...]) -> None:
+    """Remove packs from the workspace's selection."""
+    _change(ctx, remove=names)
 
 
 def help_text(root: Path | None = None) -> str:

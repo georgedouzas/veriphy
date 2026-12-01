@@ -255,7 +255,7 @@ def nonlinearity_witness(g: Callable[[RingElement], RingElement]) -> tuple[str, 
     for x, y in itertools.product(points, repeat=2):
         if SR(g(x + y) - g(x) - g(y)).simplify_full() != 0:
             return 'map_add', [x, y]
-    message = 'the map passes additivity and homogeneity at every test point; it may be linear'
+    message = 'the map passes additivity and homogeneity at every test point, so it may be linear'
     raise CertificateError(message)
 
 
@@ -482,7 +482,7 @@ def rank_proof(m: Matrix, kind: str = 'eq') -> str:
     """
     r = m.rank()
     if kind not in ('eq', 'ge', 'le'):
-        message = f'unknown rank goal {kind!r}; use eq, ge or le'
+        message = f'unknown rank goal {kind!r}. Use eq, ge or le'
         raise CertificateError(message)
     if r == m.nrows():
         upper = 'exact Matrix.rank_le_height _'
@@ -506,7 +506,7 @@ def rank_proof(m: Matrix, kind: str = 'eq') -> str:
 def span_dimension_proof(vectors: Sequence[Sequence[object]], field: str = 'ℚ') -> str:
     """Return a proof of `finrank K (span K (range v)) = r` for an explicit family, `r` its rank.
 
-    An independent family's span has its size (`Veriphy.Linear.finrank_span_of_minor`); a dependent family's span
+    An independent family's span has its size (`Veriphy.Linear.finrank_span_of_minor`), and a dependent family's span
     is first rewritten to the span of an echelon basis.
 
     Args:
@@ -559,7 +559,7 @@ def intersection_dimension_proof(
     """
     u, w = matrix(QQ, first), matrix(QQ, second)
     if u.rank() != u.nrows() or w.rank() != w.nrows():
-        message = 'both families must be independent; reduce each to a basis first'
+        message = 'both families must be independent. Reduce each to a basis first'
         raise CertificateError(message)
     common = [list(b) for b in u.row_space().intersection(w.row_space()).basis()]
     joined = [*map(list, first), *map(list, second)]
@@ -621,7 +621,7 @@ def nonlinearity_proof(g: Callable[..., RingElement], arity: int = 1) -> str:
     """
     if arity == BILINEAR:
         if SR(g(0, 0)) == 0:
-            message = 'the bilinear map vanishes at zero; only a non-zero value at zero is certified'
+            message = 'the bilinear map vanishes at zero. Only a non-zero value at zero is certified'
             raise CertificateError(message)
         return 'rintro ⟨f, hf⟩\nhave h := hf 0 0\nsimp at h'
     law, points = nonlinearity_witness(g)
@@ -640,7 +640,7 @@ def signature_proof(s: Matrix) -> str:
         s: The symmetric matrix.
 
     Returns:
-        The tactic text; the counts are those of `signature(symmetric_congruence(s)[1])`.
+        The tactic text. The counts are those of `signature(symmetric_congruence(s)[1])`.
     """
     p, d = symmetric_congruence(s)
     return '\n'.join(

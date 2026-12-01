@@ -17,7 +17,7 @@ SCRIPT = {
     'serves': 'certify',
     'technique': 'ideal membership (Gröbner cofactors)',
     'goal': 'lhs = rhs, implied by polynomial equality hypotheses',
-    'description': 'Write lhs - rhs as a combination of the equality hypotheses; linear_combination checks it.',
+    'description': 'Write lhs - rhs as a combination of the equality hypotheses, and linear_combination checks it.',
     'inputs': {},
 }
 
@@ -43,7 +43,7 @@ example (a b : ℝ) (h : a + b = 3) (h' : a * b = 2) : a ^ 2 + b ^ 2 = 5 := by
 ## Failure modes
 
 - **"the goal does not follow from the equalities (not in the ideal)":** an inequality or a non-polynomial fact is
-  needed. Check the hypothesis list the script prints; try `farkas` or `hint_search`.
+  needed. Check the hypothesis list the script prints. Try `farkas` or `hint_search`.
 - **"no polynomial equality hypotheses":** the needed fact is an inequality, or is hidden in a definition. Unfold it
   first (`simp only [...]`), then rerun.
 - **`linear_combination` fails in Lean:** an atom was read differently from what you expect (for example `↑n` against

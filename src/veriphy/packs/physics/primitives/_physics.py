@@ -135,7 +135,7 @@ def constant(inputs: dict[str, object]) -> dict[str, object]:
     found = constants.physical_constants.get(name)
     if found is None:
         close = constants.find(name.split(maxsplit=1)[0]) if name.split() else []
-        return {'status': 'failed', 'error': f"CODATA has no constant '{name}'; close names: {', '.join(close[:5])}"}
+        return {'status': 'failed', 'error': f"CODATA has no constant '{name}'. Close names: {', '.join(close[:5])}"}
     value, unit, uncertainty = found
     tools = [{'name': 'scipy.constants (CODATA)', 'version': scipy.__version__, 'pin': 'version'}]
     return {'status': 'reported', 'value': value, 'unit': unit, 'uncertainty': uncertainty, 'tools': tools}

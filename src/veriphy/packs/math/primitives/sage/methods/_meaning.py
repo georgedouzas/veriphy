@@ -146,7 +146,7 @@ def _binders(problem: Problem) -> dict[str, tuple[Expression, str]]:
     binders: dict[str, tuple[Expression, str]] = {}
     for name, kind in problem.universal:
         if kind not in SCALARS:
-            message = f'the binder {name} : {kind} is not a scalar; give the values with points'
+            message = f'the binder {name} : {kind} is not a scalar. Give the values with points'
             raise UndecidedError(message)
         var = by_text.get(name)
         binders[name] = (problem.symbols[var] if var else SR.var(f'unused_{name}'), kind)
@@ -156,7 +156,7 @@ def _binders(problem: Problem) -> dict[str, tuple[Expression, str]]:
 def _conclusion(problem: Problem) -> Hyp:
     """Return the conclusion to evaluate, `False` as `0 ≠ 0`, or raise `UndecidedError` when it has no usable form."""
     if problem.goal_kind == 'exists':
-        message = 'the statement is existential; the meaning check evaluates universal statements'
+        message = 'the statement is existential, and the meaning check evaluates universal statements'
         raise UndecidedError(message)
     goal = Hyp(None, None, 'ne', 'False', SR(0), '(0) - (0)') if problem.goal_kind == 'false' else problem.goal
     if goal is None or goal.expr is None or goal.rel is None or isinstance(goal.expr, Matrix):
@@ -324,10 +324,10 @@ def _undecided_reason(tally: Tally, target: int) -> str:
     if tally.rejected and tally.rejected.most_common(1)[0][1] >= tally.undecided:
         culprit, count = tally.rejected.most_common(1)[0]
         return (
-            f'{tally.agreed} of the {target} values needed agreed; {culprit} rejected {count} of the '
+            f'{tally.agreed} of the {target} values needed agreed. {culprit} rejected {count} of the '
             f'{tally.distinct} distinct values drawn'
         )
-    return f'{tally.agreed} of the {target} values needed agreed; {tally.undecided} evaluations were undecided'
+    return f'{tally.agreed} of the {target} values needed agreed, and {tally.undecided} evaluations were undecided'
 
 
 def _coerce_optional(pname: str, req: JsonObject, _ctx: dict[str, object]) -> tuple[str, object]:
@@ -341,7 +341,7 @@ def meaning(problem: object, seed: int, values: int, points: JsonValue = None) -
     Args:
         problem: The claim's serialized problem, with its universal binders under `universal`.
         seed: The seed of the drawn values.
-        values: How many drawn values must agree; when fewer do after `DRAWS` draws, the outcome is `undecided`.
+        values: How many drawn values must agree. When fewer do after `DRAWS` draws, the outcome is `undecided`.
         points: Values to evaluate at instead of drawn ones: a list of objects from binder name to Sage text.
 
     Returns:

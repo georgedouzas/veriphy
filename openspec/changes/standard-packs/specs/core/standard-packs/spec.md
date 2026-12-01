@@ -3,10 +3,10 @@
 ### Requirement: Pack layout
 Every shipped pack, subfield packs included, SHALL hold:
 
-- `__init__.py` and `pack.yaml`;
-- `primitives/`, holding the Python its primitives call;
-- `agents/skills/<pack>/SKILL.md`, its skill, with the `name` and `description` frontmatter of a Claude Code skill;
-- a docs page `docs/packs/<pack>.md`;
+- `__init__.py` and `pack.yaml`,
+- `primitives/`, holding the Python its primitives call,
+- `agents/skills/<pack>/SKILL.md`, its skill, with the `name` and `description` frontmatter of a Claude Code skill,
+- a docs page `docs/packs/<pack>.md`,
 - an examples directory `docs/examples/<pack>/`.
 
 The framework pack is exempt. A test SHALL check every shipped pack and name what is missing.
@@ -18,8 +18,8 @@ The framework pack is exempt. A test SHALL check every shipped pack and name wha
 ### Requirement: Pack file order
 A shipped pack's `pack.yaml` SHALL hold its top-level keys in this order, each present only when used:
 
-- `version`, `name`, `description`, `kind`, `install`, `requires`;
-- `levels`, `conventions`, `tools`, `primitives`, `scopes`;
+- `version`, `name`, `description`, `kind`, `install`, `requires`,
+- `levels`, `conventions`, `tools`, `primitives`, `scopes`,
 - `steps`, `workflows`, `commands`.
 
 `description` SHALL be one line, and `veriphy pack list` SHALL show it.
@@ -48,9 +48,9 @@ the pack's own check steps.
 ### Requirement: Generic check skill
 The framework pack SHALL ship a `check` skill. It SHALL check the claims of a source in any workspace:
 
-- it reads the workspace's packs and workflows;
-- it follows the playbook of the pack whose workflow it runs;
-- it runs `workflow next` and `workflow run`, and writes and records the agent steps;
+- it reads the workspace's packs and workflows,
+- it follows the playbook of the pack whose workflow it runs,
+- it runs `workflow next` and `workflow run`, and writes and records the agent steps,
 - it reports each claim with its level.
 
 The plugin SHALL list the skills of every pack that has any.

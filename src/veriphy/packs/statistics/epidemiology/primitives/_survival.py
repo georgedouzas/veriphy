@@ -79,7 +79,7 @@ def median_survival(inputs: dict[str, object]) -> dict[str, object]:
             the claim is about.
 
     Returns:
-        The median survival time, and the subjects and events counted; `failed` when fewer than half had the event.
+        The median survival time, and the subjects and events counted, or `failed` when fewer than half had the event.
     """
     from lifelines import KaplanMeierFitter  # noqa: PLC0415 - the pack's optional library, imported when it runs
 

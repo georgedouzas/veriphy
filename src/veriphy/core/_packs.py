@@ -10,7 +10,7 @@ import yaml
 from veriphy.core._errors import PackError
 
 # Veriphy's own packs: the framework's, the cross-domain packs, whose methods serve any field, and the domain packs,
-# each field with its subfields, whose packages nest in the field's; others register under the `veriphy.packs` entry
+# each field with its subfields, whose packages nest in the field's. Others register under the `veriphy.packs` entry
 # point, naming their package
 CROSS_DOMAIN: tuple[str, ...] = ('ontology',)
 FIELDS: dict[str, tuple[str, ...]] = {
@@ -39,7 +39,7 @@ def pack_packages() -> dict[str, str]:
         >>> list(pack_packages())[:4]
         ['core', 'ontology', 'math', 'number-theory']
     """
-    # a pack's name may hold a dash, its package an underscore; a subfield's package is in its field's
+    # a pack's name may hold a dash, its package an underscore, and a subfield's package is in its field's
     packages: dict[str, str] = {'core': 'veriphy.packs.core'}
     packages |= {name: f"veriphy.packs.{name.replace('-', '_')}" for name in CROSS_DOMAIN}
     for field, subfields in FIELDS.items():

@@ -3,7 +3,7 @@ SCRIPT = {
     'serves': 'certify',
     'technique': "rational bounds on transcendental values from mathlib's decimal lemmas or truncated series",
     'goal': 'Real.exp c < b, b < Real.pi, Real.log c < b and the like, for explicit rationals c and b',
-    'description': "Sage's interval arithmetic picks the lemma or the truncation order; Lean checks the rational remainder.",
+    'description': "Sage's interval arithmetic picks the lemma or the truncation order. Lean checks the rational remainder.",
     'inputs': {},
 }
 

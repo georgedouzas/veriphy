@@ -31,5 +31,5 @@ check-median-survival trial.csv: differs from the claim
 ```
 
 The data has a row per subject: the time to the event or to censoring, and whether the event happened. The hazard
-ratio is the first covariate's; the record keeps its 95% interval and the subjects and events counted. A median that
+ratio is the first covariate's, and the record keeps its 95% interval and the subjects and events counted. A median that
 is not reached, because fewer than half had the event, fails rather than being guessed.

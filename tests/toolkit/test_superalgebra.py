@@ -43,7 +43,7 @@ OSP_PARITIES = [parity_of(m, 1) for m in OSP]
 
 
 def test_parities_and_supertrace() -> None:
-    """Read parities from the block structure; refuse a mixed supermatrix; take supertraces."""
+    """Read parities from the block structure, refuse a mixed supermatrix and take supertraces."""
     assert OSP_PARITIES == [0, 0, 0, 1, 1]
     with pytest.raises(CertificateError, match='homogeneous'):
         parity_of(E + QP, 1)
@@ -61,7 +61,7 @@ def test_osp12_brackets_and_casimir() -> None:
 
 
 def test_sl11_and_wrong_parity() -> None:
-    """`sl(1|1)`: the odd generators anticommute to the central element; a bracket of the wrong parity is refused."""
+    """`sl(1|1)`: the odd generators anticommute to the central element. A bracket of the wrong parity is refused."""
     z, p, m = identity_matrix(QQ, 2), _unit(0, 1, 2), _unit(1, 0, 2)
     assert super_structure_constants([z, p, m], [0, 1, 1])[1][2] == [1, 0, 0]
     # in gl(1|1), the even N = E₀₀ labelled odd: {N, P} = P is in the span but odd
@@ -70,7 +70,7 @@ def test_sl11_and_wrong_parity() -> None:
 
 
 def test_d21_alpha_is_a_family_and_other_coefficients_fail() -> None:
-    """D(2,1;α) satisfies super-Jacobi for symbolic α; coefficients off the plane k₁ + k₂ + k₃ = 0 do not."""
+    """D(2,1;α) satisfies super-Jacobi for symbolic α, but coefficients off the plane k₁ + k₂ + k₃ = 0 do not."""
     alpha = FractionField(QQ['a']).gen()
     table, parities = d21_alpha(alpha)
     assert len(table) == 17
@@ -87,7 +87,7 @@ def test_d21_alpha_is_a_family_and_other_coefficients_fail() -> None:
 
 
 def test_g3_rescales_to_integers() -> None:
-    """G(3) is 31-dimensional; a rescaling of the basis makes its constants integers and keeps super-Jacobi."""
+    """G(3) is 31-dimensional, and a rescaling of the basis makes its constants integers and keeps super-Jacobi."""
     table, parities = g3()
     assert (len(table), sum(parities)) == (31, 14)
     rescaled, (mu, lam) = integral_rescaling(table, parities)

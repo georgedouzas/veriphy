@@ -6,7 +6,14 @@ Lets scripts write Lean proofs over the full symbolic structure Sage computes wi
 ## Requirements
 
 ### Requirement: Render symbolic expressions
-The toolkit SHALL render Sage symbolic-ring expressions, rational functions and matrices as Lean terms over the problem's atoms, through an explicit function table: `sqrt`, `exp`, `log`, `sin`, `cos`, `tan` → their `Real` versions (`Complex` for ℂ); `pi` → `Real.pi`, `I` → `Complex.I`; `abs` → `|·|`; matrices → `!![…]` literals; and every entry of the project's translation tables. An unmapped function SHALL be rejected with an error naming it and pointing at the project translation tables.
+The toolkit SHALL render Sage symbolic-ring expressions, rational functions and matrices as Lean terms over the problem's atoms, through an explicit function table:
+- `sqrt`, `exp`, `log`, `sin`, `cos`, `tan` → their `Real` versions (`Complex` for ℂ),
+- `pi` → `Real.pi`, `I` → `Complex.I`,
+- `abs` → `|·|`,
+- matrices → `!![…]` literals,
+- every entry of the project's translation tables.
+
+An unmapped function SHALL be rejected with an error naming it and pointing at the project translation tables.
 
 #### Scenario: Absolute value of a real
 - **WHEN** a script renders `abs(x0 - 1)` with `x0` a real atom
@@ -55,8 +62,8 @@ The toolkit SHALL build rewrite and `calc` steps justified by named mathlib lemm
 
 ### Requirement: Type-aware rendering
 Rendering SHALL produce text that elaborates at the intended type:
-- the outermost term is ascribed to the expected type, which is the problem's carrier unless the script names another;
-- a sub-expression marked as computed in ℕ or ℤ (remainder, integer division, factorial, choose, gcd, ℕ subtraction) is rendered at that type and cast to the enclosing type;
+- the outermost term is ascribed to the expected type, which is the problem's carrier unless the script names another,
+- a sub-expression marked as computed in ℕ or ℤ (remainder, integer division, factorial, choose, gcd, ℕ subtraction) is rendered at that type and cast to the enclosing type,
 - `Int.floor` and `Int.ceil` results are cast back where the enclosing type is a field.
 
 #### Scenario: Natural remainder in a real goal

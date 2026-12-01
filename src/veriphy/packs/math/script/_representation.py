@@ -7,7 +7,7 @@ a representation), projector identities, intertwining relations and changes of b
 are never offered as proofs.
 
 The orthonormal bases physics uses differ from the Chevalley ones by a diagonal rescaling with square roots
-(`|j, m⟩ ∝ f^(j-m) v`); intertwining and projector identities are invariant under it.
+(`|j, m⟩ ∝ f^(j-m) v`), and intertwining and projector identities are invariant under it.
 """
 
 import itertools
@@ -245,13 +245,13 @@ def representation_relations(
 ) -> Lean:
     """Return facts `⁅ρ(eᵢ), ρ(eⱼ)⁆ = Σ cᵢⱼₖ • ρ(eₖ)`: the matrices satisfy the algebra's bracket relations.
 
-    Sage checks each relation first; the kernel checks it again (`VeriphyCheck.bracket_eq_of_check`).
+    Sage checks each relation first, and the kernel checks it again (`VeriphyCheck.bracket_eq_of_check`).
 
     Args:
         rho: The representation's matrices, on the algebra's basis.
         table: The algebra's structure constants on that basis.
-        names: Lean names for the matrices; literals when `None`.
-        pairs: The pairs to state; every `i < j` when `None`.
+        names: Lean names for the matrices, or literals when `None`.
+        pairs: The pairs to state, or every `i < j` when `None`.
 
     Returns:
         The facts, `hr_i_j`.
@@ -330,7 +330,7 @@ def intertwining_facts(t: Matrix, rho: Rep, sigma: Rep, name: str | None = None)
         t: The intertwiner (square).
         rho: The source representation.
         sigma: The target representation.
-        name: A Lean name for `T`; its literal when `None`.
+        name: A Lean name for `T`, or its literal when `None`.
 
     Returns:
         The facts `hi_k`, and `hinv` when `T` is invertible.
@@ -366,7 +366,7 @@ def naturality_proof(
     """Return a proof of `∀ g, T * ρ g = σ g * T`: naturality between two group representations as functors.
 
     A representation of `G` is a functor from its one-object category, and `T` is natural when every square
-    `T ρ(g) = σ(g) T` commutes. Sage checks the squares for the generators; the kernel checks each again
+    `T ρ(g) = σ(g) T` commutes. Sage checks the squares for the generators, and the kernel checks each again
     (`decide +kernel`, unfolding `ρ` and `σ` at the generator), and `VeriphyCheck.intertwines_of_closure` extends them
     to the whole group from the goal's closure fact. `VeriphyCheck.repHom` (or `repIso`, given `natural_iso_facts`)
     packages the result as a morphism of `Rep`.
@@ -417,7 +417,7 @@ def natural_iso_facts(t: Matrix, name: str | None = None) -> Lean:
 
     Args:
         t: The transformation (square, invertible, rational).
-        name: A Lean name for `T`; its literal when `None`.
+        name: A Lean name for `T`, or its literal when `None`.
 
     Returns:
         The facts `hTU` and `hUT`.

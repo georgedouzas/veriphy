@@ -3,7 +3,7 @@ SCRIPT = {
     'serves': 'certify',
     'technique': 'calc derivation (each step checked on its own)',
     'goal': 'lhs = rhs (or ≤ / <) reached through intermediate expressions Sage computes',
-    'description': 'Chain intermediate forms from Sage; each calc step closes by its own tactic, so a failure names the step.',
+    'description': 'Chain intermediate forms from Sage. Each calc step closes by its own tactic, so a failure names the step.',
     'inputs': {},
 }
 

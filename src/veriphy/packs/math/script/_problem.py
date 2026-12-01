@@ -55,7 +55,7 @@ PROJECT_NAMESPACE = 'project'
 
 
 def _integer_gcd(_self: object, a: Expression, b: Expression) -> Expression | None:
-    """Evaluate `gcd` on integer numerals only; Sage's own `gcd` treats a symbol as a polynomial and returns 1."""
+    """Evaluate `gcd` on integer numerals only. Sage's own `gcd` treats a symbol as a polynomial and returns 1."""
     if SR(a).is_integer() and SR(b).is_integer():
         return SR(Integer(a).gcd(Integer(b)))
     return None

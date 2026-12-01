@@ -9,7 +9,7 @@ from veriphy.core import RecordError, canonical_json, content_digest, project_di
 
 KINDS = ('agent', 'evidence', 'check', 'derived')
 LEVELLED_KINDS = frozenset({'check', 'derived'})
-# a status that describes the machine rather than the inputs; such a record is kept but never replayed
+# a status that describes the machine rather than the inputs. Such a record is kept but never replayed
 NOT_FINAL = frozenset({'unchecked', 'failed'})
 RUNS_DIR = 'runs'
 
@@ -21,7 +21,7 @@ def config_digest(root: Path) -> str:
         root: The workspace root.
 
     Returns:
-        The digest; a comment or a reordering in `veriphy.yaml` leaves it unchanged.
+        The digest. A comment or a reordering in `veriphy.yaml` leaves it unchanged.
     """
     return resolve(root).digest()
 
@@ -219,7 +219,7 @@ class RecordStore:
             with path.open('x') as stream:
                 stream.write(json.dumps(record.to_json(), indent=2, sort_keys=True, ensure_ascii=False) + '\n')
         except FileExistsError as exc:
-            message = f'{path} exists; a record is never overwritten'
+            message = f'{path} exists, and a record is never overwritten'
             raise RecordError(message) from exc
         return path
 

@@ -17,14 +17,24 @@ Each hypothesis and goal SHALL carry a Sage symbolic-ring expression whenever it
 - **THEN** the script sees `exp(x0)*exp(x1) - exp(x0 + x1)` with relation `eq`, where `x0` and `x1` are the atoms `a` and `b`, not `Real.exp a` and `Real.exp b`
 
 ### Requirement: Translation coverage
-The translation SHALL cover the field operations, powers with numeral or symbolic exponents, `|·|` and `%`; `Real` and `Complex` `sqrt`, `exp`, `log`, `sin`, `cos` and `tan`, and the constants `π`, `e` and `Complex.I`; `Real.rpow`, the hyperbolic and inverse trigonometric functions, and `Real.logb`; numerals and casts between ℕ, ℤ, ℚ, ℝ and ℂ; factorials, binomials, `gcd`, `floor` and `ceil`, and division and remainder on ℕ and ℤ; and every entry of the project's translation tables.
+The translation SHALL cover:
+- the field operations, powers with numeral or symbolic exponents, `|·|` and `%`,
+- `Real` and `Complex` `sqrt`, `exp`, `log`, `sin`, `cos` and `tan`, and the constants `π`, `e` and `Complex.I`,
+- `Real.rpow`, the hyperbolic and inverse trigonometric functions, and `Real.logb`,
+- numerals and casts between ℕ, ℤ, ℚ, ℝ and ℂ,
+- factorials, binomials, `gcd`, `floor` and `ceil`, and division and remainder on ℕ and ℤ,
+- every entry of the project's translation tables.
 
 #### Scenario: Integer functions
 - **WHEN** the goal contains `Nat.choose n 2 * Nat.factorial 2`
 - **THEN** the script sees `binomial(n, 2)*factorial(2)` over the atom `n` of type ℕ
 
 ### Requirement: Translation of sums, derivatives, matrices and polynomials
-The translation SHALL cover sums and products over `Finset.range`, `Finset.Icc` and `Finset.Ico`, with numeral or symbolic bounds, nested to any depth; `deriv` of a lambda whose body is covered, at a covered point; matrix literals with `det`, `trace`, `transpose` and inverse; and `Polynomial` `X`, `C`, `eval`, `coeff` and `degree`.
+The translation SHALL cover:
+- sums and products over `Finset.range`, `Finset.Icc` and `Finset.Ico`, with numeral or symbolic bounds, nested to any depth,
+- `deriv` of a lambda whose body is covered, at a covered point,
+- matrix literals with `det`, `trace`, `transpose` and inverse,
+- `Polynomial` `X`, `C`, `eval`, `coeff` and `degree`.
 
 #### Scenario: Matrix read from the goal
 - **WHEN** the goal compares `!![0, 1; 1, 0] * !![1, 0; 0, -1]` with another matrix expression
@@ -61,7 +71,15 @@ Extraction SHALL list the conditions each symbolic form needs to be meaningful i
 - **THEN** the condition `0 < x` is listed as undischarged, so the script can decide to prove it or to report it
 
 ### Requirement: Conditions of each function
-The conditions SHALL be: every non-numeral denominator nonzero; every `sqrt` argument nonnegative and every `log` argument positive; every `rpow` base positive (nonnegative when the exponent is a positive numeral); `0 < b`, `b ≠ 1` and `0 < x` for `Real.logb b x`; `arcsin` and `arccos` arguments within `[-1, 1]`; a positive divisor for integer division and remainder; `b ≤ a` for ℕ subtraction `a - b`; and the conditions of each project entry.
+The conditions SHALL be:
+- every non-numeral denominator nonzero,
+- every `sqrt` argument nonnegative and every `log` argument positive,
+- every `rpow` base positive (nonnegative when the exponent is a positive numeral),
+- `0 < b`, `b ≠ 1` and `0 < x` for `Real.logb b x`,
+- `arcsin` and `arccos` arguments within `[-1, 1]`,
+- a positive divisor for integer division and remainder,
+- `b ≤ a` for ℕ subtraction `a - b`,
+- the conditions of each project entry.
 
 #### Scenario: Two-term condition
 - **WHEN** the goal contains `n - k` over ℕ and the context has `hk : k ≤ n`
@@ -76,8 +94,8 @@ For every construct in the coverage list, translating a Lean term to Sage and re
 
 ### Requirement: Semantic gaps stay opaque
 Where Lean's definition and Sage's disagree and no condition bridges them, the translation SHALL leave the term opaque instead of translating it. These cases are:
-- ℕ subtraction with no `b ≤ a` derivable from a hypothesis;
-- integer division or remainder by a divisor that is not a positive numeral and has no positivity hypothesis;
+- ℕ subtraction with no `b ≤ a` derivable from a hypothesis,
+- integer division or remainder by a divisor that is not a positive numeral and has no positivity hypothesis,
 - a `deriv` whose body is outside the coverage list.
 
 The opaque term SHALL become an atom with its Lean text, as any untranslated subterm does.

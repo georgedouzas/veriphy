@@ -50,7 +50,7 @@ def factorization(inputs: dict[str, object]) -> dict[str, object]:
 def class_number(inputs: dict[str, object]) -> dict[str, object]:
     """Compute the class number of the number field a polynomial defines, certified, and compare the claim with it.
 
-    `bnfinit` assumes the generalized Riemann hypothesis; `bnfcertify` then removes the assumption, so an accepted
+    `bnfinit` assumes the generalized Riemann hypothesis, but `bnfcertify` then removes the assumption, so an accepted
     claim holds unconditionally.
 
     Args:

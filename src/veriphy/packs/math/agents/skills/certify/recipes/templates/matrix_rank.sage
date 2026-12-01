@@ -3,7 +3,7 @@ SCRIPT = {
     'serves': 'certify',
     'technique': 'rank bounds from a non-singular minor (below) and a factorisation A = B * C (above)',
     'goal': 'Matrix.rank A = r, r ≤ Matrix.rank A or Matrix.rank A ≤ r, for an explicit matrix A over a field',
-    'description': "Sage computes the rank, a minor and a rank factorisation; Lean checks the minor's determinant and the product.",
+    'description': "Sage computes the rank, a minor and a rank factorisation. Lean checks the minor's determinant and the product.",
     'inputs': {},
 }
 

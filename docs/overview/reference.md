@@ -26,14 +26,14 @@ A shipped pack holds its top-level keys in this order, each only when it uses it
 ```yaml
 version: 1
 name: <pack>
-description: <one line>   # what the pack checks, and with which library; `veriphy pack list` shows it
+description: <one line>   # what the pack checks, and with which library, shown by `veriphy pack list`
 kind: domain | cross-domain   # a field or subfield, or a method any field can use
 install: {extra: <extra>, modules: [<module>, …]}   # a workspace can select the pack only when the modules import
 requires: [<pack>, …]     # besides the pack it is nested in, which it always builds on
 ```
 
-When a module `install` names is missing, every command says `the pack '<pack>' needs <module>: pip install
-'veriphy[<extra>]'`.
+When a module `install` names is missing, every command says `Install the <pack> pack with pip install
+'veriphy[<extra>]'.`
 
 ### `levels`
 
@@ -132,7 +132,7 @@ has a workflow named `check-<pack>`, which starts with the agent step that recor
 
 | Path | Holds |
 |---|---|
-| `veriphy.yaml` | the workspace's packs and changes to them; it marks the workspace's root |
+| `veriphy.yaml` | the workspace's packs and changes to them, and it marks the workspace's root |
 | `.veriphy/runs/` | the records, out of git |
 | `.veriphy/graph/sources/` | the claim graph's sources, one file per source and provenance |
 | `.veriphy/graph/runs/` | the reasoning runs and their certificates |

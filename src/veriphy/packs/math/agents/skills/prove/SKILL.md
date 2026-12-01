@@ -5,7 +5,7 @@ description: Produce a machine-verified Lean proof of a physics or math statemen
 
 # Prove a statement in Lean
 
-Agent-agnostic instructions (the spec-kit pattern: logic lives here; per-agent
+Agent-agnostic instructions (the spec-kit pattern: logic lives here, and per-agent
 adapters in `.claude/skills/`, `.cursor/commands/`, etc. just point at this file).
 
 Veriphy is a tool, not a campaign: the **caller supplies the target** — a Lean
@@ -35,7 +35,7 @@ walk the user through the README's install section instead of proceeding.
 - The Lean workspace requires Veriphy and builds (`lake build`).
 - If the statement refers to another library's definitions, the caller has
   provided that library (checked out and building), and a workspace exists
-  whose lakefile requires both it and Veriphy. Create one if needed; it is
+  whose lakefile requires both it and Veriphy. Create one if needed. It is
   disposable.
 - Sage answers: `veriphy layers primitive run sage.ping --input empty.json`, with `{}` in
   `empty.json` (if it fails: `pip install 'veriphy[math]'`).
@@ -48,7 +48,7 @@ walk the user through the README's install section instead of proceeding.
    `veriphy layers claims slice <source> <label>` and state it under
    the conventions and Lean definitions the slice names. Then run BOTH lie
    detectors:
-   - *Round-trip*: informalize your formal statement back to English; compare
+   - *Round-trip*: informalize your formal statement back to English. Compare
      with the original. Any semantic drift → redo.
    - *Meaning check*: state the claim in a file (as a `theorem … := sorry`, or
      a `def c : Prop := …`) and run
@@ -58,7 +58,7 @@ walk the user through the README's install section instead of proceeding.
      records the outcome under `.veriphy/runs/meaning/`. The file must
      elaborate, so fix its errors first as in step 2:
      - `agrees`: go on. It is evidence, not a level. A note naming a domain
-       condition (`x ≠ 0`) means Lean's junk values there went untested; make
+       condition (`x ≠ 0`) means Lean's junk values there went untested. Make
        sure the claim does not rely on them.
      - `counterexample` (exit status 1): your formalization, or the original
        claim, is wrong at the values it names. Fix the formalization and run
@@ -83,7 +83,7 @@ walk the user through the README's install section instead of proceeding.
       ready-made certificates. You create each one from the recipes, reusing
       what the project already has:
       - first `veriphy pack math certificates list` in the project, and
-        adapt a saved script whose `goal` matches;
+        adapt a saved script whose `goal` matches,
       - otherwise pick a recipe from the index below, copy its template into
         the project's `.veriphy/certificates/`, adapt it, and run it.
 
@@ -106,11 +106,11 @@ walk the user through the README's install section instead of proceeding.
       | ODE in `deriv x`, `x` given by `hx : x = fun s => …` or asked for by `∃ x` | `ode_solution` |
       | bracket relations, Casimirs, Cartan-matrix facts of explicit matrices | `lie_structure` |
       | representations, decompositions, branching, Clebsch-Gordan | `representation` |
-      | `False` from nonlinear polynomial hypotheses; `p = 0` from `pᵏ` in the ideal | `infeasibility` |
+      | `False` from nonlinear polynomial hypotheses, or `p = 0` from `pᵏ` in the ideal | `infeasibility` |
       | `Nat.Prime p` for a large explicit `p` | `primality` |
       | Smith or Jordan form, diagonalization of an explicit matrix | `matrix_normal_form` |
       | `NormedSpace.exp` of an explicit matrix (nilpotent, diagonalizable) | `matrix_exponential` |
-      | commutators of explicit or differential operators; gamma-matrix identities | `operator_identity` |
+      | commutators of explicit or differential operators, or gamma-matrix identities | `operator_identity` |
       | Christoffel symbols, Killing vectors, exact forms, contractions in coordinates | `coordinate_geometry` |
       | hypergeometric sums (binomials, factorials): WZ pairs, Gosper | `wz_certificate` |
       | closed forms of linear recurrences | `recurrence` |
@@ -148,10 +148,10 @@ walk the user through the README's install section instead of proceeding.
       representation matrices, testing a decomposition scheme on random
       samples, generating Lean-ready tables — send a whole derivation script
       through `run_script` and read back its structured `results`. All of it
-      is UNTRUSTED guidance: never transcribe it into the proof; re-prove in
+      is UNTRUSTED guidance: never transcribe it into the proof. Re-prove in
       Lean whatever you take from it.
    e. recursion: if a sub-lemma is missing, prove it first (lemmas only —
-      never invent definitions; flag those to the caller).
+      never invent definitions, but flag those to the caller).
    Budget: stop after ~30 min wall clock or 3 decomposition attempts.
 
 4. **Verify.** `lake build` from clean. Zero `sorry`. The final proof must not
@@ -159,13 +159,13 @@ walk the user through the README's install section instead of proceeding.
 
 5. **Report to the caller** — one of:
    - `proved`: the verified Lean proof (file/diff), noting which recipes and
-     saved scripts were used, if any;
+     saved scripts were used, if any.
    - `blocked-library-gap`: the statement needs theory that doesn't exist yet
-     (name precisely what);
+     (name precisely what).
    - `blocked-missing-building-block`: the proof needs a Sage computation or
      a Lean emitter that the toolkit lacks, so no `veriphy certify` script can build
      it. Name the missing primitive or emitter, and the certificate it would
-     produce;
+     produce.
    - `statement-suspect`: the meaning check found a counterexample (give it,
      and the path of its record under `.veriphy/runs/meaning/`).
    - `tested`: no certificate is feasible (recipe selection failed, or the claim is
@@ -208,7 +208,7 @@ The steps run `sample` (`lean.serialize` and `sage.sample`), `lean.check` and `l
 
 - The user supplies the target and owns the outcome. Never open PRs, commit to
   target repos beyond what was asked, or keep score anywhere.
-- Never invent a *definition*; flag it to the user and stop.
+- Never invent a *definition*. Flag it to the user and stop.
 - When the claim is in the workspace's research claim graph, state it under the
   conventions its slice names (`veriphy layers claims slice <source> <label>`).
 - The final proof must contain no `sorry` and no live Sage call — only the

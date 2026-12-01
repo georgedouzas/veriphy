@@ -25,10 +25,10 @@ check-metric t x y z: accepted
   record: .veriphy/runs/check-metric/….json
 ```
 
-The metric is a SymPy matrix, `diag(...)` or a nested list, over the coordinates; every other name is a constant.
+The metric is a SymPy matrix, `diag(...)` or a nested list, over the coordinates. Every other name is a constant.
 The property is `vacuum` (the Ricci tensor vanishes), `flat` (the Riemann tensor vanishes) or `R = <expression>`.
 
 When SymPy cannot reduce a residual to zero, the check evaluates it at points: a value away from zero refuses the
 claim, with the point, and values that all vanish leave it `undecided`, which grants nothing. The level is of the
-`oracle` class, as a computer algebra system's answer is; a proof in Lean, with the [`math`](math.md) pack, is
+`oracle` class, as a computer algebra system's answer is. A proof in Lean, with the [`math`](math.md) pack, is
 stronger.

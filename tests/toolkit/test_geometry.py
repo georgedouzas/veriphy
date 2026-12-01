@@ -20,7 +20,7 @@ from veriphy.packs.math.script import (
 
 
 def test_sphere_christoffel_symbols() -> None:
-    """The 2-sphere has Γ^θ_φφ = -sin θ cos θ and Γ^φ_θφ = cot θ; Minkowski space has none."""
+    """The 2-sphere has Γ^θ_φφ = -sin θ cos θ and Γ^φ_θφ = cot θ, and Minkowski space has none."""
     x0, _ = coordinates(2)
     symbols = christoffel_symbols(matrix(SR, [[1, 0], [0, sin(x0) ** 2]]))
     assert symbols[(0, 1, 1)] == -cos(x0) * sin(x0)
@@ -29,7 +29,7 @@ def test_sphere_christoffel_symbols() -> None:
 
 
 def test_primitive_and_closedness() -> None:
-    """A closed form has a primitive; a form that is not closed is refused."""
+    """A closed form has a primitive, and a form that is not closed is refused."""
     x0, x1 = coordinates(2)
     f = primitive([x1, x0])
     assert f == x0 * x1
@@ -38,7 +38,7 @@ def test_primitive_and_closedness() -> None:
 
 
 def test_degenerate_metric_and_invariant() -> None:
-    """A degenerate metric is refused; the field invariant of a pure electric field is -2E²."""
+    """A degenerate metric is refused, and the field invariant of a pure electric field is -2E²."""
     x0, _ = coordinates(2)
     with pytest.raises(CertificateError, match='degenerate'):
         christoffel_proof(matrix(SR, [[x0, x0], [x0, x0]]), metric='g')

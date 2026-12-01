@@ -80,7 +80,7 @@ place first:
 $ mkdir -p .veriphy/graph/sources && mv chapter3.agent.ttl .veriphy/graph/sources/
 $ veriphy layers step check-concepts thesaurus.ttl
 check-concepts thesaurus.ttl: conforms
-  concepts: education is "educational attainment"; social-trust is "social trust"
+  concepts: education is "educational attainment", social-trust is "social trust"
   record: .veriphy/runs/check-concepts/….json
 ```
 

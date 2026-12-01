@@ -126,10 +126,10 @@ on conventions that exclude each other.
 
 For each claim, report:
 
-- the claim and where the source states it;
+- the claim and where the source states it,
 - each step's result in its own words (`agrees`, `differs`, `accepted`, `refused`), with what it found and what the
-  claim says;
-- the level with its trust class, as `claims list` prints it;
+  claim says,
+- the level with its trust class, as `claims list` prints it,
 - the records' paths, from the steps' output.
 
 ## Rules

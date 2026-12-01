@@ -1,6 +1,6 @@
 """Lie algebras of explicit matrices: structure constants, invariant forms and Casimirs, with Lean proofs.
 
-Sage computes; Lean checks. Every result reaches Lean as a finite identity between explicit matrices (a bracket
+Sage computes, Lean checks. Every result reaches Lean as a finite identity between explicit matrices (a bracket
 relation, a commutation) or as a structure-constant table that `VeriphyCheck`'s kernel checkers verify.
 """
 
@@ -122,7 +122,7 @@ def casimir(basis: Sequence[Matrix], form: Matrix | None = None) -> Matrix:
 
     Args:
         basis: The representation matrices, a basis of the Lie algebra.
-        form: The invariant form's matrix in that basis; the Killing form when `None`.
+        form: The invariant form's matrix in that basis, or the Killing form when `None`.
 
     Returns:
         The Casimir matrix.
@@ -138,7 +138,7 @@ def casimir(basis: Sequence[Matrix], form: Matrix | None = None) -> Matrix:
     """
     b = killing_form(structure_constants(basis)) if form is None else form
     if b.det() == 0:
-        message = 'the invariant form is degenerate; pass a nondegenerate one (the algebra may not be semisimple)'
+        message = 'the invariant form is degenerate. Pass a nondegenerate one (the algebra may not be semisimple)'
         raise CertificateError(message)
     inverse = b.inverse()
     n = len(basis)
@@ -206,14 +206,14 @@ def bracket_relations(
     """Return `have` facts `⁅eᵢ, eⱼ⁆ = Σ cᵢⱼₖ • eₖ` for the basis, each proved in Lean.
 
     Over ℤ or ℚ the kernel checker `VeriphyCheck.bracket_eq_of_check` proves each relation from the matrices (which
-    it unfolds); otherwise the proof is entrywise. The coefficients must be rational.
+    it unfolds). Otherwise the proof is entrywise. The coefficients must be rational.
 
     Args:
         basis: The basis matrices.
         names: The Lean terms naming them, in the same order (definitions, or matrix literals).
         carrier: The Lean type of the entries.
         definitions: Whether the names are definitions an entrywise proof must unfold.
-        pairs: The pairs `(i, j)` to state; every pair `i < j` when `None`.
+        pairs: The pairs `(i, j)` to state, or every pair `i < j` when `None`.
         entrywise_limit: Prove entrywise up to this dimension even over ℤ or ℚ.
 
     Returns:
@@ -314,13 +314,13 @@ def jacobi_certificate(table: Table, name: str = 'hjacobi') -> Lean:
         True
     """
     if not all(c in QQ for plane in table for row in plane for c in row):
-        message = 'the structure constants are not rational; choose a basis with rational constants'
+        message = 'the structure constants are not rational. Choose a basis with rational constants'
         raise CertificateError(message)
     table_term = structure_constants_term(table)
     return tactic(f'have {name} := VeriphyCheck.jacobi_of_check (c := {table_term}) (by decide +kernel)')
 
 
-# mathlib's `CartanMatrix.B`, `C` and `F₄` are the transposes of Sage's; `A`, `D`, `E` and `G₂` agree
+# mathlib's `CartanMatrix.B`, `C` and `F₄` are the transposes of Sage's, and `A`, `D`, `E` and `G₂` agree
 TRANSPOSED_TYPES = ('B', 'C', 'F')
 
 
@@ -329,7 +329,7 @@ def _cartan_type(name: str) -> tuple[str, int]:
     digits = str(name).translate(str.maketrans('₀₁₂₃₄₅₆₇₈₉', '0123456789')).replace(' ', '')
     letter, rank = digits[:1].upper(), digits[1:]
     if letter not in 'ABCDEFG' or not rank.isdigit():
-        message = f"unknown Cartan type {name!r}; write a letter A to G and a rank, as 'E8' or 'F4'"
+        message = f"unknown Cartan type {name!r}. Write a letter A to G and a rank, as 'E8' or 'F4'"
         raise CertificateError(message)
     return letter, int(rank)
 
@@ -416,7 +416,7 @@ def rational_matrix_term(m: Matrix, carrier: str = 'ℚ') -> str:
 def det_certificate(m: Matrix) -> Lean:
     """Return a proof term of `A.det = d` for an integer matrix, by an LU factorization over ℚ the kernel checks.
 
-    The factorization is Sage's, without pivoting; Cartan matrices (and any matrix whose leading minors are
+    The factorization is Sage's, without pivoting. Cartan matrices (and any matrix whose leading minors are
     nonzero) have one. The goal's matrix may be a definition (`CartanMatrix.E 8`) or a literal: the kernel unfolds it.
 
     Args:
@@ -440,7 +440,7 @@ def det_certificate(m: Matrix) -> Lean:
         raise CertificateError(message)
     permutation, lower, upper = matrix(QQ, m).LU(pivot='nonzero')
     if permutation != 1:
-        message = 'the matrix needs pivoting (a leading minor vanishes); reorder its rows and columns first'
+        message = 'the matrix needs pivoting (a leading minor vanishes). Reorder its rows and columns first'
         raise CertificateError(message)
     checks = ' '.join(['(by decide +kernel)'] * 4)
     return Lean(

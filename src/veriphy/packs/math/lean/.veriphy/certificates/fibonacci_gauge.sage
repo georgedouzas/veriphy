@@ -3,7 +3,7 @@ SCRIPT = {
     'serves': 'certify',
     'technique': 'fusion rules, pentagon and hexagon equations over number fields, gauge transformations',
     'goal': 'FusionData.IsFusion or IsBraidedFusion of explicit data (RepData.toData E ζ), or FusionData.GaugeRelated',
-    'description': 'Sage builds and checks the data and finds gauges; the kernel checks the equations on coefficient lists.',
+    'description': 'Sage builds and checks the data and finds gauges. The kernel checks the equations on coefficient lists.',
     'inputs': {},
 }
 

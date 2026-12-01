@@ -17,7 +17,7 @@ from veriphy.packs.math.script import (
 
 
 def test_bounds_prefer_mathlib_lemmas_then_series() -> None:
-    """π and e use mathlib's decimals; exp(1/2) needs the series; false or unsupported bounds are refused."""
+    """π and e use mathlib's decimals, exp(1/2) needs the series, and false or unsupported bounds are refused."""
     assert 'Real.pi_gt_d6' in str(bound_proof('pi', 0, QQ(314159) / 100000, upper=False))
     assert 'Real.exp_bound' in str(bound_proof('exp', QQ(1) / 2, QQ(16488) / 10000))
     with pytest.raises(CertificateError, match='fails or is too tight'):
@@ -40,7 +40,7 @@ def test_isolated_roots_have_one_sign_change_and_no_critical_point() -> None:
 
 
 def test_eigenvalues_through_the_characteristic_polynomial() -> None:
-    """The discrete Laplacian's characteristic polynomial; a non-3×3 matrix is refused."""
+    """The discrete Laplacian's characteristic polynomial, and a non-3×3 matrix is refused."""
     m = matrix(QQ, [[2, -1, 0], [-1, 2, -1], [0, -1, 2]])
     assert characteristic_polynomial(m) == polygen(QQ, 'x') ** 3 - 6 * polygen(QQ, 'x') ** 2 + 10 * polygen(QQ, 'x') - 4
     with pytest.raises(CertificateError, match='3 by 3'):

@@ -22,7 +22,7 @@ Every pack directory, the framework's excepted:
 <pack>/pack.yaml          version, name, description, install, requires, levels, conventions, tools, primitives,
                           scopes, steps, workflows, commands
 <pack>/primitives/        the Python its primitives call
-<pack>/agents/<pack>.md   its playbook; agents/skills/<skill>/SKILL.md when it has a skill of its own
+<pack>/agents/<pack>.md   its playbook, agents/skills/<skill>/SKILL.md when it has a skill of its own
 ```
 
 The pack also has `docs/packs/<pack>.md` and `docs/examples/<pack>/`. `tests/packs/test_structure.py` checks all of
@@ -60,8 +60,8 @@ this, and checks that every pack has a `check-<pack>` workflow starting with `re
 `LayersGroup.get_command` wraps each layer's group in a `LayerGroup`. Its `list_commands` and `get_command` add the
 programs of the selected packs that name this layer:
 
-- a mounted program that is a group contributes its subcommands;
-- a mounted program that is a single command joins under its own name;
+- a mounted program that is a group contributes its subcommands,
+- a mounted program that is a single command joins under its own name,
 - the layer's own commands win a name clash, and `config check` reports the clash.
 
 The steps group keeps its own dynamic listing, and mounts add to it in the same way.
@@ -72,8 +72,8 @@ The steps group keeps its own dynamic listing, and mounts add to it in the same 
 - `[project.scripts] veriphy-sage = "veriphy.packs.math.primitives.sage.__main__:main"` adds the console script.
 - The `sage` tool runs `['{python}', '{env:VERIPHY_SAGE_SESSION|-m veriphy.packs.math.primitives.sage}']`.
   `VERIPHY_SAGE_CMD` is no longer read by the tool. It still works in the Lean bridge, which tries in order:
-  1. `VERIPHY_SAGE_CMD -python …`;
-  2. `veriphy-sage`;
+  1. `VERIPHY_SAGE_CMD -python …`,
+  2. `veriphy-sage`,
   3. `sage -python …`.
 - **CI and nox.** System Sage stays in CI, because the `tests` session runs in a venv over Sage's own Python. The
   session installs every extra except `math`, so passagemath never shadows the system Sage. `all` excludes `math` for
@@ -99,7 +99,7 @@ The plugin's `skills` list holds `packs/core/agents/skills`, plus every pack's `
 - **Input.** For each pack it reads the hand-written `docs/packs/<pack>.md`: the title, the introduction, and
   `## Examples` with its subsections.
 - **Output.** It writes the page with these sections inserted:
-  - `## Install`, after the introduction: the extra, the libraries, and the `veriphy.yaml` lines;
+  - `## Install`, after the introduction: the extra, the libraries, and the `veriphy.yaml` lines,
   - after the examples: `## Steps` (step, kind, what it does, level), `## Levels`, `## Conventions`, `## Workflows`
     and `## Agents` (the playbook, and the skills).
 - **The test.** `tests/docs` checks that every hand-written page has exactly a title, an introduction and
@@ -128,8 +128,8 @@ Every console session in it runs in the example study, whose `veriphy.yaml` sele
 
 `docs/overview/skills.md` covers:
 
-- installing the plugin;
-- the skills, with each one's pack and workflow;
+- installing the plugin,
+- the skills, with each one's pack and workflow,
 - what a skill does, step by step on the example study, with the commands the agent runs and their real output,
-  executed;
+  executed,
 - writing a playbook and a skill.

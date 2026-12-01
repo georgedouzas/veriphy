@@ -45,13 +45,13 @@ def test_multiplicities_are_refused() -> None:
 
 
 def test_fibonacci_and_ising_satisfy_the_equations() -> None:
-    """Fibonacci's F-symbols solve every pentagon; Ising's F- and R-symbols every pentagon and hexagon."""
+    """Fibonacci's F-symbols solve every pentagon, and Ising's F- and R-symbols every pentagon and hexagon."""
     assert pentagon_violations(fibonacci()) == 0
     assert (pentagon_violations(ising()), hexagon_violations(ising())) == (0, 0)
 
 
 def test_wrong_symbols_are_counted() -> None:
-    """Trivial F-symbols on the Fibonacci rules fail pentagons; flipping an Ising R-symbol fails hexagons."""
+    """Trivial F-symbols on the Fibonacci rules fail pentagons, and flipping an Ising R-symbol fails hexagons."""
     fib = fibonacci()
     assert pentagon_violations(Fusion(fib.labels, fib.dual, fib.rules, field='sqrt5')) > 0
     data = ising()
@@ -69,7 +69,7 @@ def test_coefficients_on_the_power_basis() -> None:
 
 
 def test_gauge_transformations_are_found() -> None:
-    """A gauge preserves the equations, and find_gauge recovers one relating the data; other data are not related."""
+    """A gauge preserves the equations, and find_gauge recovers one relating the data. Other data are not related."""
     fib = fibonacci()
     other = gauge_transform(fib, {(1, 1, 1): 2})
     assert pentagon_violations(other) == 0

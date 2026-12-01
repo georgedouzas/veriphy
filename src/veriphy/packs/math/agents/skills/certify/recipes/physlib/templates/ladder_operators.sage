@@ -3,7 +3,7 @@ SCRIPT = {
     'serves': 'certify',
     'technique': "commutators of Physlib's ladder operators, positions and momenta, by bilinearity and [x, p] = iℏ",
     'goal': '⁅A, B⁆ = c • ContinuousLinearMap.id ℂ 𝓢(Space d, ℂ), A and B combinations of Q.loweringCLM i, Q.raisingCLM i, 𝐱 i, 𝐩 i',
-    'description': "Sage computes the scalar c; Lean unfolds the ladder operators and applies Physlib's commutation lemmas.",
+    'description': "Sage computes the scalar c. Lean unfolds the ladder operators and applies Physlib's commutation lemmas.",
     'inputs': {},
 }
 

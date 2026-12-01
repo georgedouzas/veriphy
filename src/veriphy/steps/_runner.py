@@ -8,7 +8,7 @@ from veriphy.core import StepError
 from veriphy.steps._records import LEVELLED_KINDS, Record, RecordStore, config_digest, input_digest
 
 Params = Mapping[str, object]
-# statuses that mean the tool refused, found a counterexample or did not run; anything else not listed accepts
+# statuses that mean the tool refused, found a counterexample or did not run. Anything else not listed accepts
 REFUSING = frozenset(
     {'refused', 'rejected', 'violations', 'counterexample', 'failed', 'mismatch', 'differs', 'fragile'},
 )
@@ -150,7 +150,7 @@ def run_step(step: Step, root: Path, params: Params | None = None, *, rerun: boo
 
     Returns:
         The record and how it was obtained. A rerun with the same result writes nothing and returns the earlier
-        record; a different result is written beside it.
+        record, and a different result is written beside it.
 
     Raises:
         StepError: If a step of kind `agent` or `evidence` returns a level.

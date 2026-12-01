@@ -27,7 +27,7 @@ steps:
     help: "recompute a scale's Cronbach's alpha from its items, and compare it with the reported value"
     inputs:
       data: {scope: file, path: true, help: the survey data, as CSV}
-      items: {many: true, flag: --item, help: "a column of the scale; repeat for each"}
+      items: {many: true, flag: --item, help: "a column of the scale. Repeat for each"}
       claimed: {type: number, optional: true, record: true, help: the alpha the study reports}
       claim: {optional: true, record: true, help: the claim the scale belongs to}
 

@@ -14,8 +14,8 @@ The toolkit SHALL build, from a Cartan type or a matrix Lie algebra and a highes
 
 ### Requirement: Decompositions certified by intertwiners
 A tensor product decomposition or branching rule claimed by Sage SHALL be certified by explicit matrices:
-- an invertible change of basis, with its inverse;
-- block-diagonal forms of the representation matrices;
+- an invertible change of basis, with its inverse,
+- block-diagonal forms of the representation matrices,
 - or projectors onto the claimed summands, with their idempotence, orthogonality, completeness and commutation with the algebra.
 
 Dimension or character counts alone SHALL NOT be offered as proofs.
@@ -37,9 +37,9 @@ The toolkit SHALL compute Clebsch–Gordan coefficients (exact, with square root
 
 ### Requirement: Lie superalgebras
 The toolkit SHALL handle ℤ/2-graded matrix Lie superalgebras (including the families `sl(m|n)`, `osp(m|2n)`, `D(2,1;α)`, `G(3)` and `F(4)`) through explicit supermatrices. It SHALL provide:
-- the graded bracket;
-- the super-Jacobi identity;
-- the supertrace;
+- the graded bracket,
+- the super-Jacobi identity,
+- the supertrace,
 - the invariant bilinear form and Casimir.
 
 Each is proved as an explicit identity, with the reflective checkers above the size threshold.

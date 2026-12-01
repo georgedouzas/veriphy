@@ -3,13 +3,13 @@ SCRIPT = {
     'serves': 'test',
     'technique': 'test a claim no recipe certifies, at instances the kernel checks by computation (or Sage evaluates)',
     'goal': '#veriphy test c "<copy>.sage", for a theorem or a definition of type Prop with universal binders',
-    'description': 'the script picks seeded instances with edge cases; Lean checks each one, independently of the claim.',
+    'description': 'the script picks seeded instances with edge cases. Lean checks each one, independently of the claim.',
     'inputs': {},
 }
 
 SEED = 0  # EDIT: the sampler's seed, kept in the test record
 PROOF = None  # EDIT: the tactic block proving the claim at one instance by computation, as 'simp [Matrix.trace]'
-CASES = None  # EDIT: the instances as ([values as Lean text], edge?) pairs; None for default_cases(universal, …)
+CASES = None  # EDIT: the instances as ([values as Lean text], edge?) pairs, or None for default_cases(universal, …)
 
 
 def run(goal, inputs):

@@ -9,13 +9,13 @@ TBD - created by archiving change readable-docs. Update Purpose after archive.
 
 The documentation SHALL follow this order, with each page in plain words for a reader new to Veriphy:
 
-- a home page that says in a few sentences what Veriphy does, shows one check, and links onward;
-- an installation page;
-- a getting-started tour;
-- a tutorial that uses every command on one example;
-- a user guide in numbered chapters;
-- a command reference generated from the CLI;
-- a configuration reference;
+- a home page that says in a few sentences what Veriphy does, shows one check, and links onward,
+- an installation page,
+- a getting-started tour,
+- a tutorial that uses every command on one example,
+- a user guide in numbered chapters,
+- a command reference generated from the CLI,
+- a configuration reference,
 - the pack pages.
 
 A term SHALL be explained where it first appears.

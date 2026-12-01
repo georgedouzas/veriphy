@@ -225,7 +225,7 @@ def _find_pack(name: str, root: Path, packages: Mapping[str, str]) -> Pack:
         parent = str(directory.parent) if (directory.parent / PACK_FILE).is_file() else None
         return Pack(str(declared.get('name', directory.name)), directory, None, declared, parent)
     if name not in packages:
-        message = f"no pack is named '{name}': the installed packs are {', '.join(packages)}"
+        message = f"There is no pack named '{name}'."
         raise PackError(message)
     declared = read_pack(packages[name])
     validate(declared, f'{name}/{PACK_FILE}')
@@ -310,8 +310,10 @@ def check_install(pack: Pack) -> None:
         return
     install = pack.declared.get('install')
     extra = install.get('extra') if isinstance(install, dict) else None
-    how = f": pip install 'veriphy[{extra}]'" if extra else ''
-    message = f"the pack '{pack.name}' needs {', '.join(missing)}{how}"
+    if extra:
+        message = f"Install the {pack.name} pack with pip install 'veriphy[{extra}]'."
+    else:
+        message = f"The {pack.name} pack needs {', '.join(missing)}, which are not installed."
     raise PackError(message)
 
 

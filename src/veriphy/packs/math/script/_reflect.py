@@ -53,7 +53,7 @@ def matrix_goal_proof(kind: str, size: int, carrier: str, entrywise_limit: int =
         fin_cases i <;> fin_cases j <;> norm_num
     """
     if kind not in KINDS:
-        message = f'unknown matrix goal kind {kind!r}; use one of {list(KINDS)}'
+        message = f'unknown matrix goal kind {kind!r}. Use one of {list(KINDS)}'
         raise CertificateError(message)
     if size <= entrywise_limit or carrier not in DECIDABLE_CARRIERS:
         return tactic(ENTRYWISE)
@@ -75,7 +75,7 @@ def _packed(m: Matrix, width: int, offset: int) -> str:
 def packed_product_certificate(a: Matrix, b: Matrix, c: Matrix) -> Lean:
     """Return a proof term of `A * B = C` for large integer matrices, with their rows packed in the certificate.
 
-    The goal's matrices should be definitions (or literals) equal by unfolding to the packed ones; the kernel checks
+    The goal's matrices should be definitions (or literals) equal by unfolding to the packed ones. The kernel checks
     the product on lists, at `n³` integer operations.
 
     Args:
@@ -99,7 +99,7 @@ def packed_product_certificate(a: Matrix, b: Matrix, c: Matrix) -> Lean:
     """
     n = a.nrows()
     if any(m.nrows() != n or m.ncols() != n for m in (a, b, c)) or any(m.base_ring() != ZZ for m in (a, b, c)):
-        message = 'packed certificates take square integer matrices of one size; scale rational ones to integers'
+        message = 'packed certificates take square integer matrices of one size. Scale rational ones to integers'
         raise CertificateError(message)
     if a * b != c:
         message = 'the claimed product is wrong: Sage computes a different A * B'

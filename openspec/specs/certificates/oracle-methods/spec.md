@@ -50,7 +50,7 @@ The shared exact LP helper SHALL solve over the rationals and return either an e
 - **THEN** the helper reports infeasible, and the calling method turns that into its own error message
 
 ### Requirement: Method behavior is preserved
-The Sage methods SHALL be `ping`, `run`, `run_script`, `symbolic_check`, `matrix_check` and `solve`. The certificate-search methods of the removed tactics (`factor`, `sos`, `roots`, `lincomb`, `farkas`, `exists`, `sum`) SHALL be removed, their algorithms living on as toolkit primitives. Remaining methods keep their parameters and result shapes; results MAY gain fields, and existing fields SHALL NOT be renamed, removed or change type.
+The Sage methods SHALL be `ping`, `run`, `run_script`, `symbolic_check`, `matrix_check` and `solve`. The certificate-search methods of the removed tactics (`factor`, `sos`, `roots`, `lincomb`, `farkas`, `exists`, `sum`) SHALL be removed, their algorithms living on as toolkit primitives. Remaining methods keep their parameters and result shapes. Results MAY gain fields, and existing fields SHALL NOT be renamed, removed or change type.
 
 #### Scenario: Ping after the restructure
 - **WHEN** a client sends `{"jsonrpc":"2.0","id":1,"method":"ping"}`

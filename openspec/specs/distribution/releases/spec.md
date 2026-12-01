@@ -28,8 +28,8 @@ Lean package (`lakefile.toml`, `lake-manifest.json`, `lean-toolchain` and its so
 
 ### Requirement: Release gated by CI
 Publishing (PyPI upload and the GitHub release) SHALL run only after every CI job passes on the tagged commit:
-- the Sage-free Lean build, including the Sage-free kit tests;
-- the Python checks;
+- the Sage-free Lean build, including the Sage-free kit tests,
+- the Python checks,
 - the Sage integration job, which runs the Sage session unit tests and the full tactic suite with replay enabled against the package installed from the built wheel.
 
 #### Scenario: Failing integration blocks the release

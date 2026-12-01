@@ -53,13 +53,13 @@ def gamma_matrices(representation: str = 'dirac', signature: str = 'mostly_minus
     elif representation == 'weyl':
         gammas = [_block(zero, one, one, zero)] + [_block(zero, s, -s, zero) for s in PAULI]
     else:
-        message = f"unknown representation {representation!r}; use 'dirac' or 'weyl'"
+        message = f"unknown representation {representation!r}. Use 'dirac' or 'weyl'"
         raise CertificateError(message)
     eta = matrix(FIELD, 4, 4, lambda i, j: (1 if i == 0 else -1) if i == j else 0)
     if signature == 'mostly_plus':
         gammas, eta = [I * g for g in gammas], -eta
     elif signature != 'mostly_minus':
-        message = f"unknown signature {signature!r}; use 'mostly_minus' or 'mostly_plus'"
+        message = f"unknown signature {signature!r}. Use 'mostly_minus' or 'mostly_plus'"
         raise CertificateError(message)
     return gammas, eta
 
@@ -192,7 +192,7 @@ def clifford_facts(gammas: Sequence[Matrix], eta: Matrix) -> Lean:
 def fierz_basis(gammas: Sequence[Matrix], eta: Matrix) -> tuple[list[Matrix], list[int]]:
     """Return the 16 matrices `1, γ^μ, γ^μ γ^ν (μ < ν), γ^μ γ⁵, γ⁵` and their classes `S, V, T, A, P` (0 … 4).
 
-    `σ^{μν} = (i/2)[γ^μ, γ^ν] = i γ^μ γ^ν` for `μ ≠ ν`; the factor `i` is dropped, which rescales the tensor class.
+    `σ^{μν} = (i/2)[γ^μ, γ^ν] = i γ^μ γ^ν` for `μ ≠ ν`. The factor `i` is dropped, which rescales the tensor class.
 
     Args:
         gammas: The gamma matrices.

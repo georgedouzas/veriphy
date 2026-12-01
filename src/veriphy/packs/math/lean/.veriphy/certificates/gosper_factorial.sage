@@ -3,7 +3,7 @@ SCRIPT = {
     'serves': 'certify',
     'technique': 'Wilf-Zeilberger pairs and Gosper antidifferences, with telescoping and induction proofs',
     'goal': '∑ k ∈ Finset.range (n + 1), F n k = S n (a hypergeometric F), or ∑ k ∈ Finset.range n, f k = S n',
-    'description': "Sympy's Gosper algorithm finds the certificate; Lean checks the summand identity and telescopes.",
+    'description': "Sympy's Gosper algorithm finds the certificate. Lean checks the summand identity and telescopes.",
     'inputs': {},
 }
 
@@ -11,7 +11,7 @@ import sympy as sp
 from veriphy.packs.math.script._summation import N as n, K as k
 SUMMAND = k * sp.factorial(k)
 CLOSED_FORM = None  # EDIT: S(n) (sympy), for a definite sum over k ≤ n
-CLOSED_FORM_LEAN = None  # EDIT: S n as the goal writes it in Lean, e.g. '(2 : ℚ) ^ n'; None for an indefinite sum
+CLOSED_FORM_LEAN = None  # EDIT: S n as the goal writes it in Lean, e.g. '(2 : ℚ) ^ n', or None for an indefinite sum
 
 
 def run(goal, inputs):

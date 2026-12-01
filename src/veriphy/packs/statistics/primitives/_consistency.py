@@ -20,7 +20,7 @@ def p_of(test: str, statistic: float, df: tuple[float, ...], tails: int = 2) -> 
         test: `t`, `F`, `chi2`, `z` or `r`.
         statistic: The statistic.
         df: Its degrees of freedom: one for t, χ² and r, two for F, none for z.
-        tails: 2 for a two-sided t, z or r test, 1 for a one-sided one; F and χ² tests are upper-tailed.
+        tails: 2 for a two-sided t, z or r test, 1 for a one-sided one. F and χ² tests are upper-tailed.
 
     Returns:
         The p-value.

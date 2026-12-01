@@ -17,7 +17,7 @@ SCRIPT = {
     'serves': 'certify',
     'technique': 'factorization rewrite',
     'goal': 'lhs = rhs, to continue from the factored form of lhs',
-    'description': 'Rewrite lhs to its factored form (certified by ring1); leaves factored = rhs open, so follow it with a tactic.',
+    'description': 'Rewrite lhs to its factored form (certified by ring1). It leaves factored = rhs open, so follow it with a tactic.',
     'inputs': {},
 }
 

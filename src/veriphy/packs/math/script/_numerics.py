@@ -3,7 +3,7 @@
 Bounds use mathlib's lemmas where they suffice (`Real.pi_gt_d6`, `Real.exp_one_lt_d9`, …) and otherwise mathlib's
 series bounds with a rational remainder (`Real.exp_bound`, `Real.abs_log_sub_add_sum_range_le`, `Real.sin_bound`,
 `Real.cos_bound`), whose truncation order Sage's interval arithmetic chooses. Roots of explicit polynomials are
-isolated by Sage; Lean proves each interval holds a root by the intermediate value theorem and at most one by strict
+isolated by Sage, and Lean proves each interval holds a root by the intermediate value theorem and at most one by strict
 monotonicity (the derivative's sign on the interval, by `nlinarith`). Eigenvalues of explicit matrices go through the
 characteristic polynomial.
 """
@@ -77,7 +77,7 @@ def _series_order(function: str, point: QQ, bound: QQ, *, upper: bool) -> int:
             remainder = x ** (n + 1) / (1 - x)
         else:
             break
-        # the truncated sum is exact (rational); the remainder must fit in the gap
+        # the truncated sum is exact (rational), so the remainder must fit in the gap
         if (2 * remainder).upper() < gap.lower():
             return n
     message = f'no truncation up to order {MAX_ORDER} proves the bound on {function}({point})'
@@ -89,7 +89,7 @@ def bound_proof(function: str, point: Rational | int, bound: Rational | int, *, 
 
     Args:
         function: `exp`, `log`, `sin`, `cos` or `pi` (the point is ignored for `pi`).
-        point: A rational point (`|point| ≤ 1` for `exp`, `sin`, `cos`; `0 < point < 2` for `log`).
+        point: A rational point (`|point| ≤ 1` for `exp`, `sin`, `cos`, and `0 < point < 2` for `log`).
         bound: The rational bound.
         upper: Whether the bound is above the value.
 
@@ -110,7 +110,7 @@ def bound_proof(function: str, point: Rational | int, bound: Rational | int, *, 
         no remainder bound is available for gamma in mathlib
     """
     if function not in SUPPORTED:
-        message = f'no remainder bound is available for {function} in mathlib; supported: {", ".join(SUPPORTED)}'
+        message = f'no remainder bound is available for {function} in mathlib. Supported: {", ".join(SUPPORTED)}'
         raise CertificateError(message)
     point, bound = QQ(point), QQ(bound)
     value = _value(function, point)
@@ -125,7 +125,7 @@ def bound_proof(function: str, point: Rational | int, bound: Rational | int, *, 
     side = 'h.2' if upper else 'h.1'
     if function == 'exp':
         if abs(point) > 1:
-            message = 'the exponential series bound needs |x| ≤ 1; write exp x as a power of exp (x / m)'
+            message = 'the exponential series bound needs |x| ≤ 1. Write exp x as a power of exp (x / m)'
             raise CertificateError(message)
         n = _series_order('exp', point, bound, upper=upper)
         lines = [
@@ -135,7 +135,7 @@ def bound_proof(function: str, point: Rational | int, bound: Rational | int, *, 
         ]
     elif function == 'log':
         if not 0 < point < LOG_RADIUS:
-            message = 'the logarithm series bound needs 0 < x < 2; use log (a * b) = log a + log b first'
+            message = 'the logarithm series bound needs 0 < x < 2. Use log (a * b) = log a + log b first'
             raise CertificateError(message)
         n = _series_order('log', point, bound, upper=upper)
         lines = [
@@ -191,7 +191,7 @@ def isolate_roots(p: Polynomial) -> list[tuple[QQ, QQ]]:
 def root_proof(p_lean: str, a: object, b: object, p: Polynomial) -> Lean:
     """Return a proof of `∃! x : ℝ, (a < x ∧ x < b) ∧ p x = 0` for an interval from `isolate_roots`.
 
-    Existence is the intermediate value theorem with the endpoint signs; uniqueness is strict monotonicity on
+    Existence is the intermediate value theorem with the endpoint signs, and uniqueness is strict monotonicity on
     `[a, b]`, from the derivative's sign, which `nlinarith` checks on the interval.
 
     Args:

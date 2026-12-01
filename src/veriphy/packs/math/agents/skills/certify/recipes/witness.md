@@ -17,7 +17,7 @@ SCRIPT = {
     'serves': 'certify',
     'technique': 'rational witness',
     'goal': '∃ x₁ … xₙ, a conjunction of equations, linear inequalities and ≠',
-    'description': 'Find exact rational values for the binders; norm_num checks the body at those values.',
+    'description': 'Find exact rational values for the binders, and norm_num checks the body at those values.',
     'inputs': {},
 }
 
@@ -37,7 +37,7 @@ def run(goal, inputs):
                 and all(q.subs(sub) < 0 for q in lts) and all(q.subs(sub) != 0 for q in nes))
 
     def linear_point():
-        # x = x0 + t K over the solutions of the equations; an exact LP places t inside the inequalities
+        # x = x0 + t K over the solutions of the equations, and an exact LP places t inside the inequalities
         n = len(gens)
         A = matrix(QQ, [[q.monomial_coefficient(x) for x in gens] for q in eqs]) if eqs else matrix(QQ, 0, n)
         b = vector(QQ, [-q.constant_coefficient() for q in eqs]) if eqs else vector(QQ, [])

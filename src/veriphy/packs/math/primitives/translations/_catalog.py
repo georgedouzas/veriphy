@@ -69,7 +69,7 @@ def _lines(tables: list[tuple[str, Table]]) -> list[str]:
             line = f'{table.namespace} | {source} | {f.lean} | {f.sage}{role} | {_condition_text(table, f.lean)}'
             owner = owners.get(f.lean)
             if table.namespace == PROJECT_NAMESPACE and owner is not None:
-                line += f'  (conflicts with the {owner} entry; not loaded)'
+                line += f'  (conflicts with the {owner} entry, not loaded)'
             lines.append(line)
         lines += [f'{table.namespace} | {source} | {c.lean} | {c.sage} | ' for c in table.constants]
         for r in table.rewrites:

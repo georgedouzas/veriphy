@@ -2,8 +2,8 @@ SCRIPT = {
     'name': 'representation',
     'serves': 'certify',
     'technique': 'explicit representations and their decompositions, every claim an identity of explicit matrices',
-    'goal': 'matrices form a representation; a decomposition, branching or Clebsch-Gordan statement about them',
-    'description': 'Sage builds the matrices and finds projectors, intertwiners or a change of basis; the kernel checks each.',
+    'goal': 'matrices form a representation, or a decomposition, branching or Clebsch-Gordan statement about them',
+    'description': 'Sage builds the matrices and finds projectors, intertwiners or a change of basis. The kernel checks each.',
     'inputs': {},
 }
 

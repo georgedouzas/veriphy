@@ -20,7 +20,7 @@ def horn_check(inputs: dict[str, object]) -> dict[str, object]:
 
 
 def shacl_validate(inputs: dict[str, object]) -> dict[str, object]:
-    """Validate a graph against shapes; validation is a measurement, and grants nothing.
+    """Validate a graph against shapes. Validation is a measurement, and grants nothing.
 
     Args:
         inputs: `data`, an N-Triples file, and `shapes`, a Turtle file.

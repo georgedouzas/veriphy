@@ -92,7 +92,7 @@ def _details(outputs: dict[str, object]) -> list[str]:
         )
     breaking = outputs.get('breaking')
     if isinstance(breaking, list) and breaking:
-        lines.append('breaks under: ' + '; '.join(str(b) for b in breaking))
+        lines.append('breaks under: ' + ', '.join(str(b) for b in breaking))
     violations = outputs.get('violations')
     if isinstance(violations, list) and violations:
         lines.append(f'{len(violations)} violation(s), the first: {violations[0]}')
@@ -100,7 +100,7 @@ def _details(outputs: dict[str, object]) -> list[str]:
         lines.append(f"written by {outputs['author']}")
     concepts = outputs.get('concepts')
     if isinstance(concepts, dict) and concepts:
-        lines.append('concepts: ' + '; '.join(f'{name} is "{label}"' for name, label in sorted(concepts.items())))
+        lines.append('concepts: ' + ', '.join(f'{name} is "{label}"' for name, label in sorted(concepts.items())))
     if isinstance(outputs.get('hint'), str):
         lines.append(f"to fix: {outputs['hint']}")
     if isinstance(outputs.get('path'), str):
@@ -117,7 +117,7 @@ def summary(result: Result, root: Path, first: str | None = None) -> str:
         first: The name of the step's first argument, what it ran on.
 
     Returns:
-        The lines to print: the step, what it ran on and the result; why; the level; the record.
+        The lines to print: the step, what it ran on and the result, why, the level and the record.
     """
     record = result.record
     words = STATUS_WORDS.get(record.status, record.status)

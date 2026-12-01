@@ -3,7 +3,7 @@ SCRIPT = {
     'serves': 'certify',
     'technique': "membership in Physlib's lorentzAlgebra by its criterion Aᵀ η = -η A, checked block by block",
     'goal': 'Matrix.fromBlocks A B C D ∈ lorentzAlgebra, with explicit blocks (Fin 1 ⊕ Fin 3 indices)',
-    'description': "Sage checks the criterion in the pack's metric convention; Lean rewrites by lorentzAlgebra.mem_iff.",
+    'description': "Sage checks the criterion in the pack's metric convention. Lean rewrites by lorentzAlgebra.mem_iff.",
     'inputs': {},
 }
 

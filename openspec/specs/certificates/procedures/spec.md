@@ -52,8 +52,8 @@ Every problem the removed tactics solved (each `sage_*` call in the pre-change t
 
 ### Requirement: Recipes for the extended coverage
 The recipe set SHALL include:
-- a `derivative` recipe for goals `deriv f a = v`, built on the derivative proof terms;
-- `sum_induction` covering sums over `Finset.Icc` and `Finset.Ico` as well as `Finset.range`;
+- a `derivative` recipe for goals `deriv f a = v`, built on the derivative proof terms,
+- `sum_induction` covering sums over `Finset.Icc` and `Finset.Ico` as well as `Finset.range`,
 - `transcendental_rewrite` selecting its lemmas from the shared rewrite table, including project entries.
 
 Each SHALL follow the existing recipe format (when to use it, a tested template, a worked example and failure modes).
@@ -81,7 +81,7 @@ identities with symbolic entries, and traces of products. It does so by Laplace 
 
 #### Scenario: Trace of a product
 - **WHEN** the goal is `Matrix.trace (Fᵀ * η * F * η) = 2 * (B ^ 2 - E ^ 2)` for a `4 × 4` field-strength matrix `F` and
-  the Minkowski metric `η` (the invariant `F_μν F^μν`; `Matrix.trace (F * Fᵀ)` is the sum of squares `2 * (B ^ 2 + E ^ 2)`)
+  the Minkowski metric `η` (the invariant `F_μν F^μν`, while `Matrix.trace (F * Fᵀ)` is the sum of squares `2 * (B ^ 2 + E ^ 2)`)
 - **THEN** the template closes it
 
 ### Requirement: Identities modulo side relations

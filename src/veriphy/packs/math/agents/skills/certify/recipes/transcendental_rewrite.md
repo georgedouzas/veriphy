@@ -24,7 +24,7 @@ SCRIPT = {
     'inputs': {},
 }
 
-# EDIT: the rewrites, as (lemma, right-to-left, side conditions); left empty, every table candidate is tried
+# EDIT: the rewrites, as (lemma, right-to-left, side conditions). Left empty, every table candidate is tried
 REWRITES = []
 PROOFS = {}  # EDIT: tactics proving side conditions no hypothesis states, by their Lean text
 CLOSE = None  # EDIT: a tactic closing what remains after the rewrites, or None (ring1 or norm_num after a table rewrite)
@@ -32,7 +32,7 @@ CLOSE = None  # EDIT: a tactic closing what remains after the rewrites, or None 
 
 def run(goal, inputs):
     e = goal.expr
-    assert e is not None, 'the goal has no symbolic form; check the problem with print(goal)'
+    assert e is not None, 'the goal has no symbolic form. Check the problem with print(goal)'
     assert bool(e.simplify_full().canonicalize_radical() == 0) or bool(e.simplify_exp().simplify_trig() == 0), \
         f'Sage cannot confirm the identity: lhs - rhs simplifies to {e.simplify_full()}'
     if REWRITES:
@@ -41,7 +41,7 @@ def run(goal, inputs):
     else:
         # every rewrite the tables offer, tried in order: the replacement keeps the one that closed the goal
         candidates = rewrite_candidates(problem)
-        assert candidates, (f'no rewrite in the tables applies to {goal.text}; list one in REWRITES, '
+        assert candidates, (f'no rewrite in the tables applies to {goal.text}. List one in REWRITES, '
                             'or add a rewrite entry to .veriphy/translations/')
         close = tactic(CLOSE or 'all_goals first | ring1 | (norm_num; done)')
         proof = first_of(*(steps(c.emit(problem, proofs=PROOFS), close) for c in candidates))
@@ -63,7 +63,7 @@ example (x : ℝ) : Real.sin x ^ 2 + Real.cos x ^ 2 = 1 := by
 ## Failure modes
 
 - **"Sage cannot confirm the identity":** the statement is false, or it holds only under conditions Sage does not assume
-  (branch cuts, signs). Check the statement numerically; for conditional identities, list the rewrites and their side
+  (branch cuts, signs). Check the statement numerically. For conditional identities, list the rewrites and their side
   conditions in `REWRITES`.
 - **"no rewrite in the tables applies":** list the rewrites in `REWRITES`, as `(lemma, right_to_left, [side
   conditions])`, or add a rewrite entry to the project's `.veriphy/translations/` so that every later goal of this shape

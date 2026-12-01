@@ -3,7 +3,7 @@ SCRIPT = {
     'serves': 'certify',
     'technique': 'Pratt certificate, checked by the kernel',
     'goal': "Nat.Prime p for an explicit p, beyond norm_num's primality extension",
-    'description': 'Sage factors p - 1 recursively; VeriphyCheck.prime_of_pratt checks the certificate by decide +kernel.',
+    'description': 'Sage factors p - 1 recursively. VeriphyCheck.prime_of_pratt checks the certificate by decide +kernel.',
     'inputs': {},
 }
 

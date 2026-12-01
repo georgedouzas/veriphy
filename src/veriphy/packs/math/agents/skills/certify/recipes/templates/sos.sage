@@ -3,7 +3,7 @@ SCRIPT = {
     'serves': 'certify',
     'technique': 'sum of squares (factorization, numeric SDP, or hinted squares)',
     'goal': '0 ≤ p or p ≥ 0, p a polynomial',
-    'description': 'Write p as Σ cᵢ qᵢ² with rational cᵢ ≥ 0; linear_combination with sq_nonneg terms checks it.',
+    'description': 'Write p as Σ cᵢ qᵢ² with rational cᵢ ≥ 0, and linear_combination with sq_nonneg terms checks it.',
     'inputs': {},
 }
 
@@ -14,7 +14,7 @@ def run(goal, inputs):
     p = -goal.poly
 
     def from_factors(p):
-        # squares from the factorization: even powers are squares; odd factors must be constants or
+        # squares from the factorization: even powers are squares, and odd factors must be constants or
         # positive-definite single-variable quadratics (completed square)
         fac = p.factor()
         if fac.unit() < 0:
@@ -42,6 +42,6 @@ def run(goal, inputs):
         return None if w is None else [(c, q) for c, q in zip(w, [R(1)] + [R(h) for h in hints]) if c != 0]
 
     squares = from_hints(p, HINTS) if HINTS else (from_factors(p) or sos_decomposition(p))
-    assert squares is not None, 'no sum of squares found; supply candidate squares in HINTS'
+    assert squares is not None, 'no sum of squares found. Supply candidate squares in HINTS'
     proof = linear_combination([(c, sq_nonneg(q, problem)) for c, q in squares if q.degree() > 0], problem)
     return found(proof)

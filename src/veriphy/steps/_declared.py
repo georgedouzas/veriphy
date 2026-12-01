@@ -93,7 +93,7 @@ class Input:
         return Argument(
             self.name,
             self.help,
-            # a repeatable input is an option, given once per value; a required one is refused when none is given
+            # a repeatable input is an option, given once per value. A required one is refused when none is given
             option=self.optional or self.many,
             type=TYPES.get(self.kind, str),
             default=self.default,
@@ -243,7 +243,7 @@ def declared_step(name: str, spec: Mapping[str, object], scopes: Mapping[str, ob
     seeded = bool(spec.get('seed', False))
     declared_grants, declared_rule = spec.get('grants'), spec.get('compare')
     declared_accepts = spec.get('accepts')
-    # the statuses that mean success, when the tool has words of its own; any other is recorded as refused
+    # the statuses that mean success, when the tool has words of its own. Any other is recorded as refused
     accepts = frozenset(str(s) for s in declared_accepts) if isinstance(declared_accepts, list) else None
     grants: str | None = declared_grants if isinstance(declared_grants, str) else None
     rule: Mapping[str, object] | None = declared_rule if isinstance(declared_rule, dict) else None

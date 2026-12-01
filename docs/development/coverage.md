@@ -4,9 +4,9 @@ This page records how much of real corpora Veriphy's symbolic translation covers
 The command opens the binders of every theorem in the corpus, translates each relation (`=`, `≠`, `≤`, `<`, `≥`, `>`)
 in its hypotheses and conclusion, and classifies every atom the translation needed:
 
-- **local:** a variable, a numeral, or a structure projection of a variable (`x.val`, `p.1`);
+- **local:** a variable, a numeral, or a structure projection of a variable (`x.val`, `p.1`),
 - **uninterpreted:** a bundled map held in a variable, applied through its coercion (a plain local function `f x`
-  translates as a Sage symbolic function since this release);
+  translates as a Sage symbolic function since this release),
 - **opaque:** a term headed by a global constant the translation does not know.
 
 A statement is **fully covered** when every atom is local, and **covered up to uninterpreted functions** when no atom
@@ -44,7 +44,7 @@ translation. The previous release's fully covered share is in parentheses.
 ## After the 0.2.0 release (2026-10-13)
 
 Measured at Veriphy commit `9c5ed6e`, with the same pins as the baseline. The baseline's fully covered share is in
-parentheses; every corpus is at or above it.
+parentheses, and every corpus is at or above it.
 
 | Corpus | Theorems | With a relation | Fully covered | Up to uninterpreted | Failed |
 |---|---|---|---|---|---|
@@ -63,12 +63,12 @@ instead of being left opaque.
 The top ten heads per corpus, each in one of four classes:
 
 - **structural:** coercions, projections and set-level operations (`DFunLike.coe`, `Subtype.val`, `Bot.bot`), which
-  no scalar translation entry can give a Sage meaning; the toolkit's components state such goals in their own
-  terms instead;
+  no scalar translation entry can give a Sage meaning, so the toolkit's components state such goals in their own
+  terms instead,
 - **entry:** a function with a Sage counterpart under a side condition, a candidate for a core or pack entry
-  (`Finset.card`, `Norm.norm` on scalars, `ite`);
+  (`Finset.card`, `Norm.norm` on scalars, `ite`),
 - **component:** covered by a toolkit component rather than by the translation (`Bracket.bracket` by `_lie` and
-  `_operators`, manifold derivatives by `_geometry` in coordinates);
+  `_operators`, manifold derivatives by `_geometry` in coordinates),
 - **corpus:** a definition local to the corpus, which a project entry covers if it has a closed form.
 
 ### Physlib `master` at `0b252e14`, after

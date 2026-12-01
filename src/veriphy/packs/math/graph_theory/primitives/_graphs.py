@@ -1,7 +1,7 @@
 """Check claims about graphs with Sage's graph library: invariants such as the chromatic number, girth or diameter.
 
-A graph is given in graph6, or named by one of Sage's constructors, such as `PetersenGraph()` or `CompleteGraph(5)`;
-nothing else is evaluated. These functions run under Sage, through the math pack's `sage` tool.
+A graph is given in graph6, or named by one of Sage's constructors, such as `PetersenGraph()` or `CompleteGraph(5)`.
+Nothing else is evaluated. These functions run under Sage, through the math pack's `sage` tool.
 """
 
 import re

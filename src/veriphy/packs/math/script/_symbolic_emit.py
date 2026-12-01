@@ -1,7 +1,7 @@
 """Render Sage symbolic expressions and matrices as Lean terms, and build domain-aware steps over them.
 
 Functions and constants render through the problem's translation tables (core first, after LeanSage's
-`ExprToAST.lean`); `abs` renders as `|·|` of the argument's own type.
+`ExprToAST.lean`), and `abs` renders as `|·|` of the argument's own type.
 """
 
 import operator
@@ -64,8 +64,8 @@ def _function(name: str, e: Expression, problem: Problem) -> str:
                 return entry.lean
     known = sorted({f.sage for t in problem.tables for f in t.functions} | set(STRUCTURAL))
     message = (
-        f"no Lean rendering for the function '{name}' over {wanted} (known: {', '.join(known)}); "
-        'add an entry to the project\'s .veriphy/translations/'
+        f"no Lean rendering for the function '{name}' over {wanted} (known: {', '.join(known)}). "
+        'Add an entry to the project\'s .veriphy/translations/'
     )
     raise CertificateError(message)
 
@@ -97,11 +97,11 @@ def _check_integral(e: Expression, ctx: _Context) -> None:
         return
     if e.is_numeric() and e in QQ and (QQ(e).denominator() != 1 or (ctx.lean_type == 'ℕ' and QQ(e) < 0)):
         message = (
-            f'{e} has no exact meaning at {ctx.lean_type}; render this expression at a field type (lean_type=\'ℚ\')'
+            f'{e} has no exact meaning at {ctx.lean_type}. Render this expression at a field type (lean_type=\'ℚ\')'
         )
         raise CertificateError(message)
     if e.operator() == add_vararg and ctx.lean_type == 'ℕ' and any(_looks_negative(a) for a in e.operands()):
-        message = f'{e} subtracts at ℕ, where Lean truncates; render it at ℤ or a field (lean_type=\'ℤ\')'
+        message = f'{e} subtracts at ℕ, where Lean truncates. Render it at ℤ or a field (lean_type=\'ℤ\')'
         raise CertificateError(message)
 
 
@@ -180,7 +180,7 @@ def _render_derivative(op: FDerivativeOperator, args: Sequence[Expression], ctx:
     """Return a derivative of an unknown function of one variable: `deriv (deriv x) t`."""
     name = op.function().name()
     if name not in ctx.problem.functions or len(args) != 1:
-        message = f'no Lean rendering for the derivative of {name}; only unknown functions of one variable render'
+        message = f'no Lean rendering for the derivative of {name}. Only unknown functions of one variable render'
         raise CertificateError(message)
     text = ctx.problem.functions[name][0]
     for _ in op.parameter_set():
@@ -243,7 +243,7 @@ def _render_product(args: Sequence[Expression], ctx: _Context) -> str:
         else:
             numerator.append(_operand(a, ctx))
     if denominator and ctx.lean_type in INTEGER_TYPES:
-        message = f'a quotient has no exact meaning at {ctx.lean_type}; render this expression at a field type'
+        message = f'a quotient has no exact meaning at {ctx.lean_type}. Render this expression at a field type'
         raise CertificateError(message)
     text = ' * '.join(numerator) or '1'
     if denominator:
@@ -269,8 +269,8 @@ def symbolic(expr: object, problem: Problem, lean_type: str | None = None) -> Le
 
     Functions render through the problem's translation tables, dispatching on type: `exp`, `log`, `sin`, `cos`,
     `tan` render as their `Complex` versions when the argument mentions `I` or a ℂ atom and as `Real` versions
-    otherwise; `abs` renders as `|·|`, `pi` as `Real.pi`, `I` as `Complex.I`. The term is rendered at `lean_type` (the
-    problem's carrier by default) and ascribed to it; integer-valued operators (`factorial`, `binomial`, `gcd`,
+    otherwise. `abs` renders as `|·|`, `pi` as `Real.pi`, `I` as `Complex.I`. The term is rendered at `lean_type` (the
+    problem's carrier by default) and ascribed to it. Integer-valued operators (`factorial`, `binomial`, `gcd`,
     remainders, `floor`, `ceil`) and sub-expressions Lean computes at ℕ or ℤ render at that type and are cast. A
     function outside the tables, a symbol that is not an atom, or a fraction or ℕ subtraction rendered at ℕ or ℤ
     raises `CertificateError`.
@@ -278,7 +278,7 @@ def symbolic(expr: object, problem: Problem, lean_type: str | None = None) -> Le
     Args:
         expr: A symbolic expression, or anything Sage's symbolic ring converts, over `problem.symbols`.
         problem: The problem whose atoms name the variables.
-        lean_type: The Lean type of the term, the problem's carrier when `None`; empty for no ascription.
+        lean_type: The Lean type of the term, the problem's carrier when `None`, or empty for no ascription.
 
     Returns:
         The term.
@@ -475,7 +475,7 @@ def lemma_rewrite(
         elif condition in stated:
             args.append(str(stated[condition]))
         else:
-            message = f"side condition '{condition}' of {lemma} is not stated; pass its proof"
+            message = f"side condition '{condition}' of {lemma} is not stated. Pass its proof"
             raise CertificateError(message)
     rule = ' '.join([f'{"← " if reverse else ""}{lemma}', *args])
     return leaving_goals(tactic(f'rw [{rule}]' + (f' at {at}' if at else '')))
@@ -524,7 +524,7 @@ class RewriteCandidate:
             elif condition in stated:
                 args.append('(by assumption)')
             else:
-                message = f"side condition '{condition}' of {self.lemma} is not stated; pass its proof"
+                message = f"side condition '{condition}' of {self.lemma} is not stated. Pass its proof"
                 raise CertificateError(message)
         rule = ' '.join([f'{"← " if self.reverse else ""}{self.lemma}', *args])
         return leaving_goals(tactic(f'rw [{rule}]' + (f' at {at}' if at else '')))
@@ -560,7 +560,7 @@ def rewrite_candidates(problem: Problem) -> list[RewriteCandidate]:
     """Return the rewrites the problem's tables (core, packs, project) offer for its goal, in table order.
 
     An entry applies when the goal mentions every function it names, and, when it has a pattern, when the pattern
-    matches the goal's symbolic form; the pattern's bindings then fill the side conditions.
+    matches the goal's symbolic form. The pattern's bindings then fill the side conditions.
 
     Args:
         problem: The problem.

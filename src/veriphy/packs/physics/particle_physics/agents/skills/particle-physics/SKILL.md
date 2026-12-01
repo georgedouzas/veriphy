@@ -106,7 +106,7 @@ veriphy layers step check-prediction <observable> <claimed>
 - `--uncertainty` (optional): the source's uncertainty on it
 - `--sigmas` (optional): how many combined uncertainties the claim may differ by (default: 2)
 - `--arguments` (optional): the observable's arguments, such as a q2 bin: 1.1,6
-- `--coefficient` (optional): a new-physics Wilson coefficient: C10_bsmumu=-1; repeat for each
+- `--coefficient` (optional): a new-physics Wilson coefficient: C10_bsmumu=-1. Repeat for each
 - `--scale` (optional): the scale of the coefficients, in GeV (default: 4.8)
 - `--eft` (optional): the effective theory of the coefficients (default: WET)
 - `--basis` (optional): their basis (default: flavio)
@@ -123,7 +123,7 @@ veriphy layers step run-coefficients <coefficient> <to_scale> --coefficient <coe
 
 - `<coefficient>` (required): the coefficient the claim is about, at the new scale: C9_bsmumu
 - `<to_scale>` (required): the new scale, in GeV
-- `--coefficient` (required): a coefficient at the starting scale: lq1_2223=1e-8; repeat for each
+- `--coefficient` (required): a coefficient at the starting scale: lq1_2223=1e-8. Repeat for each
 - `--scale` (optional): the starting scale, in GeV (default: 1000)
 - `--eft` (optional): the starting theory: SMEFT (default) or WET
 - `--basis` (optional): the starting basis: Warsaw (default), flavio, JMS
@@ -154,10 +154,10 @@ on conventions that exclude each other.
 
 For each claim, report:
 
-- the claim and where the source states it;
+- the claim and where the source states it,
 - each step's result in its own words (`agrees`, `differs`, `accepted`, `refused`), with what it found and what the
-  claim says;
-- the level with its trust class, as `claims list` prints it;
+  claim says,
+- the level with its trust class, as `claims list` prints it,
 - the records' paths, from the steps' output.
 
 ## Rules

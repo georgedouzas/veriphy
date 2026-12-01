@@ -33,8 +33,8 @@ The project ended with 7 saved scripts covering all 32 problems. 26 problems clo
 The extra iterations came from three causes:
 
 - one hinted sum of squares, where the SDP route reported boundary rounding and the recipe's failure mode led to
-  `HINTS`;
-- one implication goal, `P → Q`, which needed `intro` before the script could see the relation;
+  `HINTS`,
+- one implication goal, `P → Q`, which needed `intro` before the script could see the relation,
 - scripts that one agent saw in the catalog but another agent deleted or renamed concurrently.
 
 ## Friction found, and what changed

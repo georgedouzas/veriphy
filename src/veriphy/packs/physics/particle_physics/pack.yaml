@@ -72,7 +72,7 @@ steps:
       uncertainty: {optional: true, help: "the source's uncertainty on it"}
       sigmas: {optional: true, help: 'how many combined uncertainties the claim may differ by (default: 2)'}
       arguments: {optional: true, help: "the observable's arguments, such as a q2 bin: 1.1,6"}
-      coefficients: {many: true, optional: true, flag: --coefficient, help: 'a new-physics Wilson coefficient: C10_bsmumu=-1; repeat for each'}
+      coefficients: {many: true, optional: true, flag: --coefficient, help: 'a new-physics Wilson coefficient: C10_bsmumu=-1. Repeat for each'}
       scale: {optional: true, help: 'the scale of the coefficients, in GeV (default: 4.8)'}
       eft: {optional: true, help: 'the effective theory of the coefficients (default: WET)'}
       basis: {optional: true, help: 'their basis (default: flavio)'}
@@ -86,7 +86,7 @@ steps:
     inputs:
       coefficient: {help: 'the coefficient the claim is about, at the new scale: C9_bsmumu'}
       to_scale: {help: 'the new scale, in GeV'}
-      coefficients: {many: true, flag: --coefficient, help: 'a coefficient at the starting scale: lq1_2223=1e-8; repeat for each'}
+      coefficients: {many: true, flag: --coefficient, help: 'a coefficient at the starting scale: lq1_2223=1e-8. Repeat for each'}
       scale: {optional: true, default: '1000', help: 'the starting scale, in GeV (default: 1000)'}
       eft: {optional: true, default: SMEFT, help: 'the starting theory: SMEFT (default) or WET'}
       basis: {optional: true, default: Warsaw, help: 'the starting basis: Warsaw (default), flavio, JMS'}

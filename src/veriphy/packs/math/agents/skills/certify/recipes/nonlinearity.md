@@ -3,7 +3,7 @@
 ## When to use
 
 - The goal is `¬ ∃ f : K →ₗ[K] K, ∀ x, f x = g x`, or the bilinear `¬ ∃ f : V →ₗ[K] W →ₗ[K] K, ∀ x y, f x y = g x y`.
-- Sage tests `g` for `g 0 = 0`, homogeneity and additivity at small rational points; Lean specialises the failing law
+- Sage tests `g` for `g 0 = 0`, homogeneity and additivity at small rational points. Lean specialises the failing law
   of `f` (`map_zero`, `map_smul`, `map_add`) at those points, rewrites by the hypothesis and computes. A bilinear map
   is refuted at `f 0 0 = 0`.
 
@@ -18,7 +18,7 @@ SCRIPT = {
     'serves': 'certify',
     'technique': 'a failure of map_zero, map_smul or map_add at points Sage finds',
     'goal': '¬ ∃ f : K →ₗ[K] K, ∀ x, f x = g x, or the bilinear ¬ ∃ f : V →ₗ[K] W →ₗ[K] K, ∀ x y, f x y = g x y',
-    'description': 'Sage tests the linear laws on g; Lean specialises the failing law of f at the points and computes.',
+    'description': 'Sage tests the linear laws on g. Lean specialises the failing law of f at the points and computes.',
     'inputs': {},
 }
 
@@ -44,6 +44,6 @@ example : ¬ ∃ f : (Fin 2 → ℝ) →ₗ[ℝ] (Fin 2 → ℝ) →ₗ[ℝ] ℝ
 
 ## Failure modes
 
-- **"the map passes additivity and homogeneity at every test point":** `g` may be linear; check the claim.
-- **"the bilinear map vanishes at zero":** only a non-zero value at zero is certified for bilinear maps; refute
+- **"the map passes additivity and homogeneity at every test point":** `g` may be linear. Check the claim.
+- **"the bilinear map vanishes at zero":** only a non-zero value at zero is certified for bilinear maps. Refute
   additivity in one argument by hand with `LinearMap.map_add₂`.

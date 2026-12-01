@@ -14,10 +14,10 @@ The system SHALL provide the tactic `veriphy certify "<sage script>"`. It extrac
 
 ### Requirement: Problem context for scripts
 The script SHALL see, pre-bound:
-- the polynomial ring and one generator per atom;
-- each atom's Lean text;
-- the hypotheses, as name, polynomial, relation and Lean text;
-- the goal, as polynomial and relation when it has a polynomial form, and always as Lean text;
+- the polynomial ring and one generator per atom,
+- each atom's Lean text,
+- the hypotheses, as name, polynomial, relation and Lean text,
+- the goal, as polynomial and relation when it has a polynomial form, and always as Lean text,
 - the binders of an existential goal.
 
 Hypotheses that do not translate to polynomials SHALL still appear, with their Lean text.
@@ -50,8 +50,8 @@ A successful `veriphy certify` SHALL emit the block, exactly as run, as its one 
 
 ### Requirement: Combined feedback on failure
 When the script fails, returns no proof, or produces a block that does not parse or does not close the goal, the error SHALL include:
-- the script's printed output (truncated);
-- the produced Lean text, when there is any;
+- the script's printed output (truncated),
+- the produced Lean text, when there is any,
 - Lean's parse or elaboration error, with its position inside that text.
 
 #### Scenario: Wrong hint
@@ -73,7 +73,7 @@ A block MAY leave goals open, for example after a rewrite step. Those goals SHAL
 `veriphy certify` SHALL report its `Sage-free replacement` only after the block closed the goal and passed the axiom check. When
 the block does not parse or does not close the goal, the tactic SHALL report the combined error and no replacement. A
 block that leaves goals open on purpose (a rewrite step, as the existing requirement allows) SHALL declare it
-(`leaving_goals`); its open goals then remain for the next tactic, and only undeclared leftovers are refused.
+(`leaving_goals`). Its open goals then remain for the next tactic, and only undeclared leftovers are refused.
 
 #### Scenario: Failing block
 - **WHEN** a script's block for a `3 × 3` product with a transpose fails to close the goal

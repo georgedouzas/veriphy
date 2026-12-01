@@ -3,7 +3,7 @@ SCRIPT = {
     'serves': 'certify',
     'technique': 'Smith and Jordan normal forms with explicit transformation matrices and inverses',
     'goal': 'a statement about the Smith form, Jordan form or diagonalization of an explicit matrix',
-    'description': 'Sage computes the form and the transformations; the kernel checks U A V = D or A P = P J and the inverses.',
+    'description': 'Sage computes the form and the transformations. The kernel checks U A V = D or A P = P J and the inverses.',
     'inputs': {},
 }
 

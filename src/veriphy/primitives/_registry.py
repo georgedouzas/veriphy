@@ -138,7 +138,7 @@ class Registry:
         return output
 
     def _call_function(self, primitive: Primitive, inputs: dict[str, object]) -> dict[str, object]:
-        """Call a Python primitive in-process; its tools are Veriphy itself and any it reports under `tools`."""
+        """Call a Python primitive in-process. Its tools are Veriphy itself and any it reports under `tools`."""
         module, _, name = primitive.function.partition(':')
         output = dict(getattr(importlib.import_module(module), name)(inputs))
         reported = output.pop(TOOLS_KEY, [])
@@ -189,7 +189,7 @@ def load_registry(packages: Mapping[str, str] | None = None, resolved: Resolved 
     """Return the registry of a configuration's tools, primitives and composites.
 
     Args:
-        packages: Each pack's name and package, when `resolved` is not given; every installed pack by default.
+        packages: Each pack's name and package, when `resolved` is not given, or every installed pack by default.
         resolved: A workspace's resolved configuration, whose packs and sections the registry holds.
 
     Returns:

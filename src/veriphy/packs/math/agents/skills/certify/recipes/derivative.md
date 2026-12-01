@@ -20,7 +20,7 @@ SCRIPT = {
     'serves': 'certify',
     'technique': "derivative at a point, by composed HasDerivAt lemmas, with Sage's value",
     'goal': 'deriv (fun x => f x) a = v, f built from the coverage list (powers, exp, log, sqrt, sin, cos, quotients)',
-    'description': "Sage differentiates; mathlib's derivative lemmas, composed, prove HasDerivAt at the point; deriv follows.",
+    'description': "Sage differentiates. Mathlib's derivative lemmas, composed, prove HasDerivAt at the point, and deriv follows.",
     'inputs': {},
 }
 
@@ -28,7 +28,7 @@ PROOFS = {}  # EDIT: tactics proving the nonzero conditions no hypothesis states
 
 
 def run(goal, inputs):
-    assert problem.derivatives, 'the goal has no derivative Veriphy translates; inspect it with #veriphy translate'
+    assert problem.derivatives, 'the goal has no derivative Veriphy translates. Inspect it with #veriphy translate'
     d = problem.derivatives[0]
     value = diff(d.body, d.var).subs({d.var: d.point})
     assert bool(goal.expr.simplify_full() == 0), f'Sage computes the derivative as {value}, not the stated value'
@@ -58,5 +58,5 @@ example : deriv (fun x : ℝ => x ^ 2 * Real.exp x) 1 = 3 * Real.exp 1 := by
 - **"Sage computes the derivative as …":** the stated value is wrong. The message shows Sage's value.
 - **"the derivative needs 'a ≠ 0'":** a quotient, `log` or `sqrt` needs its argument nonzero at the point. Add the
   hypothesis, or put a proof in `PROOFS`.
-- **"no derivative lemma for 'tan'":** the function has no composition lemma in the toolkit yet; rewrite it (for
+- **"no derivative lemma for 'tan'":** the function has no composition lemma in the toolkit yet. Rewrite it (for
   example `tan = sin / cos`) or prove that step by hand.

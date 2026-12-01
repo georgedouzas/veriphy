@@ -21,7 +21,7 @@ default) combined uncertainties plus its rounding, granting `prediction-recomput
 
 #### Scenario: The Bs to mumu branching ratio
 - **WHEN** a source claims BR(Bs→μμ) = 3.66 × 10⁻⁹ in the Standard Model
-- **THEN** the check agrees; a claim of 2.9 × 10⁻⁹ differs and grants nothing
+- **THEN** the check agrees, and a claim of 2.9 × 10⁻⁹ differs and grants nothing
 
 ### Requirement: Running coefficients and PDG values
 `run-coefficients` SHALL run Wilson coefficients to another scale with wilson, matching between effective theories,

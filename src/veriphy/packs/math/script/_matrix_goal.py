@@ -117,7 +117,7 @@ def _instances(kernels: set[Expression], names: Sequence[str]) -> list[tuple[str
     instances = []
     for name in names:
         if name not in SIDE_RELATIONS:
-            message = f'unknown side relation {name!r}; the known ones are {sorted(SIDE_RELATIONS)}'
+            message = f'unknown side relation {name!r}. The known ones are {sorted(SIDE_RELATIONS)}'
             raise CertificateError(message)
         relation = SIDE_RELATIONS[name]
         arguments = {_argument(k) for k in kernels if _kernel_name(k) in relation.kernels}
@@ -131,14 +131,14 @@ def _entries(e: Expression | Matrix) -> list[Expression]:
 
 
 def _combinations(entries: Sequence[Expression], relations: Sequence[str], problem: Problem) -> list[str] | None:
-    """Return the `linear_combination` arguments closing each entry modulo the relations; `None` if they are all 0."""
+    """Return the `linear_combination` arguments closing each entry modulo the relations, or `None` if all are 0."""
     # zero as polynomials in the goal's atoms and function values, which is what `ring1` proves
     if all(x.expand().is_trivial_zero() for x in entries):
         return None
     if not relations:
         if all(bool(_real(x).simplify_full() == 0) for x in entries):
             message = (
-                'the entries vanish only by identities of their functions; name the identities in RELATIONS, '
+                'the entries vanish only by identities of their functions. Name the identities in RELATIONS, '
                 f'among {sorted(SIDE_RELATIONS)}'
             )
             raise CertificateError(message)
@@ -217,7 +217,7 @@ def matrix_from_goal_proof(
         CertificateError: If the goal has no symbolic form, or the identity is false (modulo the relations).
     """
     if goal is None or goal.expr is None:
-        message = 'the goal has no symbolic form; transcribe the matrices with the matrix_identity recipe'
+        message = 'the goal has no symbolic form. Transcribe the matrices with the matrix_identity recipe'
         raise CertificateError(message)
     e = goal.expr
     if not all(bool(SR(x).simplify_full() == 0) for x in _entries(e)):

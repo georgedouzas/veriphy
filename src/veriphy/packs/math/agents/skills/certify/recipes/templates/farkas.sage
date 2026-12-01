@@ -3,7 +3,7 @@ SCRIPT = {
     'serves': 'certify',
     'technique': 'Farkas refutation (exact LP)',
     'goal': 'False, or a ≤ b / a < b, from linear hypotheses (=, ≤, <) over an ordered field',
-    'description': 'Find exact multipliers making the hypotheses sum to a contradictory constant; norm_num refutes it.',
+    'description': 'Find exact multipliers making the hypotheses sum to a contradictory constant, and norm_num refutes it.',
     'inputs': {},
 }
 

@@ -3,7 +3,7 @@ SCRIPT = {
     'serves': 'certify',
     'technique': 'closed-form sum by induction',
     'goal': '∑ k ∈ Finset.range n, f k = F n (or over Finset.Icc 1 n, Finset.Ico 1 n), with the closed form F stated',
-    'description': 'Induction on n; both cases close by push_cast and ring1. Sage only finds F (see the recipe).',
+    'description': 'Induction on n. Both cases close by push_cast and ring1. Sage only finds F (see the recipe).',
     'inputs': {},
 }
 

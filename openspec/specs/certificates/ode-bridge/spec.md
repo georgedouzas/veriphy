@@ -7,9 +7,9 @@ Lets scripts solve explicit ordinary differential equations in Sage and prove in
 
 ### Requirement: ODE goals translate
 Extraction SHALL recognize an ODE goal or hypothesis, written with `deriv` (iterated for higher order), `HasDerivAt` or a notation mapped by a library pack or project entry (such as Physlib's `∂ₜ`, in the `physlib` pack), as a relation between an unknown function and its derivatives. Scripts SHALL see:
-- the unknown function;
-- the independent variable;
-- the equation as a Sage expression in a symbolic function;
+- the unknown function,
+- the independent variable,
+- the equation as a Sage expression in a symbolic function,
 - the initial conditions stated as hypotheses or conjuncts.
 
 #### Scenario: Second-order linear equation

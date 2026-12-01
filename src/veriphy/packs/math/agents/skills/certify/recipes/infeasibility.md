@@ -6,9 +6,9 @@
   from equalities that imply only a power of `p`.
 - Three certificates, in the order the template tries them:
   - **radical membership** for an equality goal: the least `k` with `(lhs - rhs)ᵏ` in the ideal of the equality
-    hypotheses (a Gröbner lift), then `pow_eq_zero_iff`;
+    hypotheses (a Gröbner lift), then `pow_eq_zero_iff`,
   - **Nullstellensatz** when every hypothesis is an equality: `1 = Σ gᵢ fᵢ` from a Gröbner lift, checked by
-    `linear_combination`;
+    `linear_combination`,
   - **Positivstellensatz** otherwise: an exact LP over the inequality hypotheses, their pairwise products, candidate
     squares (each variable, and sums and differences of two) and polynomial multipliers of the equalities, making a
     positive constant out of nonpositive facts. `linear_combination` checks the identity (it accepts inequality facts
@@ -25,8 +25,8 @@ SCRIPT = {
     'name': 'infeasibility',
     'serves': 'certify',
     'technique': 'Nullstellensatz, radical membership and Positivstellensatz certificates',
-    'goal': 'False from polynomial equalities or real inequalities that farkas cannot refute; or p = 0 from pᵏ in the ideal',
-    'description': 'Gröbner lifts and an exact LP over products and squares find the certificate; linear_combination checks it.',
+    'goal': 'False from polynomial equalities or real inequalities that farkas cannot refute, or p = 0 from pᵏ in the ideal',
+    'description': 'Gröbner lifts and an exact LP over products and squares find the certificate, and linear_combination checks it.',
     'inputs': {},
 }
 
@@ -65,7 +65,7 @@ example (x : ℝ) (h : x ^ 2 = 0) : x = 0 := by
 
 ## Failure modes
 
-- **"the equalities have a common zero over ℂ":** the system is consistent over ℂ; a real contradiction needs the
+- **"the equalities have a common zero over ℂ":** the system is consistent over ℂ. A real contradiction needs the
   Positivstellensatz (add an inequality, or state the goal over ℝ with order hypotheses).
 - **"no Positivstellensatz certificate of this degree":** pass squares the argument needs in `SQUARES` (from a
   sketch of the human proof), or raise `MULTIPLIER_DEGREE`. A consistent system has no certificate at all: check the

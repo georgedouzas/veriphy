@@ -2,8 +2,8 @@ SCRIPT = {
     'name': 'lie_structure',
     'serves': 'certify',
     'technique': "Lie algebra facts of explicit matrices from Sage's Lie theory, each identity checked by Lean",
-    'goal': '⁅A, B⁆ = C; bracket relations or commutations of named matrices (a conjunction); det or ⁻¹ of a CartanMatrix',
-    'description': 'Sage computes structure constants, Casimirs or root data; the kernel or an entrywise proof checks each.',
+    'goal': '⁅A, B⁆ = C, bracket relations or commutations of named matrices (a conjunction), or det or ⁻¹ of a CartanMatrix',
+    'description': 'Sage computes structure constants, Casimirs or root data. The kernel or an entrywise proof checks each.',
     'inputs': {},
 }
 
@@ -33,7 +33,7 @@ def run(goal, inputs):
         proof = steps(bracket_relations(BASIS, NAMES, pairs=pairs, carrier=CARRIER, entrywise_limit=limit), close)
     else:
         residual = goal.expr if goal is not None else None
-        assert residual is not None, 'the goal has no symbolic form; name the matrices in BASIS and NAMES'
+        assert residual is not None, 'the goal has no symbolic form. Name the matrices in BASIS and NAMES'
         assert residual == 0, f'Sage finds the two sides differ by {residual}'
         if CARRIER in ('ℚ', 'ℤ'):
             proof = tactic('exact VeriphyCheck.bracket_eq_of_check (by decide +kernel)')

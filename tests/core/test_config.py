@@ -51,7 +51,7 @@ def test_a_pack_without_its_modules_names_its_extra(tmp_path: Path) -> None:
     (tmp_path / 'lab').mkdir()
     install = "install: {extra: lab, modules: [json, veriphy_no_such_module]}\n"
     (tmp_path / 'lab' / 'pack.yaml').write_text(f'version: 1\nname: lab\n{install}')
-    message = "the pack 'lab' needs veriphy_no_such_module: pip install 'veriphy\\[lab\\]'"
+    message = "Install the lab pack with pip install 'veriphy\\[lab\\]'."
     with pytest.raises(PackError, match=message):
         resolve(_workspace(tmp_path, 'version: 1\npacks: [./lab]\n'))
 
@@ -82,11 +82,11 @@ def test_a_local_pack_without_lean(tmp_path: Path) -> None:
 
 def test_unknown_and_missing_packs(tmp_path: Path) -> None:
     """Refuse an unknown pack name, and a pack requiring a pack that does not exist, naming them."""
-    with pytest.raises(PackError, match="no pack is named 'nosuch'"):
+    with pytest.raises(PackError, match="There is no pack named 'nosuch'"):
         resolve(_workspace(tmp_path, 'version: 1\npacks: [nosuch]\n'))
     (tmp_path / 'lonely').mkdir()
     (tmp_path / 'lonely' / 'pack.yaml').write_text('version: 1\nname: lonely\nrequires: [absent]\n')
-    with pytest.raises(PackError, match="no pack is named 'absent'"):
+    with pytest.raises(PackError, match="There is no pack named 'absent'"):
         resolve(_workspace(tmp_path, 'version: 1\npacks: [./lonely]\n'))
 
 

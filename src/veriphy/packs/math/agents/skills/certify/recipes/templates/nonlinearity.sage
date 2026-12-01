@@ -3,7 +3,7 @@ SCRIPT = {
     'serves': 'certify',
     'technique': 'a failure of map_zero, map_smul or map_add at points Sage finds',
     'goal': '¬ ∃ f : K →ₗ[K] K, ∀ x, f x = g x, or the bilinear ¬ ∃ f : V →ₗ[K] W →ₗ[K] K, ∀ x y, f x y = g x y',
-    'description': 'Sage tests the linear laws on g; Lean specialises the failing law of f at the points and computes.',
+    'description': 'Sage tests the linear laws on g. Lean specialises the failing law of f at the points and computes.',
     'inputs': {},
 }
 

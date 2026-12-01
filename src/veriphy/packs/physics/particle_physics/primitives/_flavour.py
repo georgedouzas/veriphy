@@ -64,7 +64,7 @@ def prediction(inputs: dict[str, object]) -> dict[str, object]:
     observable, arguments, coefficients = str(inputs['observable']), _arguments(inputs), _coefficients(inputs)
     if observable not in flavio.classes.Observable.instances:
         close = [n for n in flavio.classes.Observable.instances if observable.lower()[:6] in n.lower()][:5]
-        error = f"flavio has no observable '{observable}'; close names: {', '.join(close)}"
+        error = f"flavio has no observable '{observable}'. Close names: {', '.join(close)}"
         return {'status': 'failed', 'error': error}
     np.random.seed(0)
     if coefficients:
@@ -98,7 +98,7 @@ def run(inputs: dict[str, object]) -> dict[str, object]:
     to_eft, to_basis = str(inputs.get('to_eft') or eft), str(inputs.get('to_basis') or basis)
     ran = point.match_run(scale=float(str(inputs['to_scale'])), eft=to_eft, basis=to_basis)
     name = str(inputs['coefficient'])
-    # the result holds the coefficients that are not zero; the basis names every one it has
+    # the result holds the coefficients that are not zero, but the basis names every one it has
     if name not in wilson.wcxf.Basis[to_eft, to_basis].all_wcs:
         return {'status': 'failed', 'error': f"{to_eft} in the {to_basis} basis has no coefficient '{name}'"}
     value = complex(ran.dict.get(name, 0))
@@ -133,7 +133,7 @@ def pdg(inputs: dict[str, object]) -> dict[str, object]:
         found = found or particle.Particle.from_name(name)
     except (particle.ParticleNotFound, particle.InvalidParticle):
         close = [p.name for p in particle.Particle.finditer(name.split('(', maxsplit=1)[0])][:5]
-        error = f"the PDG tables have no particle '{name}'; close names: {', '.join(close)}"
+        error = f"the PDG tables have no particle '{name}'. Close names: {', '.join(close)}"
         return {'status': 'failed', 'error': error}
     attribute, unit = PROPERTIES[wanted]
     value = getattr(found, attribute)

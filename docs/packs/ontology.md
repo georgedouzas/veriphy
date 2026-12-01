@@ -21,7 +21,7 @@ validate: conforms
   record: .veriphy/runs/validate/….json
 $ veriphy layers step check-concepts thesaurus.ttl
 check-concepts thesaurus.ttl: conforms
-  concepts: education is "educational attainment"; social-trust is "social trust"
+  concepts: education is "educational attainment", social-trust is "social trust"
   record: .veriphy/runs/check-concepts/….json
 ```
 

@@ -1,14 +1,14 @@
 # Lorentz algebra membership (Physlib)
 
-Applies when the `physlib` pack is active (Physlib is imported; `#veriphy translations` lists `physlib`).
+Applies when the `physlib` pack is active (Physlib is imported, and `#veriphy translations` lists `physlib`).
 
 ## When to use
 
 - The goal states that an explicit matrix lies in Physlib's `lorentzAlgebra`, the Lie subalgebra of
   `Matrix (Fin 1 ⊕ Fin 3) (Fin 1 ⊕ Fin 3) ℝ` of `A` with `Aᵀ * η = -η * A`.
-- The matrix is written by blocks, `Matrix.fromBlocks a b c d`, with the time block first; the pack records the
+- The matrix is written by blocks, `Matrix.fromBlocks a b c d`, with the time block first. The pack records the
   metric signature `+---` (`minkowskiMatrix = diag(1, -1, -1, -1)`).
-- Sage checks the criterion first when `A` is filled in; Lean then rewrites by `lorentzAlgebra.mem_iff` and
+- Sage checks the criterion first when `A` is filled in. Lean then rewrites by `lorentzAlgebra.mem_iff` and
   `minkowskiMatrix.as_block`, multiplies the blocks, and closes each block entrywise.
 
 ## Template
@@ -22,7 +22,7 @@ SCRIPT = {
     'serves': 'certify',
     'technique': "membership in Physlib's lorentzAlgebra by its criterion Aᵀ η = -η A, checked block by block",
     'goal': 'Matrix.fromBlocks A B C D ∈ lorentzAlgebra, with explicit blocks (Fin 1 ⊕ Fin 3 indices)',
-    'description': "Sage checks the criterion in the pack's metric convention; Lean rewrites by lorentzAlgebra.mem_iff.",
+    'description': "Sage checks the criterion in the pack's metric convention. Lean rewrites by lorentzAlgebra.mem_iff.",
     'inputs': {},
 }
 
@@ -58,10 +58,10 @@ example : Matrix.fromBlocks !![(0 : ℝ)] !![1, 0, 0] !![1; 0; 0] (0 : Matrix (F
 
 ## Failure modes
 
-- **"not in the Lorentz algebra: Aᵀη + ηA = …":** the matrix fails the criterion; the message shows the defect.
+- **"not in the Lorentz algebra: Aᵀη + ηA = …":** the matrix fails the criterion. The message shows the defect.
   A boost is symmetric between the time and space blocks (`b = cᵀ`), a rotation antisymmetric in the space block.
 - **An unsolved goal such as `1 = -1` in a block:** the same failure found by Lean, block by block, when `A` was
   left out of the Sage check.
 - **"the physlib pack is not active":** Physlib is not imported in the file.
-- **A matrix written as `!![…]` over `Fin 4`:** it has the wrong index type for `lorentzAlgebra`; write it with
+- **A matrix written as `!![…]` over `Fin 4`:** it has the wrong index type for `lorentzAlgebra`. Write it with
   `Matrix.fromBlocks`, or reindex it by `finSumFinEquiv`.

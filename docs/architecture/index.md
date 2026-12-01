@@ -120,7 +120,7 @@ import, and each pack adds its helpers under it (`veriphy.script.algebra`, `veri
 |---|---|---|---|---|
 | 4. Agents | playbooks and skills | they act only through the layers below | `/prove`, `/research` | playbooks, skills |
 | 3. Workflows | step sequences with transitions, as data | the same records give the same next step | `veriphy layers workflow next`, `veriphy layers workflow run` | workflows |
-| 2. Claims | each claim's level from its records; with the `ontology` pack, the claim graph, conventions and reports | they are functions of the records | `veriphy layers claims` | levels, conventions, mounted commands |
+| 2. Claims | each claim's level from its records, and with the `ontology` pack, the claim graph, conventions and reports | they are functions of the records | `veriphy layers claims` | levels, conventions, mounted commands |
 | 1. Steps | a primitive with declared inputs and a record | inputs are hashed and outputs recorded | `veriphy layers step <verb>` | steps, digest scopes |
 | 0. Primitives | typed, pinned operations on tools | same input and seed, same output | `veriphy layers primitive run`, `#veriphy` | tools, primitives |
 
@@ -136,7 +136,7 @@ A **primitive** is one typed operation, with schemas and a trust class: `lean.ch
 primitive is run in one of two ways:
 
 - **a Python function**, called in-process (`module:function`): everything Veriphy can do in its own interpreter,
-  such as SHACL validation, `oo-horn`'s verdict, and Lean through `lake env lean`;
+  such as SHACL validation, `oo-horn`'s verdict, and Lean through `lake env lean`,
 - **a files tool**: a command, run once per call, that reads its input file and writes one JSON result to `{out}`,
   such as SageMath (`sage -python -m veriphy.packs.math.primitives.sage call <method>`) or an empirical analysis.
 
@@ -316,15 +316,15 @@ select a pack whose modules are missing.
 | `ontology` | a source's claims as a graph | the claim graph, its reasoner, `oo-horn` (`horn.check`), `shacl.validate`, `validate`, `reason`, `appendix`, `check-concepts`, `check-ontology`, `verify-paper`, the `research` skill, and the claims commands it mounts under `veriphy layers claims` |
 | `math` | mathematics in Lean | Lean (`lean.check`, `lean.serialize`, `lean.levels`, the `lean-imports` scope), SageMath, its script helpers, the recipes, the translation tables, `check`, `levels`, `sample`, `certify`, `record-proof`, the four levels from `oracle-test` to `certificate`, `check-math`, the `prove` and `certify` skills |
 | `statistics` | analyses of data | the authors' Python analysis as a tool, `reproduce`, `robustness`, `check-p-value`, `check-mean` (SciPy), `recomputed` < `reproduced` < `robust`, `check-statistics`, the `reproduce` skill |
-| `social-science` | surveys and studies | `check-reliability` (pingouin), the `sampling` convention, `check-social-science`; requires `statistics` and `ontology` |
-| `economics` | economic tables | `recompute` (pandas), the `price-basis` and `seasonal-adjustment` conventions; requires `statistics` |
+| `social-science` | surveys and studies | `check-reliability` (pingouin), the `sampling` convention, `check-social-science`, and requires `statistics` and `ontology` |
+| `economics` | economic tables | `recompute` (pandas), the `price-basis` and `seasonal-adjustment` conventions, and requires `statistics` |
 | `physics` | formulas and constants | `check-units` (pint), `check-constant` (SciPy's CODATA), `dimensionally-consistent` |
-| `life-sciences` | sequences and terms | `check-sequence` (Biopython), OBO ontologies for `check-concepts` (pronto), `sequence-checked`; requires `ontology` |
+| `life-sciences` | sequences and terms | `check-sequence` (Biopython), OBO ontologies for `check-concepts` (pronto), `sequence-checked`, and requires `ontology` |
 | `chemistry` | molecules and reactions | `check-molecule`, `check-reaction` (RDKit), `structure-checked` |
 | `number-theory`, `group-theory`, `graph-theory` | subfields of mathematics | PARI, GAP and Sage's graphs, run under Sage: `check-factorization`, `check-class-number`, `check-group`, `check-graph`, granting `oracle-test` |
-| `particle-physics`, `general-relativity` | subfields of physics | flavio, wilson and the PDG tables; EinsteinPy: `prediction-recomputed`, `curvature-checked` |
+| `particle-physics`, `general-relativity` | subfields of physics | flavio, wilson and the PDG tables, and EinsteinPy: `prediction-recomputed`, `curvature-checked` |
 | `genomics` | a subfield of the life sciences | pysam: `check-variant`, `check-coverage`, `genomic-data-checked` |
-| `econometrics`, `epidemiology` | subfields of economics and statistics | linearmodels; lifelines: `check-regression`, `check-hazard-ratio`, `check-median-survival` |
+| `econometrics`, `epidemiology` | subfields of economics and statistics | linearmodels, and lifelines: `check-regression`, `check-hazard-ratio`, `check-median-survival` |
 
 A subfield's pack is nested in its field's, and builds on it without naming it in `requires`. Every shipped pack has
 the same parts: its `pack.yaml` in a fixed order, `primitives/`, a `check-<pack>` workflow, a playbook
@@ -332,7 +332,7 @@ the same parts: its `pack.yaml` in a fixed order, `primitives/`, a `check-<pack>
 
 The resolved config is the framework pack, then each chosen pack after the packs it needs, then the workspace's
 `veriphy.yaml`. A later value overrides an earlier one key by key, and `null` removes an entry. With no file, a
-workspace has the framework pack alone. A field brings its own pack; the `economics` pack recomputes a statistic with pandas:
+workspace has the framework pack alone. A field brings its own pack. The `economics` pack recomputes a statistic with pandas:
 
 ```yaml
 version: 1
@@ -363,10 +363,10 @@ workflows:
 
 `veriphy config check` refuses a config that breaks a rule:
 
-- every tool is pinned, and every random primitive says how it takes a seed;
-- every primitive's schemas load, and every step names a primitive and a digest scope that exist;
-- a step grants only levels of its primitive's trust class, and the levels form one order;
-- a workflow names only steps the config defines;
+- every tool is pinned, and every random primitive says how it takes a seed,
+- every primitive's schemas load, and every step names a primitive and a digest scope that exist,
+- a step grants only levels of its primitive's trust class, and the levels form one order,
+- a workflow names only steps the config defines,
 - two packs that do not need each other never define the same entry, and when they do, the check names both and
   the workspace file decides.
 

@@ -2,7 +2,7 @@
 
 Data are multiplicity free, on labels `0 … n-1` (the unit first). F-symbols are given by their values where they differ
 from 1 (every other admissible symbol is 1, inadmissible ones 0), R-symbols likewise. Exact values in `ℚ(√5)` or
-`ℚ(ζ₁₆)` go to Lean as rational coefficients on the power basis of `ζ = √5` or `ζ₁₆`; `decide +kernel` checks
+`ℚ(ζ₁₆)` go to Lean as rational coefficients on the power basis of `ζ = √5` or `ζ₁₆`, and `decide +kernel` checks
 associativity, unit, duals, the pentagon and the hexagons on those coefficients, on admissible labels, and the asset's
 theorems give the equations at every `ζ` with the same minimal relation, in any `ℚ`-algebra.
 """
@@ -106,7 +106,7 @@ def fusion_rules(cartan_type: str, level: int) -> Fusion:
 def fibonacci() -> Fusion:
     """Return the Fibonacci category's fusion data, with F-symbols in a gauge over `ℚ(√5)`.
 
-    The only nontrivial F-matrix is `F^{τττ}_τ`; its entries are solved from the pentagon equations with the gauge
+    The only nontrivial F-matrix is `F^{τττ}_τ`. Its entries are solved from the pentagon equations with the gauge
     fixed by `(F^{τττ}_τ)_{1τ} = 1`.
 
     Returns:
@@ -137,8 +137,8 @@ def fibonacci() -> Fusion:
 def ising() -> Fusion:
     """Return the Ising category's fusion data, with F- and R-symbols over `ℚ(ζ₁₆)`.
 
-    The labels and rules are SU(2) at level 2 (`1`, `σ`, `ψ`); `F^{σσσ}_σ = (1/√2) [[1, 1], [1, -1]]` and
-    `F^{σψσ}_ψ = F^{ψσψ}_σ = -1`; `R^{σσ}_1 = ζ₁₆⁻¹`, `R^{σσ}_ψ = ζ₁₆³`, `R^{σψ}_σ = R^{ψσ}_σ = -i`, `R^{ψψ}_1 = -1`.
+    The labels and rules are SU(2) at level 2 (`1`, `σ`, `ψ`). `F^{σσσ}_σ = (1/√2) [[1, 1], [1, -1]]` and
+    `F^{σψσ}_ψ = F^{ψσψ}_σ = -1`. `R^{σσ}_1 = ζ₁₆⁻¹`, `R^{σσ}_ψ = ζ₁₆³`, `R^{σψ}_σ = R^{ψσ}_σ = -i`, `R^{ψψ}_1 = -1`.
     (SU(2) at level 2 itself has the opposite sign of `F^{σσσ}_σ` and other R-symbols: a different braided category
     with the same fusion rules.)
 
@@ -251,7 +251,7 @@ def coefficients(x: FieldElement | int, which: str) -> list[FieldElement]:
         which: `'rational'`, `'sqrt5'` or `'zeta16'`.
 
     Returns:
-        The coefficients; empty for zero.
+        The coefficients, or empty for zero.
 
     Examples:
         >>> coefficients(SQRT5.gen() / 2 - 1, 'sqrt5')
@@ -376,13 +376,13 @@ def _failure(data: Fusion, *, braided: bool) -> str | None:
 def fusion_proof(data: Fusion, *, braided: bool, root: bool = True) -> Lean:
     """Return a proof of a goal `FusionData.IsFusion (RepData.toData E ζ)` (or `IsBraidedFusion`) for explicit `E`.
 
-    Sage checks the data first, naming what fails; the kernel then checks the goal's own `E` (a definition or the
+    Sage checks the data first, naming what fails. The kernel then checks the goal's own `E` (a definition or the
     literal of `fusion_data_term`), so the data must be Sage's in the goal's gauge (see `gauge_mismatch`).
 
     Args:
         data: The fusion data the goal states.
         braided: Whether the goal is `IsBraidedFusion`.
-        root: Whether `ζ` is the field's standard root (`root_fact`); otherwise a hypothesis `hζ : ζ ^ m = …` must be
+        root: Whether `ζ` is the field's standard root (`root_fact`). Otherwise a hypothesis `hζ : ζ ^ m = …` must be
             in the context.
 
     Returns:
@@ -408,13 +408,13 @@ def gauge_proof(reference: Fusion, target: Fusion, u: Gauge, *, root: bool = Tru
     """Return a proof of a goal `FusionData.GaugeRelated (E.toData ζ) (E'.toData ζ) (eval U) (eval Uinv)`.
 
     The goal's gauge functions are `fun a b c => FusionData.Coeffs.eval ζ (U a b c)` with `U` the lookup that
-    `gauge_term(u, data)` prints; Sage checks that `u` relates the data, the kernel checks the goal's.
+    `gauge_term(u, data)` prints. Sage checks that `u` relates the data, the kernel checks the goal's.
 
     Args:
         reference: The data in Sage's gauge.
         target: The data in the goal's gauge.
         u: The gauge (from `find_gauge`).
-        root: Whether `ζ` is the field's standard root; otherwise a hypothesis `hζ` must be in the context.
+        root: Whether `ζ` is the field's standard root. Otherwise a hypothesis `hζ` must be in the context.
 
     Returns:
         The tactic.
@@ -469,7 +469,7 @@ def _gauge_failure(reference: Fusion, target: Fusion, u: Gauge) -> str | None:
 def fusion_facts(data: Fusion, *, braided: bool, symbols: bool = True) -> Lean:
     """Return the fact that the data form a fusion category (and a braided one), checked in Sage, then by the kernel.
 
-    The kernel checks the equations once on coefficient lists, on admissible labels; the asset's theorems give them
+    The kernel checks the equations once on coefficient lists, on admissible labels, and the asset's theorems give them
     in every `ℚ`-algebra at every `ζ` with `ζ ^ m = r` (`ζ² = 5` for `ℚ(√5)`, `ζ⁸ = -1` for `ℚ(ζ₁₆)`), so the fact
     applies over `ℝ` or `ℂ` and at every Galois conjugate.
 
@@ -497,7 +497,7 @@ def fusion_facts(data: Fusion, *, braided: bool, symbols: bool = True) -> Lean:
     m, r, _ = FIELDS[data.field]
     bundle = 'IsBraidedFusion' if braided else 'IsFusion'
     check = 'isBraidedFusion' if braided else 'isFusion'
-    # the kernel decides the pruned equations on coefficients; the asset's theorems give the full ones at every ζ
+    # the kernel decides the pruned equations on coefficients, and the asset's theorems give the full ones at every ζ
     return tactic(
         f'have hfusion : ∀ {{K : Type}} [CommRing K] [Algebra ℚ K] (ζ : K), ζ ^ {m} = algebraMap ℚ K ({r}) →\n'
         f'    FusionData.{bundle} (FusionData.RepData.toData {term} ζ) :=\n'
@@ -520,7 +520,7 @@ def gauge_transform(data: Fusion, u: Gauge) -> Fusion:
     """Return the data in another gauge.
 
     `(F'^{abc}_d)_{ef} = u^{ab}_e u^{ec}_d / (u^{bc}_f u^{af}_d) (F^{abc}_d)_{ef}` and
-    `R'^{ab}_c = u^{ba}_c / u^{ab}_c R^{ab}_c`; unlisted `u` are 1.
+    `R'^{ab}_c = u^{ba}_c / u^{ab}_c R^{ab}_c`. Unlisted `u` are 1.
 
     Args:
         data: The fusion data.
@@ -560,7 +560,7 @@ def gauge_transform(data: Fusion, u: Gauge) -> Fusion:
 def find_gauge(reference: Fusion, target: Fusion) -> Gauge | None:
     """Return a gauge taking the reference data to the target's, or `None` when they are not gauge equivalent.
 
-    The unknowns `u^{ab}_c` (one per admissible triple, nonzero) satisfy polynomial equations; gauge freedom left over
+    The unknowns `u^{ab}_c` (one per admissible triple, nonzero) satisfy polynomial equations. Gauge freedom left over
     (gauges fixing the data) is spent by setting unknowns to 1 while the system stays consistent, and the remaining
     finite system is solved in the data's field.
 

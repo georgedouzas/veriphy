@@ -92,7 +92,7 @@ def test_layers_config_and_packs(tmp_path: Path) -> None:
     def commands(*argv: str) -> list[str]:
         """Return the commands the help of `veriphy --root <tmp> <argv> --help` lists, in its order."""
         shown = runner.invoke(group, ['--root', str(tmp_path), *argv, '--help']).output
-        # a command's row starts two spaces in; a description wrapped onto the next line starts further in
+        # a command's row starts two spaces in, and a description wrapped onto the next line starts further in
         return re.findall(r'^  (\S+)', shown.split('Commands:')[1], re.MULTILINE)
 
     assert commands() == ['config', 'help', 'layers', 'pack']

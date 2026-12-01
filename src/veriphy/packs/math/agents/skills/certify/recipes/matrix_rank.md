@@ -18,7 +18,7 @@ SCRIPT = {
     'serves': 'certify',
     'technique': 'rank bounds from a non-singular minor (below) and a factorisation A = B * C (above)',
     'goal': 'Matrix.rank A = r, r ≤ Matrix.rank A or Matrix.rank A ≤ r, for an explicit matrix A over a field',
-    'description': "Sage computes the rank, a minor and a rank factorisation; Lean checks the minor's determinant and the product.",
+    'description': "Sage computes the rank, a minor and a rank factorisation. Lean checks the minor's determinant and the product.",
     'inputs': {},
 }
 
@@ -48,5 +48,5 @@ example : Matrix.rank !![(1 : ℚ), 2, 3; 2, 4, 6] = 1 := by
 
 ## Failure modes
 
-- **"every r × r minor is singular":** the stated rank is too large; the message gives Sage's rank.
-- **The upper bound fails:** the stated rank is too small; `print` shows the rank Sage computes.
+- **"every r × r minor is singular":** the stated rank is too large. The message gives Sage's rank.
+- **The upper bound fails:** the stated rank is too small. `print` shows the rank Sage computes.

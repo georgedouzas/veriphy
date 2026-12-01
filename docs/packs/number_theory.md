@@ -26,4 +26,4 @@ check-class-number x^2 + 23: refused
 
 A factorization is a product of primes and powers, `2^3 * 3 * 5`. Primality is PARI's `isprime`, a proof by APR-CL or
 ECPP, not a probable-prime test. A class number comes from `bnfinit`, which assumes GRH, then `bnfcertify`, which
-removes the assumption; a class group PARI cannot certify leaves the claim `undecided`.
+removes the assumption. A class group PARI cannot certify leaves the claim `undecided`.

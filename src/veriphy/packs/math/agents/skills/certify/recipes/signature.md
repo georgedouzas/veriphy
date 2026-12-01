@@ -4,7 +4,7 @@
 
 - The goal is `Veriphy.Linear.HasSignature S p q z` for an explicit symmetric matrix over `ℚ`: an invertible `P` with
   `Pᵀ * S * P` diagonal, with `p` positive, `q` negative and `z` zero entries.
-- Sage finds `P` by symmetric Gaussian elimination; Lean checks `det P ≠ 0`, the congruence entry by entry and the
+- Sage finds `P` by symmetric Gaussian elimination. Lean checks `det P ≠ 0`, the congruence entry by entry and the
   counts by kernel evaluation. That the counts do not depend on `P` (Sylvester's law of inertia) is not part of the
   statement, and not certified.
 
@@ -19,7 +19,7 @@ SCRIPT = {
     'serves': 'certify',
     'technique': 'an explicit congruence P^T S P = diag(d) by symmetric Gaussian elimination',
     'goal': 'Veriphy.Linear.HasSignature S p q z, for an explicit symmetric matrix S over ℚ',
-    'description': 'Sage finds P and d and counts the signs; Lean checks det P ≠ 0, the congruence and the counts.',
+    'description': 'Sage finds P and d and counts the signs. Lean checks det P ≠ 0, the congruence and the counts.',
     'inputs': {},
 }
 
@@ -48,5 +48,5 @@ example : Veriphy.Linear.HasSignature !![(1 : ℚ), 0, 0, 0; 0, -1, 0, 0; 0, 0, 
 
 ## Failure modes
 
-- **The counts fail:** the stated signature is wrong; the template prints the counts Sage finds.
+- **The counts fail:** the stated signature is wrong. The template prints the counts Sage finds.
 - **"the matrix is not symmetric":** symmetrise the form first.

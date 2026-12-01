@@ -115,7 +115,7 @@ veriphy layers step robustness <script> <data> --variation <variations>
 
 - `<script>` (required): the analysis script, defining run(data, inputs)
 - `<data>` (required): the data
-- `--variation` (required): a variation declared before running, such as "y ~ x + z"; repeat for each
+- `--variation` (required): a variation declared before running, such as "y ~ x + z". Repeat for each
 - `--sha256` (optional): the data's SHA-256, as the claim names it: other data is refused
 - `--seed` (optional): the seed of the random draws
 
@@ -130,7 +130,7 @@ veriphy layers step check-reliability <data> --item <items>
 ```
 
 - `<data>` (required): the survey data
-- `--item` (required): a column of the scale; repeat for each
+- `--item` (required): a column of the scale. Repeat for each
 - `--claimed` (optional): the alpha the study reports
 
 It reports evidence, and grants no level.
@@ -156,10 +156,10 @@ on conventions that exclude each other.
 
 For each claim, report:
 
-- the claim and where the source states it;
+- the claim and where the source states it,
 - each step's result in its own words (`agrees`, `differs`, `accepted`, `refused`), with what it found and what the
-  claim says;
-- the level with its trust class, as `claims list` prints it;
+  claim says,
+- the level with its trust class, as `claims list` prints it,
 - the records' paths, from the steps' output.
 
 ## Rules

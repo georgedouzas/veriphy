@@ -3,13 +3,13 @@
 ## When to use
 
 - The goal is a fact about a Lie algebra **given by explicit matrices**:
-  - a bracket of explicit matrices, `⁅!![…], !![…]⁆ = !![…]`;
-  - bracket relations of named matrices, such as the table of 𝔰𝔩₂, `⁅h, e⁆ = 2 • e ∧ ⁅e, f⁆ = h`;
-  - a matrix (a Casimir) commuting with each basis matrix;
+  - a bracket of explicit matrices, `⁅!![…], !![…]⁆ = !![…]`,
+  - bracket relations of named matrices, such as the table of 𝔰𝔩₂, `⁅h, e⁆ = 2 • e ∧ ⁅e, f⁆ = h`,
+  - a matrix (a Casimir) commuting with each basis matrix,
   - a determinant or inverse of a mathlib Cartan matrix, `(CartanMatrix.E 8).det = 1`, `CartanMatrix.F₄⁻¹ = !![…]`.
 - Sage does the Lie theory. `structure_constants(basis)` solves `⁅eᵢ, eⱼ⁆ = Σ cᵢⱼₖ eₖ` and reports the first
-  pair whose bracket leaves the span; `killing_form`, `trace_form` and `casimir(basis, form)` give the invariant forms
-  and the quadratic Casimir; `cartan_matrix`, `weyl_group_order` and `positive_roots` give root data in mathlib's
+  pair whose bracket leaves the span. `killing_form`, `trace_form` and `casimir(basis, form)` give the invariant forms
+  and the quadratic Casimir. `cartan_matrix`, `weyl_group_order` and `positive_roots` give root data in mathlib's
   conventions (`CartanMatrix.B`, `C` and `F₄` are the transposes of Sage's).
 - Lean receives only finite identities: each relation is checked by the kernel (`VeriphyCheck.bracket_eq_of_check`,
   `commute_of_check`, `det_eq_of_lu_int`, `inv_eq_of_check`) over ℚ or ℤ, or entrywise over ℝ. A structure-constant
@@ -25,8 +25,8 @@ SCRIPT = {
     'name': 'lie_structure',
     'serves': 'certify',
     'technique': "Lie algebra facts of explicit matrices from Sage's Lie theory, each identity checked by Lean",
-    'goal': '⁅A, B⁆ = C; bracket relations or commutations of named matrices (a conjunction); det or ⁻¹ of a CartanMatrix',
-    'description': 'Sage computes structure constants, Casimirs or root data; the kernel or an entrywise proof checks each.',
+    'goal': '⁅A, B⁆ = C, bracket relations or commutations of named matrices (a conjunction), or det or ⁻¹ of a CartanMatrix',
+    'description': 'Sage computes structure constants, Casimirs or root data. The kernel or an entrywise proof checks each.',
     'inputs': {},
 }
 
@@ -56,7 +56,7 @@ def run(goal, inputs):
         proof = steps(bracket_relations(BASIS, NAMES, pairs=pairs, carrier=CARRIER, entrywise_limit=limit), close)
     else:
         residual = goal.expr if goal is not None else None
-        assert residual is not None, 'the goal has no symbolic form; name the matrices in BASIS and NAMES'
+        assert residual is not None, 'the goal has no symbolic form. Name the matrices in BASIS and NAMES'
         assert residual == 0, f'Sage finds the two sides differ by {residual}'
         if CARRIER in ('ℚ', 'ℤ'):
             proof = tactic('exact VeriphyCheck.bracket_eq_of_check (by decide +kernel)')
@@ -95,10 +95,10 @@ example : (CartanMatrix.E 8).det = 1 := by
   over a number field.
 - **"the invariant form is degenerate":** the Killing form of an algebra that is not semisimple. Pass another
   invariant form to `casimir`, such as the trace form of a faithful representation.
-- **"the matrix needs pivoting":** a leading minor vanishes; reorder the rows and columns (a Cartan matrix never
+- **"the matrix needs pivoting":** a leading minor vanishes. Reorder the rows and columns (a Cartan matrix never
   needs it).
 - **An abstract Lie algebra** (a `LieAlgebra` instance with no matrices in the goal, a quotient, a free Lie algebra)
   is out of scope: the bridge needs explicit matrices. Prove such goals with mathlib's Lie theory directly.
-- **Brackets on matrix Lie subalgebras** (`⁅x, y⁆` for `x y : L`) translate through the underlying matrices; mathlib
+- **Brackets on matrix Lie subalgebras** (`⁅x, y⁆` for `x y : L`) translate through the underlying matrices. Mathlib
   makes the associative Lie ring a local instance, so state such goals after
   `attribute [local instance 100] LieRing.ofAssociativeRing`, as mathlib and Physlib do.

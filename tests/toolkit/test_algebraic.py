@@ -73,7 +73,7 @@ def test_consistent_systems_are_refused() -> None:
 
 
 def test_nullstellensatz_and_radical() -> None:
-    """1 = y·x - (x·y - 1); x² = 0 gives x = 0 through the second power."""
+    """1 = y·x - (x·y - 1), and x² = 0 gives x = 0 through the second power."""
     assert '(1 : ℚ) = 0' in str(nullstellensatz_proof(NO_ZERO))
     proof = str(radical_proof(RADICAL))
     assert '((x) - (0)) ^ 2 = 0' in proof

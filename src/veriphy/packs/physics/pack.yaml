@@ -35,7 +35,7 @@ steps:
     help: check that both sides of a formula have the same dimensions, with each symbol's unit
     inputs:
       formula: {help: 'the formula, in Python syntax: "E = m * c**2"'}
-      units: {many: true, flag: --unit, help: 'a symbol and its unit, in pint notation: "c=m/s"; repeat for each'}
+      units: {many: true, flag: --unit, help: 'a symbol and its unit, in pint notation: "c=m/s". Repeat for each'}
       claim: {optional: true, record: true, help: 'the claim, so its level follows the record'}
   check-constant:
     kind: evidence

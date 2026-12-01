@@ -6,7 +6,7 @@ install: {extra: ontology, modules: [rdflib, pyshacl, pyoxigraph]}
 
 primitives:
   horn.check:
-    # oo-horn from the pinned Open Ontologies release, set up on first use; the output names its commit
+    # oo-horn from the pinned Open Ontologies release, set up on first use. The output names its commit
     function: veriphy.packs.ontology.primitives._primitives:horn_check
     trust: checker
     input:

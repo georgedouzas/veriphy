@@ -1,6 +1,6 @@
 """Infeasibility certificates for polynomial systems: Nullstellensatz, radical membership and Positivstellensatz.
 
-Sage searches (Gröbner lifts, an exact LP over products of hypotheses and squares); Lean checks the identity the
+Sage searches (Gröbner lifts, an exact LP over products of hypotheses and squares), and Lean checks the identity the
 certificate states, by `linear_combination` (which accepts inequality facts with nonnegative weights).
 """
 
@@ -46,7 +46,7 @@ def nullstellensatz_proof(problem: Problem) -> Lean:
     """Refute a system of polynomial equalities with no common zero: `1 = Σ gᵢ fᵢ`, from a Gröbner lift.
 
     Args:
-        problem: The problem; its goal is `False` and its equality hypotheses have no common zero.
+        problem: The problem. Its goal is `False` and its equality hypotheses have no common zero.
 
     Returns:
         The tactic.
@@ -78,7 +78,7 @@ def radical_proof(problem: Problem, max_power: int = 8) -> Lean:
     """Prove `p = 0` (the goal `lhs = rhs`) from equalities whose ideal contains a power `pᵏ`.
 
     Args:
-        problem: The problem; its goal is a polynomial equality over a ring without zero divisors.
+        problem: The problem. Its goal is a polynomial equality over a ring without zero divisors.
         max_power: The largest power tried.
 
     Returns:
@@ -129,11 +129,11 @@ def positivstellensatz_proof(
     """Refute a real semialgebraic system: `κ = Σ wₖ Pₖ + Σ hⱼ fⱼ` with every `Pₖ ≤ 0` and `κ > 0`.
 
     The facts `Pₖ` are the inequality hypotheses, their pairwise products and the given squares (by default squares of
-    variables and of their sums and differences); the multipliers `hⱼ` of the equalities are polynomials. An exact LP
-    finds the weights; `linear_combination` checks the identity.
+    variables and of their sums and differences). The multipliers `hⱼ` of the equalities are polynomials. An exact LP
+    finds the weights and `linear_combination` checks the identity.
 
     Args:
-        problem: The problem; its goal is `False` (state a negated goal as a hypothesis first).
+        problem: The problem. Its goal is `False` (state a negated goal as a hypothesis first).
         squares: Polynomials whose squares may enter the certificate.
         multiplier_degree: The degree of the equality multipliers.
 
@@ -175,7 +175,7 @@ def positivstellensatz_proof(
         )
         strict = True
     if weights is None:
-        message = 'no Positivstellensatz certificate of this degree; pass more squares or raise multiplier_degree'
+        message = 'no Positivstellensatz certificate of this degree. Pass more squares or raise multiplier_degree'
         raise CertificateError(message)
     kappa = sum(w * c for w, c in zip(weights, constants, strict=True))
     weighted: list[tuple[object, Lean]] = [(w, proof) for w, (_, _, proof) in zip(weights, facts, strict=False) if w]

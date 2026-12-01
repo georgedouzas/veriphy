@@ -73,7 +73,7 @@ def test_intertwiners_follow_schur() -> None:
 
 
 def test_projectors_and_refusals() -> None:
-    """Projectors of ½ ⊗ ½ have ranks 3 and 1; a non-diagonalizable matrix is refused."""
+    """Projectors of ½ ⊗ ½ have ranks 3 and 1, and a non-diagonalizable matrix is refused."""
     e, f, h = tensor_representation(SL2, SL2)
     ranks = sorted(p.rank() for _, p in eigen_projectors(e * f + f * e + h * h / 2))
     assert ranks == [1, 3]
@@ -128,7 +128,7 @@ ONE = identity_matrix(QQ, 1)
 
 
 def test_naturality_squares_per_generator() -> None:
-    """Summing coordinates is natural from S₃'s permutation representation to the trivial one; a projection is not."""
+    """Summing coordinates is natural from S₃'s permutation representation to the trivial one. A projection is not."""
     proof = naturality_proof(matrix(QQ, [[1, 1, 1]]), [CYCLE, SWAP], [ONE, ONE], rho='perm', sigma='triv', closure='hS')
     assert str(proof).splitlines()[:2] == [
         'refine VeriphyCheck.intertwines_of_closure perm triv _ hS ?_',
@@ -139,7 +139,7 @@ def test_naturality_squares_per_generator() -> None:
 
 
 def test_natural_isomorphisms_need_an_inverse() -> None:
-    """An invertible transformation gets both inverse facts; a singular one is refused."""
+    """An invertible transformation gets both inverse facts, and a singular one is refused."""
     assert 'have hUT' in str(natural_iso_facts(matrix(QQ, [[1, 1], [0, 1]])))
     with pytest.raises(CertificateError, match='not invertible'):
         natural_iso_facts(matrix(QQ, [[1, 1], [1, 1]]))

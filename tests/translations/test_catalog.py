@@ -47,7 +47,7 @@ def test_list_prints_project_entries_and_reports_invalid_files(
     assert captured.out.splitlines() == [
         'project | translations/gamma.json | Real.Gamma | gamma | pos #0',
         'project | translations/gamma.json | rw [Real.Gamma_add_one] | Real.Gamma | #0 ≠ 0',
-        'project | translations/override.json | Real.exp | myexp |   (conflicts with the mathlib entry; not loaded)',
+        'project | translations/override.json | Real.exp | myexp |   (conflicts with the mathlib entry, not loaded)',
     ]
     assert "translations/incomplete.json: missing field 'sage'" in captured.err
     assert 'translations/broken.json: not valid JSON' in captured.err

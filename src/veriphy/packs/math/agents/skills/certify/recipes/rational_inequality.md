@@ -20,7 +20,7 @@ SCRIPT = {
     'serves': 'certify',
     'technique': 'clear denominators, then a sum of squares on the numerator',
     'goal': 'lhs ≤ rhs or lhs < rhs, with rational functions of real or rational atoms',
-    'description': 'Write rhs - lhs = N / D in Sage with D > 0; prove 0 ≤ N by squares and conclude by div_nonneg.',
+    'description': 'Write rhs - lhs = N / D in Sage with D > 0. Prove 0 ≤ N by squares and conclude by div_nonneg.',
     'inputs': {},
 }
 
@@ -46,10 +46,10 @@ def run(goal, inputs):
         return None if w is None else [(c, q) for c, q in zip(w, [R(1)] + [R(h) for h in HINTS]) if c != 0]
 
     squares = squares_of(N)
-    assert squares is not None, f'no sum of squares for the numerator {N}; supply candidate squares in HINTS'
+    assert squares is not None, f'no sum of squares for the numerator {N}. Supply candidate squares in HINTS'
     strict = goal.rel == 'lt'
     assert not strict or N.constant_coefficient() > 0 or any(c > 0 and q.degree() == 0 for c, q in squares), \
-        'a strict goal needs a positive constant in the numerator; use hint_search'
+        'a strict goal needs a positive constant in the numerator. Use hint_search'
     n_text, d_text = polynomial(N, problem), symbolic(den, problem)
     proof = steps(
         tactic(f'have hD : 0 < {d_text} := by {D_PROOF}'),
@@ -83,6 +83,6 @@ example (x : ℝ) : x / (x ^ 2 + 1) ≤ 1 / 2 := by
 - **`positivity` fails on `0 < D`:** the denominator's sign comes from a hypothesis. Set `D_PROOF`, for example
   `nlinarith [hy]`.
 - **`field_simp; ring` fails on `key`:** a denominator is not known to be nonzero. `field_simp` needs a fact for each
-  one; add `have` facts first (see `field_simp_clearing` in the `certify` skill).
-- **A strict goal:** the numerator must be strictly positive. The template asserts a positive constant; otherwise use
+  one. Add `have` facts first (see `field_simp_clearing` in the `certify` skill).
+- **A strict goal:** the numerator must be strictly positive. The template asserts a positive constant. Otherwise use
   `hint_search` with `nlinarith`.

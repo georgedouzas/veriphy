@@ -16,7 +16,7 @@ CLAIM_ARGUMENT = Argument(
     option=True,
 )
 _STEPS: dict[str, Step] = {}
-# the pack that registered each step; a step of no pack is always available
+# the pack that registered each step. A step of no pack is always available
 _OWNERS: dict[str, str] = {}
 
 
@@ -53,7 +53,7 @@ def registered() -> dict[str, Step]:
 
 
 def _import_layer(package: str, layer: str) -> None:
-    """Import a pack's layer subpackage, so it registers its steps; a pack without that layer is skipped."""
+    """Import a pack's layer subpackage, so it registers its steps. A pack without that layer is skipped."""
     module = f'{package}.{layer}'
     try:
         importlib.import_module(module)
@@ -66,7 +66,7 @@ def load_steps(root: Path | None = None) -> dict[str, Step]:
     """Import the selected packs' layer subpackages, so each registers its steps, and return their steps.
 
     Args:
-        root: The workspace whose `veriphy.yaml` selects the packs; every installed pack when `None`.
+        root: The workspace whose `veriphy.yaml` selects the packs, or every installed pack when `None`.
 
     Returns:
         The selected packs' steps, by name.
@@ -118,7 +118,7 @@ def step_packs(root: Path | None = None) -> dict[str, str]:
     """Return the pack, or `veriphy.yaml`, that defines each step of a workspace.
 
     Args:
-        root: The workspace; every installed pack when `None`.
+        root: The workspace, or every installed pack when `None`.
 
     Returns:
         Each step's source, by name.

@@ -13,7 +13,7 @@ levels:
 tools:
   sage:
     # one Sage process per call, in the Python that runs Veriphy, which has Sage: passagemath's, from veriphy[math],
-    # or a SageMath distribution's; VERIPHY_SAGE_SESSION names a development copy of the session, as for the Lean bridge
+    # or a SageMath distribution's. VERIPHY_SAGE_SESSION names a development copy of the session, as for the Lean bridge
     contract: files
     run: ['{python}', '{env:VERIPHY_SAGE_SESSION|-m veriphy.packs.math.primitives.sage}']
     version: {command: [version], pattern: 'version ([0-9.]+)'}

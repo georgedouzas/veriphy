@@ -52,7 +52,7 @@ def recorded(tmp_path: Path) -> Path:
 def test_listing_names_the_level(recorded: Path, capsys: pytest.CaptureFixture[str]) -> None:
     """`tests` lists each record with its level and counts."""
     main(['tests', '--root', str(recorded)])
-    assert capsys.readouterr().out.startswith('expGe: oracle-test (0 kernel, 3 oracle; seed 0, Sage ')
+    assert capsys.readouterr().out.startswith('expGe: oracle-test (0 kernel, 3 oracle, seed 0, Sage ')
 
 
 def test_rerun_holds(recorded: Path, capsys: pytest.CaptureFixture[str]) -> None:

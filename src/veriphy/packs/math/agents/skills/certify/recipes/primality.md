@@ -20,7 +20,7 @@ SCRIPT = {
     'serves': 'certify',
     'technique': 'Pratt certificate, checked by the kernel',
     'goal': "Nat.Prime p for an explicit p, beyond norm_num's primality extension",
-    'description': 'Sage factors p - 1 recursively; VeriphyCheck.prime_of_pratt checks the certificate by decide +kernel.',
+    'description': 'Sage factors p - 1 recursively. VeriphyCheck.prime_of_pratt checks the certificate by decide +kernel.',
     'inputs': {},
 }
 
@@ -46,8 +46,8 @@ example : Nat.Prime 1000000000000000000000000000000000012397 := by
 
 ## Failure modes
 
-- **"the goal must be Nat.Prime p for an explicit numeral p":** the statement is symbolic in `p`; this recipe
+- **"the goal must be Nat.Prime p for an explicit numeral p":** the statement is symbolic in `p`. This recipe
   certifies one number.
 - **"p is not prime":** the message shows the factorization.
-- **Slow checks:** hundreds of digits make the certificate tree deep; the kernel's arithmetic is exact but grows with
+- **Slow checks:** hundreds of digits make the certificate tree deep. The kernel's arithmetic is exact but grows with
   the size.

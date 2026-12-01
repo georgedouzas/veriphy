@@ -21,7 +21,7 @@ SCRIPT = {
     'serves': 'certify',
     'technique': 'fundamental theorem of calculus with an antiderivative from Sage',
     'goal': '∫ x in a..b, f x = v, with f elementary (polynomials, exp, log, sin, cos, sqrt, powers)',
-    'description': "Sage finds F with F' = f and checks F b - F a = v; Lean proves HasDerivAt F f and evaluates the bounds.",
+    'description': "Sage finds F with F' = f and checks F b - F a = v. Lean proves HasDerivAt F f and evaluates the bounds.",
     'inputs': {},
 }
 
@@ -48,12 +48,12 @@ example : ∫ x in (0 : ℝ)..1, (x ^ 2 + 2 * x) = 4 / 3 := by
 
 ## Failure modes
 
-- **"the integral is …, not the goal's value":** the stated value is wrong; Sage's value is in the message.
-- **"Sage finds no elementary antiderivative":** the integrand has none (`exp (-x²)`), or Sage needs help; split
+- **"the integral is …, not the goal's value":** the stated value is wrong. Sage's value is in the message.
+- **"Sage finds no elementary antiderivative":** the integrand has none (`exp (-x²)`), or Sage needs help. Split
   the integral, or substitute (`intervalIntegral.integral_comp_mul_left`) before the template.
 - **"the goal has no interval integral the translation could read":** the integral is over a set or a measure, not
   `a..b`, or its integrand has a function outside the tables.
 - **The derivative step stays open:** the integrand needs an identity to match its antiderivative's derivative beyond
-  the power-reduction and double-angle formulas; prove `HasDerivAt` by hand with `has_deriv_at`.
-- **The value step stays open:** a trigonometric value at a non-integer multiple of `π` (`sin (π / 3)`); state it as
+  the power-reduction and double-angle formulas. Prove `HasDerivAt` by hand with `has_deriv_at`.
+- **The value step stays open:** a trigonometric value at a non-integer multiple of `π` (`sin (π / 3)`). State it as
   a fact (`Real.sin_pi_div_three`) before the template's step.

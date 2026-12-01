@@ -11,7 +11,7 @@ from veriphy.packs.math.primitives.lean._runner import TIMEOUT_S, lake, run_lean
 
 AXIOMS_MARKER = 'veriphy-axioms '
 PROBLEM_MARKER = 'veriphy-problem '
-# prepended to the source `check` runs; the appended script needs it, and line numbers are shifted back
+# prepended to the source `check` runs. The appended script needs it, and line numbers are shifted back
 PRELUDE = 'import Lean\n'
 AXIOMS_SCRIPT = """
 

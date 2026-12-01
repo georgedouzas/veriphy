@@ -5,7 +5,7 @@ checks come as a *pack*, and each pack's libraries come with an extra of the sam
 
 ## A field's checks
 
-Install the extra of each pack you need. `ontology` is a cross-domain pack, a method any field can use; the others
+Install the extra of each pack you need. `ontology` is a cross-domain pack, a method any field can use. The others
 are domain packs:
 
 ```sh
@@ -16,7 +16,7 @@ pip install 'veriphy[statistics]'
 |---|---|---|
 | `ontology` | rdflib, pySHACL, pyoxigraph | the claim graph: what claims rest on, conventions, clashes |
 | `math` | passagemath (SageMath, with PARI and GAP) | proofs in Lean, sampling statements |
-| `number-theory`, `group-theory`, `graph-theory` | `math` | factorizations and class numbers; finite groups; graph invariants |
+| `number-theory`, `group-theory`, `graph-theory` | `math` | factorizations and class numbers, finite groups, graph invariants |
 | `statistics` | pandas, SciPy, statsmodels | rerunning analyses, checking p-values and means |
 | `social-science` | `statistics`, `ontology`, pingouin | the reliability of scales, constructs against a thesaurus |
 | `economics` | `statistics` | statistics of published tables |
@@ -33,17 +33,18 @@ pip install 'veriphy[statistics]'
 `all` leaves out `math`, because passagemath would shadow a SageMath distribution you may have installed Veriphy into.
 Add it when you want it: `pip install 'veriphy[all,math]'`.
 
-Then select the packs in your workspace's `veriphy.yaml`. No pack is selected by default:
+Then select the packs in your workspace. No pack is selected by default. `pack add` writes them to `veriphy.yaml`:
 
-```yaml
-version: 1
-packs: [statistics]
+```console
+$ veriphy pack add statistics
+core        the framework every workspace has: the level none, and the steps that record what agents write
+statistics  an analysis rerun from its own script and data, its robustness, and reported p-values and means, with pandas, SciPy and statsmodels
 ```
 
 A workspace can't select a pack whose libraries are missing. Every command then says which extra to install:
 
 ```text
-error: the pack 'chemistry' needs rdkit: pip install 'veriphy[chemistry]'
+Error: Install the chemistry pack with pip install 'veriphy[chemistry]'.
 ```
 
 ## Mathematics

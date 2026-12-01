@@ -59,7 +59,7 @@ def test_answer_request_run_does_not_leak_assumptions(ok: Ok) -> None:
 
 def test_run_function_returns_found(ok: Ok) -> None:
     """Call `run(goal, inputs)` and take the proof from its `found(...)`."""
-    # goal is the goal proposition; the whole problem stays `problem`
+    # goal is the goal proposition, and the whole problem stays `problem`
     script = "SCRIPT = {'name': 'cofactor', 'serves': 'certify', 'inputs': {}}\n\ndef run(goal, inputs):\n"
     script += "    return found(linear_combination([(x0 + x1 + 3, hyp(problem, 'h'))], problem))"
     result = ok('run', problem=PROBLEM, script=script)

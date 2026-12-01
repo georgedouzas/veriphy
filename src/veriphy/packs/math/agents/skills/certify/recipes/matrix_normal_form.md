@@ -20,7 +20,7 @@ SCRIPT = {
     'serves': 'certify',
     'technique': 'Smith and Jordan normal forms with explicit transformation matrices and inverses',
     'goal': 'a statement about the Smith form, Jordan form or diagonalization of an explicit matrix',
-    'description': 'Sage computes the form and the transformations; the kernel checks U A V = D or A P = P J and the inverses.',
+    'description': 'Sage computes the form and the transformations. The kernel checks U A V = D or A P = P J and the inverses.',
     'inputs': {},
 }
 
@@ -56,5 +56,5 @@ example : True := by
 - **"fill in MATRIX":** copy the template and fill in the matrix.
 - **"the eigenvalues are not all rational":** work over a number field (`quadratic_context`, `field_matrix_identity`)
   for the identity `A * P = P * J`.
-- **A rectangular matrix:** the kernel checkers are for square matrices; pad, or prove the product identities
+- **A rectangular matrix:** the kernel checkers are for square matrices. Pad, or prove the product identities
   entrywise.

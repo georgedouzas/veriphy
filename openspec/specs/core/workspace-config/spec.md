@@ -1,7 +1,7 @@
 # core/workspace-config Specification
 
 ## Purpose
-Configure a workspace with one optional `veriphy.yaml` that selects packs, by name or path, and overrides any entry; packs load in the order they require and merge as JSON Merge Patches (RFC 7396), and the digest of the resolved configuration enters every record.
+Configure a workspace with one optional `veriphy.yaml` that selects packs, by name or path, and overrides any entry. Packs load in the order they require and merge as JSON Merge Patches (RFC 7396), and the digest of the resolved configuration enters every record.
 
 ## Requirements
 

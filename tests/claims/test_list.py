@@ -31,9 +31,9 @@ def test_list_keeps_the_highest_level_of_each_claim(tmp_path: Path, capsys: pyte
 
 
 def test_list_says_when_no_record_names_a_claim(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
-    """Say how to name a claim when no record does."""
+    """Say that no claim has a record yet."""
     main(['--root', str(tmp_path), 'layers', 'claims', 'list'])
-    assert 'give a step --claim <name>' in capsys.readouterr().out
+    assert capsys.readouterr().out == 'No claim has a record yet.\n'
 
 
 def test_every_step_takes_a_claim(tmp_path: Path) -> None:

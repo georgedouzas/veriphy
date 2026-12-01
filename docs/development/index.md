@@ -23,7 +23,7 @@ environment you can follow the next steps:
 - `uv run nox -s tests` runs pytest and the doctests on SageMath's interpreter.
 - In `src/veriphy/packs/math/lean/`, `lake build VeriphyTest` runs the tactic suite against live Sage, with replay
   on, `lake build VeriphyTest.Kit` runs the kit tests, which need no Sage, and `lake build VeriphyCheck` builds the
-  checkers; `src/veriphy/packs/math/lean/VeriphyTest/Check.lean` tests them without Sage.
+  checkers. `src/veriphy/packs/math/lean/VeriphyTest/Check.lean` tests them without Sage.
 
 ## How the pieces fit
 
@@ -31,7 +31,7 @@ environment you can follow the next steps:
 |---|---|
 | Extract the goal and every nameable hypothesis (polynomial forms where they exist, Lean text always) | `withLenientProblem`, `src/veriphy/packs/math/lean/Veriphy/Kit/Problem.lean` |
 | Send the problem and the script to the Sage session (one Sage process per Lean process) | `Kit.run (Bridge.run …)`, `src/veriphy/packs/math/lean/Veriphy/Bridge.lean` |
-| Run the script with `problem` and the toolkit bound; read the `found(...)` it returns | `run`, `src/veriphy/packs/math/primitives/sage/methods/_scripts.py` |
+| Run the script with `problem` and the toolkit bound, and read the `found(...)` it returns | `run`, `src/veriphy/packs/math/primitives/sage/methods/_scripts.py` |
 | Parse the block, run exactly that, reject `sorry` and non-standard axioms, replay, emit | `veriphy certify`, `closeAndEmit` in `src/veriphy/packs/math/lean/Veriphy/Kit/Family.lean` |
 
 ## Layout
@@ -94,11 +94,11 @@ a linear combination of hypotheses, a sum of squares, a witness, a factorization
 substitution, a list a kernel checker reads. A module such as `_sos` exists because "a sum of squares plus a
 positive combination" is one such shape that many problems reduce to. A new mathematical area earns a module when it
 brings a new shape, or when emitting an existing shape for it is hard to get right (`_ode` reuses `_derivative`'s
-chains; `_reflect` packs data for the `VeriphyCheck` checkers). Otherwise it is a recipe.
+chains, and `_reflect` packs data for the `VeriphyCheck` checkers). Otherwise it is a recipe.
 
 ## Adding a core translation entry
 
-The core table (`mathlib` namespace) is `coreTable` in `src/veriphy/packs/math/lean/Veriphy/Kit/Table.lean`; the Python toolkit reads a JSON
+The core table (`mathlib` namespace) is `coreTable` in `src/veriphy/packs/math/lean/Veriphy/Kit/Table.lean`. The Python toolkit reads a JSON
 copy.
 
 1. Add the function, constant, coercion or rewrite entry, with its domain conditions and an example.

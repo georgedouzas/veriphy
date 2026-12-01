@@ -12,4 +12,4 @@ granting `oracle-test`.
 
 #### Scenario: The Petersen graph
 - **WHEN** a claim says the Petersen graph is Hamiltonian
-- **THEN** it is refused with "it is not hamiltonian"; its chromatic number 3 is accepted
+- **THEN** it is refused with "it is not hamiltonian", and its chromatic number 3 is accepted

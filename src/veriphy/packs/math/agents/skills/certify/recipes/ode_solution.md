@@ -6,7 +6,7 @@
   (iterated for higher orders), and either
   - a hypothesis `hx : x = fun s => …` gives `x` explicitly, or
   - the goal asks for a solution: `∃ x : ℝ → ℝ, (∀ t, ODE) ∧ x t₀ = y₀ ∧ deriv x t₀ = y₁ …`.
-- `#veriphy translate` shows the equation with `F_x(t)` and `diff(F_x(s_), s_, k)`; a Physlib `∂ₜ` translates the
+- `#veriphy translate` shows the equation with `F_x(t)` and `diff(F_x(s_), s_, k)`. A Physlib `∂ₜ` translates the
   same way when the `physlib` pack is active.
 - Sage is not trusted with the solution. Its `desolve` (with the initial conditions) only proposes the witness. The
   proof states each derivative of the solution as a fact `dₖ : deriv (fun s => Bₖ₋₁) = fun s => Bₖ`, proved by
@@ -24,7 +24,7 @@ SCRIPT = {
     'serves': 'certify',
     'technique': 'ODE solution checked by differentiation',
     'goal': 'an equation in deriv x with x defined by a hypothesis `hx : x = fun s => …`, or ∃ x, (∀ t, ODE) ∧ conditions',
-    'description': 'Sage solves (desolve) or takes the stated x; derivative facts, rewriting and ring/field_simp check it.',
+    'description': 'Sage solves (desolve) or takes the stated x. Derivative facts, rewriting and ring/field_simp check it.',
     'inputs': {},
 }
 
@@ -57,7 +57,7 @@ example : ∃ x : ℝ → ℝ, (∀ t, deriv x t = 2 * x t) ∧ x 0 = 3 := by
 example (ω x₀ v₀ : ℝ) (hω : ω ≠ 0) :
     ∃ x : ℝ → ℝ, (∀ t, deriv (deriv x) t + ω ^ 2 * x t = 0) ∧ x 0 = x₀ ∧ deriv x 0 = v₀ := by
   veriphy certify "ode_solution.sage"
--- the witness is fun s => x₀ * Real.cos (s * ω) + v₀ * Real.sin (s * ω) / ω; `hω` lets field_simp clear 1/ω
+-- the witness is fun s => x₀ * Real.cos (s * ω) + v₀ * Real.sin (s * ω) / ω, and `hω` lets field_simp clear 1/ω
 ```
 
 ## Failure modes
@@ -65,7 +65,7 @@ example (ω x₀ v₀ : ℝ) (hω : ω ≠ 0) :
 - **A residual goal such as `Real.exp (t * 3) * 9 = Real.exp (t * 3) * 6`:** the solution does not satisfy the
   equation. Lean shows the equation after rewriting with the derivative facts and normalizing. Check `SOLUTION`, or
   the equation Sage solved (print `problem.exists_function`).
-- **No closed form:** `desolve` raises, or returns an implicit or integral form. The template cannot proceed; state a
+- **No closed form:** `desolve` raises, or returns an implicit or integral form. The template cannot proceed. State a
   solution in `SOLUTION` if one is known (a series truncation does not solve the equation), or prove the goal with
   mathlib's existence theorems (`IsPicardLindelof`) instead.
 - **A solution valid only on a subinterval** (`log s`, `sqrt s`, `1 / s`): the derivative facts are stated at every
@@ -73,7 +73,7 @@ example (ω x₀ v₀ : ℝ) (hω : ω ≠ 0) :
   interval (`∀ t > 0, …`) and prove it pointwise with the `derivative` recipe, or choose a solution defined on all
   of ℝ.
 - **A missing nonzero condition** (`the derivative needs 'ω ≠ 0'`, or `field_simp` leaving a division): add the
-  hypothesis to the goal, or a proof to `PROOFS`. Sage's `desolve` divides by parameters it assumes nonzero; the
+  hypothesis to the goal, or a proof to `PROOFS`. Sage's `desolve` divides by parameters it assumes nonzero. The
   problem's `≠ 0` and sign hypotheses are passed to it as assumptions.
 - **"no hypothesis `x = fun s => …` defines a function of the goal":** the definition is not a hypothesis
   `x = fun s => …`. Rewrite `x`'s definition into that form (`funext`), or `subst` it first.

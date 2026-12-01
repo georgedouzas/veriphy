@@ -39,7 +39,7 @@ it to mean: SciPy recomputes a p-value, Biopython reads a FASTA file, RDKit read
 
 | Pack | Field | Steps | Levels | Install |
 |---|---|---|---|---|
-| [`math`](math.md) | mathematics, and mathematical physics, in Lean | `check`, `levels`, `sample`, `record-proof` | `oracle-test` < `kernel-test` < `lean-proof` < `certificate` | `veriphy[math]`: passagemath; Lean |
+| [`math`](math.md) | mathematics, and mathematical physics, in Lean | `check`, `levels`, `sample`, `record-proof` | `oracle-test` < `kernel-test` < `lean-proof` < `certificate` | `veriphy[math]`: passagemath and Lean |
 | [`statistics`](statistics.md) | analyses of data, and the statistics papers report | `reproduce`, `robustness`, `check-p-value`, `check-mean` | `recomputed` < `reproduced` < `robust` | `veriphy[statistics]`: pandas, SciPy, statsmodels |
 | [`social-science`](social_science.md) | surveys and studies: their scales and constructs | `check-reliability`, and the `statistics` steps | those of `statistics` | `veriphy[social-science]`: `ontology`, pingouin |
 | [`economics`](economics.md) | the tables of economic papers | `recompute`, and the `statistics` steps | those of `statistics` | `veriphy[economics]` |
@@ -99,8 +99,8 @@ a Lean project that uses Veriphy's tactics selects `packs: [math]`.
 
 A pack is named in one of three ways:
 
-- the name of a shipped pack: `math`, `statistics`, `life-sciences`;
-- the name a Python package registers under the `veriphy.packs` entry point, for a pack published on PyPI;
+- the name of a shipped pack: `math`, `statistics`, `life-sciences`,
+- the name a Python package registers under the `veriphy.packs` entry point, for a pack published on PyPI,
 - the path of a directory holding a `pack.yaml`: `./packs/epidemiology`, for a pack of your own.
 
 `veriphy pack list` shows the packs a workspace uses, and `veriphy config show` shows everything they declare, with
@@ -224,7 +224,7 @@ fresh Python process, so nothing they import leaks into Veriphy:
 ```yaml
 tools:
   python:
-    contract: files              # run once per call; the primitive's command names its files
+    contract: files              # run once per call, and the primitive's command names its files
     run: ['{python}', '{pack}/primitives/runner.py']
     version: {command: [--version]}
     timeout: 600
@@ -236,7 +236,7 @@ primitives:
     command: ['{file:script}', '{file:data}', '{seed}', '{out}', '{file:variation}']
 ```
 
-`{pack}` is the pack's directory and `{python}` the Python that runs Veriphy; the program writes its result, as JSON,
+`{pack}` is the pack's directory and `{python}` the Python that runs Veriphy. The program writes its result, as JSON,
 to `{out}`. A program that answers in words of its own, such as `found` or `missing`, names the one that means success
 with `accepts: [found]` on the step. Without it, `veriphy config check` refuses the step, since every answer would
 grant the level.
@@ -247,7 +247,7 @@ grant the level.
 |---|---|
 | `levels` | what a successful check establishes: `trust`, `above`, `description` |
 | `tools` | external programs: `run`, `pin`, `version`, `timeout` |
-| `primitives` | single operations: a Python `function`, or a `tool` with its `command`; `trust`, `input` and `output` schemas |
+| `primitives` | single operations: a Python `function`, or a `tool` with its `command`, and `trust`, `input` and `output` schemas |
 | `steps` | checks that are recorded: `kind`, `primitive`, `inputs`, `grants`, `compare`, `accepts`, `seed`, `status`, `help` |
 | `scopes` | what a step's digest covers for an input, beyond a value, a file or a directory |
 | `conventions` | aspects whose choices exclude each other |
@@ -270,7 +270,7 @@ Every shipped pack has the same parts, and a test checks them. A pack of your ow
 | `primitives/` | the Python its primitives call |
 | `agents/skills/<pack>/SKILL.md` | its skill: how an agent checks the pack's claims, run as `/veriphy:<pack>` |
 | `agents/skills/<name>/` | any other skills, for longer jobs, each with its `SKILL.md` and the files it uses |
-| a docs page | a title, an introduction and examples; the Install, Steps, Levels, Conventions, Workflows and Agents sections are generated from `pack.yaml` |
+| a docs page | a title, an introduction and examples. The Install, Steps, Levels, Conventions, Workflows and Agents sections are generated from `pack.yaml` |
 | examples | `claims.md`, the claims its page checks, and their data |
 
 ### Publishing a pack

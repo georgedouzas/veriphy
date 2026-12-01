@@ -28,7 +28,7 @@ def test_smith_form_and_unimodular_transforms() -> None:
 
 
 def test_jordan_form_and_refusal() -> None:
-    """A P = P J with a nontrivial block; irrational eigenvalues are refused."""
+    """A P = P J with a nontrivial block, and irrational eigenvalues are refused."""
     a = matrix(QQ, [[5, 4, 2, 1], [0, 1, -1, -1], [-1, -1, 3, 0], [1, 1, -1, 2]])
     j, p, _ = jordan_certificate(a)
     assert a * p == p * j
@@ -38,7 +38,7 @@ def test_jordan_form_and_refusal() -> None:
 
 
 def test_exponentials() -> None:
-    """The nilpotent series stops at the index; a non-diagonalizable matrix is refused."""
+    """The nilpotent series stops at the index, and a non-diagonalizable matrix is refused."""
     n = matrix(QQ, [[0, 1, 2], [0, 0, 3], [0, 0, 0]])
     assert nilpotency_index(n) == 3
     assert nilpotency_index(matrix(QQ, [[1]])) is None

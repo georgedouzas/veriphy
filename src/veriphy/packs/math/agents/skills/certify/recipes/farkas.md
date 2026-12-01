@@ -18,7 +18,7 @@ SCRIPT = {
     'serves': 'certify',
     'technique': 'Farkas refutation (exact LP)',
     'goal': 'False, or a ≤ b / a < b, from linear hypotheses (=, ≤, <) over an ordered field',
-    'description': 'Find exact multipliers making the hypotheses sum to a contradictory constant; norm_num refutes it.',
+    'description': 'Find exact multipliers making the hypotheses sum to a contradictory constant, and norm_num refutes it.',
     'inputs': {},
 }
 
@@ -67,4 +67,4 @@ example (a b c : ℚ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c)
 - **"refute needs the problem carrier type":** no hypothesis or goal fixed the type. State one hypothesis over the field
   explicitly.
 - **`norm_num at hκ` leaves a goal:** κ came out as zero with a non-strict combination. That means the LP was
-  degenerate; report it.
+  degenerate. Report it.

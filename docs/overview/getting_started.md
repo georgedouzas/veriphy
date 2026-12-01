@@ -21,10 +21,15 @@ published their data, `survey.csv`, and their analysis script, `analysis.py`. Do
 a new directory, and tell Veriphy which pack to use:
 
 ```console
-$ printf 'version: 1\npacks: [social-science]\n' > veriphy.yaml
+$ veriphy pack add social-science
+core            the framework every workspace has: the level none, and the steps that record what agents write
+statistics      an analysis rerun from its own script and data, its robustness, and reported p-values and means, with pandas, SciPy and statsmodels
+ontology        a source's claims as a graph, with what each rests on, the conventions it assumes, and reasoning checked by oo-horn
+social-science  a study's scales and constructs: their reliability with pingouin, and their concepts against a thesaurus
 ```
 
-That file makes the directory a *workspace*: the place where Veriphy runs its checks and keeps its records.
+This writes `veriphy.yaml`, which makes the directory a *workspace*: the place where Veriphy runs its checks and keeps
+its records.
 
 ## Check a number
 

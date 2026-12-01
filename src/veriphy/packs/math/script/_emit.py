@@ -481,8 +481,8 @@ def sum_by_induction(variable: str, index_set: str = 'range', lower: int = 0) ->
         )
     if index_set not in ('Icc', 'Ico') or lower not in (0, 1):
         message = (
-            f'sum_by_induction handles range, and Icc or Ico from 0 or 1, not {index_set} from {lower}; '
-            'rewrite the sum with Finset.sum_Ico_eq_sum_range first'
+            f'sum_by_induction handles range, and Icc or Ico from 0 or 1, not {index_set} from {lower}. '
+            'Rewrite the sum with Finset.sum_Ico_eq_sum_range first'
         )
         raise VeriphyError(message)
     if index_set == 'Icc' or lower == 0:

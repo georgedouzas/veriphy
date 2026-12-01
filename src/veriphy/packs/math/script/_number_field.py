@@ -1,6 +1,6 @@
 """Exact number fields for certificates: ℚ(√d), cyclotomic fields and ℚ(α), rendered for Lean with their generators.
 
-Sage computes in the field; Lean sees the generator as a term (`Real.sqrt 2`, a primitive root `ζ`, a parameter `α`)
+Sage computes in the field, and Lean sees the generator as a term (`Real.sqrt 2`, a primitive root `ζ`, a parameter `α`)
 with the polynomial relation it satisfies. An identity is proved by normalizing (`ring_nf`), rewriting each power of
 the generator at or above the relation's degree by its reduced form (each such fact proved by `linear_combination`
 from the relation), and normalizing again: the reduced form of an element is unique, so a true identity closes.
@@ -36,7 +36,7 @@ class FieldContext:
 
     Args:
         generator: The generator's Lean text, such as `Real.sqrt 2`, `ζ` or `α`.
-        modulus: Its minimal polynomial over ℚ, in `x`; `None` for a transcendental parameter.
+        modulus: Its minimal polynomial over ℚ, in `x`, or `None` for a transcendental parameter.
         fact: The name of the Lean fact `modulus(generator) = 0` (or `Real.sqrt d ^ 2 = d`), when there is one.
         setup: The tactic establishing the fact, or nothing when the goal's hypotheses already state it.
     """
@@ -143,7 +143,7 @@ def cyclotomic_context(n: int, zeta: str = 'ζ', primitive: str | None = 'hζ', 
         return FieldContext(zeta, modulus, name, None)
     factored = factor(n)
     if len(factored) != 1:
-        message = f'Φ_{n}(ζ) = 0 follows from IsPrimitiveRoot only for prime powers; state it as a hypothesis {name}'
+        message = f'Φ_{n}(ζ) = 0 follows from IsPrimitiveRoot only for prime powers. State it as a hypothesis {name}'
         raise CertificateError(message)
     p, k = factored[0]
     setup = '\n'.join(
@@ -168,7 +168,7 @@ def parameter_context(name: str = 'α') -> FieldContext:
         name: The parameter's Lean text.
 
     Returns:
-        The context; denominators need `≠ 0` hypotheses, which `field_simp` uses.
+        The context. Denominators need `≠ 0` hypotheses, which `field_simp` uses.
     """
     return FieldContext(name, None, None, None)
 
@@ -319,5 +319,5 @@ def check_matrix_identity(lhs: Matrix, rhs: Matrix) -> None:
         CertificateError: If they differ, showing the difference.
     """
     if lhs != rhs:
-        message = f'the identity fails in Sage; the difference is\n{lhs - rhs}'
+        message = f'the identity fails in Sage. The difference is\n{lhs - rhs}'
         raise CertificateError(message)

@@ -3,7 +3,7 @@ SCRIPT = {
     'serves': 'certify',
     'technique': 'linear independence from a non-singular minor, dependence from a relation, spans from coordinates',
     'goal': 'LinearIndependent K v, ¬ LinearIndependent K v, or span K (range v) = span K (range w) or = ker A.mulVecLin',
-    'description': 'Sage finds the minor, the relation or the coordinates; Lean checks them by evaluation.',
+    'description': 'Sage finds the minor, the relation or the coordinates. Lean checks them by evaluation.',
     'inputs': {},
 }
 

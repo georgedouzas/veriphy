@@ -42,7 +42,7 @@ steps:
       data: {scope: file, path: true, help: 'the data, a row per subject, as CSV'}
       duration: {help: the column of times to the event or to censoring}
       event: {help: 'the column saying whether the event happened: 1 or 0'}
-      covariates: {many: true, flag: --covariate, help: "a covariate of the model; repeat for each, the claim's first"}
+      covariates: {many: true, flag: --covariate, help: "a covariate of the model. Repeat for each, the claim's first"}
       claimed: {type: number, optional: true, record: true, help: 'the hazard ratio the claim reports'}
       claim: {optional: true, record: true, help: 'the claim, so its level follows the record'}
   check-median-survival:

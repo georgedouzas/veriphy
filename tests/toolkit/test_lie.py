@@ -69,7 +69,7 @@ def test_open_and_dependent_bases_are_refused() -> None:
 
 
 def test_forms_and_casimir() -> None:
-    """The Killing form of 𝔰𝔩₂ is four times the trace form; the Casimirs are scalars that commute."""
+    """The Killing form of 𝔰𝔩₂ is four times the trace form, and the Casimirs are scalars that commute."""
     assert killing_form(structure_constants(SL2)) == 4 * trace_form(SL2)
     assert casimir(SL2) == QQ(3) / 8 * identity_matrix(QQ, 2)
     assert casimir(SL2, trace_form(SL2)) == QQ(3) / 2 * identity_matrix(QQ, 2)

@@ -23,7 +23,7 @@ from veriphy.packs.math.script import (
 
 
 def test_canonical_commutator_and_its_failure() -> None:
-    """[d/dx, x] = 1 holds; [d/dx, x] = 2 is refused with the difference."""
+    """[d/dx, x] = 1 holds, and [d/dx, x] = 2 is refused with the difference."""
     c = Coordinates(1)
     d, x = c.partial(0), c.multiplication(c.symbols[0])
     proof = str(operator_identity(commutator(d, x), c.scalar(1), c))
@@ -33,7 +33,7 @@ def test_canonical_commutator_and_its_failure() -> None:
 
 
 def test_angular_momentum_needs_symmetry_and_second_order() -> None:
-    """[L₁, L₂] = -L₃ uses the symmetry of second derivatives; third-order identities in several variables fail."""
+    """[L₁, L₂] = -L₃ uses the symmetry of second derivatives, but third-order identities in several variables fail."""
     c = Coordinates(3)
 
     def angular(j: int, k: int) -> object:
@@ -82,7 +82,7 @@ def test_ladder_commutators_from_the_canonical_relation() -> None:
 
 
 def test_ladder_refusals_and_proof_names() -> None:
-    """Unknown operator names are refused; the proof names the goal's index and oscillator."""
+    """Unknown operator names are refused, and the proof names the goal's index and oscillator."""
     with pytest.raises(CertificateError, match='unknown operators'):
         ladder_combination({'n': 1})
     proof = str(ladder_commutator_proof(index='j', oscillator='H'))

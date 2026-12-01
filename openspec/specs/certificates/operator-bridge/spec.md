@@ -39,8 +39,8 @@ The recipe set SHALL include an `operator_identity` recipe for matrix and differ
 
 ### Requirement: Clifford algebra and gamma-matrix identities
 The toolkit SHALL compute, for explicit gamma matrices in a chosen representation and signature:
-- traces of products of gamma matrices (with `γ⁵`);
-- contraction identities (`γ^μ γ_μ = d`, `γ^μ γ^ν γ_μ = (2 - d) γ^ν`);
+- traces of products of gamma matrices (with `γ⁵`),
+- contraction identities (`γ^μ γ_μ = d`, `γ^μ γ^ν γ_μ = (2 - d) γ^ν`),
 - Fierz rearrangement coefficients.
 
 It SHALL emit entrywise or reflective proofs over ℤ[i], and SHALL check the Clifford relation `{γ^μ, γ^ν} = 2 η^{μν}` first. With the `physlib` pack active, the identities SHALL be stated against Physlib's gamma matrices and metric.

@@ -3,7 +3,7 @@ SCRIPT = {
     'serves': 'certify',
     'technique': "closed forms of matrix exponentials, proved against mathlib's NormedSpace.exp",
     'goal': 'NormedSpace.exp N = E for nilpotent N, or NormedSpace.exp (t • A) = E for A diagonalizable over ℚ',
-    'description': 'A nilpotent series stops; otherwise A = P D P⁻¹ and Matrix.exp_conj, Matrix.exp_diagonal give the entries.',
+    'description': 'A nilpotent series stops. Otherwise A = P D P⁻¹ and Matrix.exp_conj, Matrix.exp_diagonal give the entries.',
     'inputs': {},
 }
 

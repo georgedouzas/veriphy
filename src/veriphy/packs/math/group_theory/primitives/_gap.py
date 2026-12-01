@@ -1,7 +1,7 @@
 """Check claims about finite groups with GAP, as Sage ships it: a group's order, structure and properties.
 
 A group is named by one of GAP's constructors with integer arguments, such as `SmallGroup(12, 3)`,
-`DihedralGroup(8)` or `SymmetricGroup(5)`; nothing else is evaluated. These functions run under Sage, through the math
+`DihedralGroup(8)` or `SymmetricGroup(5)`. Nothing else is evaluated. These functions run under Sage, through the math
 pack's `sage` tool.
 """
 

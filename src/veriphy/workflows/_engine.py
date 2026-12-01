@@ -139,7 +139,7 @@ def flag(argument: Argument) -> str:
 def _params(step: Step, target: str, given: Mapping[str, object], *, claim: bool) -> dict[str, object]:
     """Return a step's parameters from the workflow's inputs, by each input's name or flag, at its type.
 
-    A file target is the first input of a step that is not given it; a claim target is every step's `--claim`.
+    A file target is the first input of a step that is not given it. A claim target is every step's `--claim`.
     """
     params: dict[str, object] = {}
     for argument in step.arguments:

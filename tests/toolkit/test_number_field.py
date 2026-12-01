@@ -49,7 +49,7 @@ def test_reductions_are_exact_divisions() -> None:
 
 
 def test_generator_facts() -> None:
-    """Derive Φₙ(ζ) = 0 from IsPrimitiveRoot for prime powers; ask for it otherwise; refuse a square under √."""
+    """Derive Φₙ(ζ) = 0 from IsPrimitiveRoot for prime powers, ask for it otherwise and refuse a square under √."""
     assert 'Polynomial.cyclotomic_prime_pow_eq_geom_sum' in str(cyclotomic_context(9).setup)
     with pytest.raises(CertificateError, match='prime powers'):
         cyclotomic_context(12)

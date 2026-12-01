@@ -7,8 +7,8 @@ Organizes translation and rewrite entries in namespaces by library (the mathlib 
 
 ### Requirement: Table namespaces by library
 Entries SHALL belong to one of three namespaces:
-- `mathlib`: the core, which refers only to Lean core and mathlib constants and is always active;
-- a library pack named for its library, such as `physlib`, shipped with Veriphy as data;
+- `mathlib`: the core, which refers only to Lean core and mathlib constants and is always active,
+- a library pack named for its library, such as `physlib`, shipped with Veriphy as data,
 - `project`: the entries in the project's `.veriphy/translations/`.
 
 A library pack SHALL be active only when the elaboration environment contains its library's root module. Veriphy SHALL NOT import any library other than mathlib.
@@ -37,10 +37,10 @@ Translation entries SHALL be JSON files in `.veriphy/translations/` at the proje
 
 ### Requirement: Entry format
 A function entry SHALL give:
-- the Lean constant and its arity;
-- the Sage name;
-- the argument and result types it applies to;
-- its domain conditions, by argument;
+- the Lean constant and its arity,
+- the Sage name,
+- the argument and result types it applies to,
+- its domain conditions, by argument,
 - a round-trip example, as a Lean term over named variables.
 
 A rewrite entry SHALL give the lemma name, the functions it applies to, the rewrite direction, its side conditions and a worked example goal. One file MAY hold several entries.

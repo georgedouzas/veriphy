@@ -1,6 +1,6 @@
 """Summation certificates: WZ pairs, Gosper antidifferences and recurrences, with telescoping and induction proofs.
 
-Sympy's Gosper algorithm finds the certificates; Lean checks the summand identity (`field_simp` and `ring` after the
+Sympy's Gosper algorithm finds the certificates, and Lean checks the summand identity (`field_simp` and `ring` after the
 binomial and factorial recurrences), sums it by `Finset.sum_range_sub`, and concludes by induction. Hypergeometric
 terms are given as sympy expressions in `n` and `k` built from rationals, powers, `binomial` and `factorial`.
 """
@@ -25,7 +25,7 @@ def _sympy(e: object) -> sp.Expr:
 
 
 def _render_atom(e: sp.Expr, guards: list[str]) -> str | None:
-    """Return a number, symbol, binomial or factorial as Lean text over ℚ; `None` for anything else."""
+    """Return a number, symbol, binomial or factorial as Lean text over ℚ, or `None` for anything else."""
     if e.is_Integer or e.is_Symbol:
         return f'({e} : ℚ)'
     if e.is_Rational:
@@ -91,7 +91,7 @@ def term_lean(e: sp.Expr) -> str:
 def wz_mate(f: sp.Expr) -> sp.Expr:
     """Return the WZ mate `G` of a summand `F(n, k)` with `Σₖ F(n, k)` constant in `n`.
 
-    `G` satisfies `F(n + 1, k) - F(n, k) = G(n, k + 1) - G(n, k)`; it is Gosper's antidifference in `k` of the left
+    `G` satisfies `F(n + 1, k) - F(n, k) = G(n, k + 1) - G(n, k)`. It is Gosper's antidifference in `k` of the left
     side.
 
     Args:
@@ -126,7 +126,7 @@ def wz_proof(f: sp.Expr, closed_form: sp.Expr, closed_form_lean: str, mate: sp.E
         f: The summand `F(n, k)` (sympy, over `n`, `k`).
         closed_form: `S(n)` (sympy, over `n`).
         closed_form_lean: The Lean text of `S n` as the goal writes it, in `n`.
-        mate: The WZ mate of `F / S`; found by Gosper's algorithm when `None`.
+        mate: The WZ mate of `F / S`, found by Gosper's algorithm when `None`.
 
     Returns:
         The tactic.
@@ -220,7 +220,7 @@ def solve_recurrence(coefficients: Sequence[object], initial: Sequence[object]) 
     equation = a(N + d) - sum(_sympy(c) * a(N + i) for i, c in enumerate(coefficients))
     solution = sp.rsolve(equation, a(N), {a(i): v for i, v in enumerate(initial)})
     if solution is None:
-        message = 'no closed form for the recurrence; guess one with guess_recurrence and check it'
+        message = 'no closed form for the recurrence. Guess one with guess_recurrence and check it'
         raise CertificateError(message)
     return sp.simplify(solution)
 
@@ -285,5 +285,5 @@ def guess_recurrence(terms: Sequence[object], order: int = 2) -> object:
     try:
         return guess(list(terms), ring, order=order)
     except ValueError:
-        message = 'no recurrence of this order fits the terms; give more terms or raise the order'
+        message = 'no recurrence of this order fits the terms. Give more terms or raise the order'
         raise CertificateError(message) from None

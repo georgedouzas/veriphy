@@ -3,7 +3,7 @@ SCRIPT = {
     'serves': 'certify',
     'technique': 'ideal membership (Gröbner cofactors)',
     'goal': 'lhs = rhs, implied by polynomial equality hypotheses',
-    'description': 'Write lhs - rhs as a combination of the equality hypotheses; linear_combination checks it.',
+    'description': 'Write lhs - rhs as a combination of the equality hypotheses, and linear_combination checks it.',
     'inputs': {},
 }
 

@@ -8,7 +8,7 @@ STATISTICS = ('mean', 'median', 'sum', 'growth', 'cagr')
 def statistic(inputs: dict[str, object]) -> dict[str, object]:
     """Return a statistic of a column of a CSV file, in its rows' order.
 
-    `growth` is the growth from the first row to the last, as a fraction; `cagr` is the compound annual growth rate
+    `growth` is the growth from the first row to the last, as a fraction, and `cagr` is the compound annual growth rate
     over `periods` periods (the rows less one by default).
 
     Args:

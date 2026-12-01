@@ -7,8 +7,8 @@ Lets Lean check certificates of research size (248×248 matrices, structure-cons
 
 ### Requirement: Verified reflective checkers
 Veriphy SHALL provide Lean checkers over computable data representations:
-- square matrices over a commutative ring with decidable equality (ℤ, ℚ, number fields given as such), with product, commutator and Lie bracket, trace and equality, including certificates that carry the matrices' rows packed as natural numbers;
-- structure-constant tables, with the Jacobi identity and the bracket of basis elements;
+- square matrices over a commutative ring with decidable equality (ℤ, ℚ, number fields given as such), with product, commutator and Lie bracket, trace and equality, including certificates that carry the matrices' rows packed as natural numbers,
+- structure-constant tables, with the Jacobi identity and the bracket of basis elements,
 - Pratt certificates, for primality.
 
 #### Scenario: Structure-constant table

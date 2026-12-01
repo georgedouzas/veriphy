@@ -1,4 +1,4 @@
-"""Run tools by the `files` contract, one process per call writing one JSON result, checking their pins; no shell."""
+"""Run tools by the `files` contract, one process per call writing one JSON result, checking their pins. No shell."""
 
 import functools
 import json
@@ -99,7 +99,7 @@ def _match_version(tool: Tool, text: str) -> str:
 def check_pin(tool: Tool, reported: str | None) -> Found:
     """Check a tool against its pin, and return what was found.
 
-    A `version` pin compares the reported version; `commit` and `image` pins are checked where the tool is fetched or
+    A `version` pin compares the reported version. `commit` and `image` pins are checked where the tool is fetched or
     started, so here they only name themselves.
 
     Args:
@@ -221,7 +221,7 @@ def run_files(tool: Tool, command: tuple[str, ...], inputs: dict[str, object], s
 
 @functools.cache
 def probe_files(tool: Tool) -> str | None:
-    """Return the version a files tool's probe reports, once per process; `None` without a probe or in an image."""
+    """Return the version a files tool's probe reports, once per process, or `None` without a probe or in an image."""
     if not tool.version.command or (tool.pin is not None and tool.pin.kind == 'image'):
         return None
     try:

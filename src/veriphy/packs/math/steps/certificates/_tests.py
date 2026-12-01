@@ -56,7 +56,7 @@ def describe(path: Path) -> str:
     kernel = sum(1 for i in instances if i.get('kind') == 'kernel')
     oracle = len(instances) - kernel
     return (
-        f"{data.get('target')}: {data.get('level')} ({kernel} kernel, {oracle} oracle; seed {data.get('seed')}, "
+        f"{data.get('target')}: {data.get('level')} ({kernel} kernel, {oracle} oracle, seed {data.get('seed')}, "
         f"Sage {data.get('sage_version')})"
     )
 
@@ -96,14 +96,14 @@ def _runner() -> Callable[[object, str, int], dict[str, object]]:
 def rerun(path: Path, runner: Callable[[object, str, int], dict[str, object]] | None = None) -> list[str]:
     """Rerun a record's script on its recorded problem and compare the oracle verdicts with the record's.
 
-    Kernel instances are rechecked by Lean when the project builds; only the oracle part needs Sage again.
+    Kernel instances are rechecked by Lean when the project builds. Only the oracle part needs Sage again.
 
     Args:
         path: The record file.
-        runner: The test-script runner; the Sage session's when `None`.
+        runner: The test-script runner, or the Sage session's when `None`.
 
     Returns:
-        One line per oracle instance whose verdict or evaluation changed; empty when the record still holds.
+        One line per oracle instance whose verdict or evaluation changed, or empty when the record still holds.
     """
     data = _read(path)
     run = runner if runner is not None else _runner()

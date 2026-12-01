@@ -7,8 +7,8 @@ Lets scripts prove closed forms of hypergeometric and holonomic sums and recurre
 
 ### Requirement: WZ and creative-telescoping certificates
 For a sum `Σₖ F(n, k) = S(n)` with a hypergeometric summand, the toolkit SHALL search for one of:
-- a WZ certificate `R(n, k)`;
-- a Zeilberger telescoper and certificate, giving a recurrence in `n` that `S(n)` satisfies;
+- a WZ certificate `R(n, k)`,
+- a Zeilberger telescoper and certificate, giving a recurrence in `n` that `S(n)` satisfies,
 - a Gosper antidifference, for indefinite sums.
 
 #### Scenario: Binomial sum
@@ -21,9 +21,9 @@ For a sum `Σₖ F(n, k) = S(n)` with a hypergeometric summand, the toolkit SHAL
 
 ### Requirement: Telescoping proofs
 The emitted Lean proof of a summation certificate SHALL:
-- state the summand identity, `F(n+1,k) - F(n,k) = G(n,k+1) - G(n,k)` or its recurrence form;
-- prove it by `field_simp; ring` under the nonzero conditions of the certificate's denominators;
-- sum it with telescoping lemmas;
+- state the summand identity, `F(n+1,k) - F(n,k) = G(n,k+1) - G(n,k)` or its recurrence form,
+- prove it by `field_simp; ring` under the nonzero conditions of the certificate's denominators,
+- sum it with telescoping lemmas,
 - conclude by induction on `n` with the base cases.
 
 #### Scenario: Denominator condition

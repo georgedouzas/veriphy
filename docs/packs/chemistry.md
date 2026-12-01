@@ -23,4 +23,4 @@ check-reaction [H][H] + O=O >> O: refused
 ```
 
 The formula is in Hill order, and the mass, in g/mol, agrees when it rounds to the figure given. A reaction is
-`reactants >> products`, each a SMILES with an optional coefficient; hydrogens are counted whether written or not.
+`reactants >> products`, each a SMILES with an optional coefficient. Hydrogens are counted whether written or not.

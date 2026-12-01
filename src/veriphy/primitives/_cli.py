@@ -7,7 +7,7 @@ from pathlib import Path
 
 import click
 
-from veriphy.core import VeriphyError, find_workspace_root, resolve
+from veriphy.core import VeriphyError, find_workspace_root, nothing_listed, resolve
 from veriphy.primitives._registry import Registry, load_registry
 
 USAGE_EXIT = 2
@@ -22,6 +22,8 @@ def _workspace() -> Registry:
 def _list() -> str:
     """Return one line per primitive."""
     registry = _workspace()
+    if not registry.primitives:
+        return nothing_listed('primitive', resolve(find_workspace_root())) + '\n'
     lines = []
     for name, primitive in sorted(registry.primitives.items()):
         missing = registry.unavailable(name)

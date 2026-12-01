@@ -21,13 +21,13 @@ The toolkit SHALL render a reference to a named hypothesis exactly as the user c
 
 ### Requirement: Proof-step builders
 The toolkit SHALL provide builders for:
-- `linear_combination` sums;
-- `sq_nonneg` and `mul_pos`/`mul_nonneg` terms;
-- `nlinarith`, `positivity`, `field_simp` and `norm_num` calls with hint or simp lists;
-- `rw [show a = b by tac]` steps;
-- `calc` chains;
-- `by_cases`/`rcases` splits with one block per branch;
-- anonymous-constructor witnesses with a side-goal tactic;
+- `linear_combination` sums,
+- `sq_nonneg` and `mul_pos`/`mul_nonneg` terms,
+- `nlinarith`, `positivity`, `field_simp` and `norm_num` calls with hint or simp lists,
+- `rw [show a = b by tac]` steps,
+- `calc` chains,
+- `by_cases`/`rcases` splits with one block per branch,
+- anonymous-constructor witnesses with a side-goal tactic,
 - sequences of steps.
 
 Each builder SHALL return Lean text that parses as a tactic or term of the documented category.

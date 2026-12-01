@@ -25,8 +25,8 @@ The toolkit SHALL search for and emit, from Gröbner bases, Nullstellensatz cert
 
 ### Requirement: Matrix normal forms
 The toolkit SHALL compute and certify:
-- Smith normal forms over ℤ (`U * A * V = D` with `U`, `V` unimodular, proved by explicit inverses);
-- Jordan forms over ℚ or a number field (`P⁻¹ * A * P = J`, proved by `A * P = P * J` and an explicit inverse of `P`);
+- Smith normal forms over ℤ (`U * A * V = D` with `U`, `V` unimodular, proved by explicit inverses),
+- Jordan forms over ℚ or a number field (`P⁻¹ * A * P = J`, proved by `A * P = P * J` and an explicit inverse of `P`),
 - diagonalizations, as Jordan forms with no nontrivial blocks.
 
 #### Scenario: Smith normal form

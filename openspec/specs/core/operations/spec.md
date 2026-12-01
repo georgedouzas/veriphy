@@ -40,10 +40,13 @@ acting on a named claim or the project, and `#veriphy help` SHALL list the verbs
 - **THEN** it lists the step's arguments and options, `--seed`, `--values`, `--points` and `--informal` among them
 
 ### Requirement: One click group
-The `veriphy` command SHALL be one click group with four commands: `layers`, which holds one group per layer in layer
-order (`primitive`, `step`, `claims`, `workflow`, `agents`); `config`; `pack`, which lists the selected packs and holds
-one group per selected pack that declares programs; and `help`. It SHALL list the layer and pack groups without
-importing their modules.
+The `veriphy` command SHALL be one click group with four commands:
+- `layers`, which holds one group per layer in layer order (`primitive`, `step`, `claims`, `workflow`, `agents`),
+- `config`,
+- `pack`, which lists the selected packs and holds one group per selected pack that declares programs,
+- `help`.
+
+It SHALL list the layer and pack groups without importing their modules.
 
 #### Scenario: The top level
 - **WHEN** a user runs `veriphy --help` with the default config

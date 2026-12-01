@@ -58,11 +58,11 @@ checker is built.
    It writes `.veriphy/graph/lean/<prefix>.nt` with the levels and dependencies Lean knows.
 
 6. **Reason and report.** Run, in order:
-   - `veriphy layers step reason`, which must print `verdict: entailed`, else report the status;
+   - `veriphy layers step reason`, which must print `verdict: entailed`, else report the status,
    - `veriphy layers claims excludes` and show the proposals to the caller, who confirms them with
-     `--confirm`;
-   - `veriphy layers claims clashes`;
-   - `veriphy layers claims levels --source <source>`;
+     `--confirm`,
+   - `veriphy layers claims clashes`,
+   - `veriphy layers claims levels --source <source>`,
    - `veriphy layers step appendix <source> --format latex` (or `markdown`).
 
 7. **Report to the caller.** Give the appendix path and, per claim, its group and effective level. Name every clash,

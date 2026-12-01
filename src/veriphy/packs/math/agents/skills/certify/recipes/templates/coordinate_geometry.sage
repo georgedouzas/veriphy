@@ -3,7 +3,7 @@ SCRIPT = {
     'serves': 'certify',
     'technique': 'metrics, Christoffel symbols, Killing vectors, exact forms and contractions in coordinates',
     'goal': 'a statement about CoordinateGeometry.christoffel, IsKilling or extDeriv for an explicit metric or form',
-    'description': "SageManifolds computes the components; Lean proves them from the CoordinateGeometry asset's definitions.",
+    'description': "SageManifolds computes the components. Lean proves them from the CoordinateGeometry asset's definitions.",
     'inputs': {},
 }
 

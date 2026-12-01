@@ -50,6 +50,7 @@ from veriphy.core._packs import (
 )
 from veriphy.core._process import find_tool, run_process
 from veriphy.core._project import PROJECT_DIR_NAME, find_workspace_root, project_dir
+from veriphy.core._selection import Available, available_packs, change_packs, nothing_listed, selected_packs
 from veriphy.core._types import RELATIONS, Coercer, JsonObject, JsonValue, Method
 
 __all__ = [
@@ -64,6 +65,7 @@ __all__ = [
     'RELATIONS',
     'TRUST_CLASSES',
     'WORKSPACE_FILE',
+    'Available',
     'CertificateError',
     'CheckerError',
     'Coercer',
@@ -86,7 +88,9 @@ __all__ = [
     'TableError',
     'ToolError',
     'VeriphyError',
+    'available_packs',
     'canonical_json',
+    'change_packs',
     'check_config',
     'check_install',
     'content_digest',
@@ -98,6 +102,7 @@ __all__ = [
     'level_trust',
     'merge_patch',
     'missing_modules',
+    'nothing_listed',
     'pack_commands',
     'pack_dir',
     'pack_packages',
@@ -105,5 +110,6 @@ __all__ = [
     'read_pack',
     'resolve',
     'run_process',
+    'selected_packs',
     'workflow_entries',
 ]

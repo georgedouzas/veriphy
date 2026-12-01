@@ -106,7 +106,7 @@ def verify_definition(problem: Problem, proofs: Mapping[str, str] | None = None)
     the remaining identity by `ring1`, `field_simp` or `norm_num`.
 
     Args:
-        problem: The problem; its goal is an equation in an unknown function that a hypothesis defines.
+        problem: The problem. Its goal is an equation in an unknown function that a hypothesis defines.
         proofs: Tactics proving nonzero conditions no hypothesis states, by their Lean text.
 
     Returns:
@@ -182,11 +182,11 @@ def solve_exists(
 ) -> Lean:
     """Prove `∃ x, (∀ t, ODE) ∧ conditions` by solving the equation with Sage and checking the solution.
 
-    Sage's `desolve` finds the solution with the initial conditions (or `solution` is used, a body in `s_`); the proof
+    Sage's `desolve` finds the solution with the initial conditions (or `solution` is used, a body in `s_`). The proof
     supplies it as the witness, states its derivatives as facts, and closes each conjunct.
 
     Args:
-        problem: The problem; its goal is an existential over an unknown function.
+        problem: The problem. Its goal is an existential over an unknown function.
         proofs: Tactics proving nonzero conditions no hypothesis states, by their Lean text.
         solution: A solution body in the variable `s_`, instead of Sage's.
 

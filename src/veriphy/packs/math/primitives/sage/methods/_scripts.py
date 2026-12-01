@@ -115,7 +115,7 @@ def _toolkit_names() -> dict[str, object]:
 
 
 def _returned(namespace: dict[str, object], name: str, out: str) -> object:
-    """Return the value of a script's `found(...)`; a `refuted(...)` or `unknown(...)` result raises, naming why."""
+    """Return the value of a script's `found(...)`. A `refuted(...)` or `unknown(...)` result raises, naming why."""
     result = namespace.get(RESULT)
     if isinstance(result, Found):
         return result.value
@@ -168,7 +168,7 @@ def _run_proof_script(problem: object, script: str, timeout_s: int) -> dict[str,
 def run_test_script(problem: object, script: str, timeout_s: int) -> dict[str, object]:
     """Return the instances a test script chooses for a claim's universal binders, with its seed and Sage's version.
 
-    This is the Sage session's `test` method; the test catalog calls it to rerun a record's oracle instances.
+    This is the Sage session's `test` method. The test catalog calls it to rerun a record's oracle instances.
 
     Args:
         problem: The serialized problem of the claim.

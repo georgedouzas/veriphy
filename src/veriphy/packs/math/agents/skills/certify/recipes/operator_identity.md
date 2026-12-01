@@ -7,10 +7,10 @@
   relation entrywise. Gamma-matrix identities (traces, contractions, Fierz) have their own tools:
   `clifford_facts`, `fierz_fact`, checked by the kernel over ℤ[i].
 - **Differential operators:** identities between operators built from multiplications by polynomials and partial
-  derivatives, applied to a test function `ψ`. `Coordinates(n)` gives `partial(i)` and `multiplication(e)`; operators
+  derivatives, applied to a test function `ψ`. `Coordinates(n)` gives `partial(i)` and `multiplication(e)`. Operators
   compose with `*`, add with `+` and `-`, and `commutator(a, b)`. `operator_identity(lhs, rhs, coordinates)` checks the
   identity in Sage on a symbolic `ψ` and proves `(lhs ψ) x = (rhs ψ) x` in Lean: derivatives of products by `simp`
-  with `fun_prop` side conditions, `ring` to close. One variable uses `deriv`; several use
+  with `fun_prop` side conditions, `ring` to close. One variable uses `deriv`, several use
   `fderiv ℝ f y (Pi.single j 1)` and mathlib's symmetry of second derivatives, so second-order identities in several
   variables need `ContDiff ℝ 2 ψ`.
 
@@ -25,7 +25,7 @@ SCRIPT = {
     'serves': 'certify',
     'technique': 'operator identities: matrix commutators entrywise, differential operators on a test function',
     'goal': 'a commutator or composition of explicit matrices, or of differential operators applied to a function ψ',
-    'description': 'Sage computes the commutators; Lean proves matrix ones entrywise and differential ones by derivative lemmas.',
+    'description': 'Sage computes the commutators. Lean proves matrix ones entrywise and differential ones by derivative lemmas.',
     'inputs': {},
 }
 
@@ -64,11 +64,11 @@ commutators and the truncated ladder operators.
 ## Failure modes
 
 - **"fill in MATRICES …":** copy the template and fill in one kind of identity.
-- **"the identity fails in Sage: the two sides differ by …":** the claimed operator identity is wrong; the difference,
+- **"the identity fails in Sage: the two sides differ by …":** the claimed operator identity is wrong. The difference,
   applied to `ψ`, is shown.
 - **"operators in several variables are supported up to second order":** higher orders need the symmetry of higher
-  derivatives; split the identity, or prove it in one variable.
-- **"is not in the span of the matrices":** a commutator leaves the span; add the missing matrix.
+  derivatives. Split the identity, or prove it in one variable.
+- **"is not in the span of the matrices":** a commutator leaves the span. Add the missing matrix.
 - **An unsolved goal after `simp`:** the goal states the operators differently (a library definition, a
-  `ContinuousLinearMap`); unfold them first. Library operators need their unfolding lemmas (for Physlib, the pack's
-  rewrite entries such as `loweringCLM_eq`); operators without such lemmas need them proved first.
+  `ContinuousLinearMap`). Unfold them first. Library operators need their unfolding lemmas (for Physlib, the pack's
+  rewrite entries such as `loweringCLM_eq`). Operators without such lemmas need them proved first.

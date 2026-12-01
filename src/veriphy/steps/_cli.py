@@ -108,6 +108,9 @@ def records(ctx: click.Context, digest: str | None, step: str | None) -> None:
     root = find_workspace_root(ctx.find_root().params.get('root'))
     paths = RecordStore(root).all(step)
     if digest is None:
+        if not paths:
+            sys.stdout.write('No step has run yet.\n')
+            return
         for path in paths:
             record = read_record(path)
             sys.stdout.write(f'{record.step}\t{record.status}\t{path.stem}\n')

@@ -1,7 +1,7 @@
 """The `statistics` pack's composites: `analysis.run` reproduces an analysis, `analysis.robustness` its variations.
 
 Both record the data's SHA-256, and refuse data whose digest differs from the one the claim names, when it names one.
-`analysis.run` runs the authors' script once; `analysis.robustness` runs it again under each declared variation.
+`analysis.run` runs the authors' script once, and `analysis.robustness` runs it again under each declared variation.
 """
 
 import hashlib

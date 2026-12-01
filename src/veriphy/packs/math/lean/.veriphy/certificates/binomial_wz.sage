@@ -3,7 +3,7 @@ SCRIPT = {
     'serves': 'certify',
     'technique': 'Wilf-Zeilberger pairs and Gosper antidifferences, with telescoping and induction proofs',
     'goal': '∑ k ∈ Finset.range (n + 1), F n k = S n (a hypergeometric F), or ∑ k ∈ Finset.range n, f k = S n',
-    'description': "Sympy's Gosper algorithm finds the certificate; Lean checks the summand identity and telescopes.",
+    'description': "Sympy's Gosper algorithm finds the certificate. Lean checks the summand identity and telescopes.",
     'inputs': {},
 }
 

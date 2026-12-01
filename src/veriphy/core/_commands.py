@@ -31,5 +31,5 @@ def run_command(command: click.Command, argv: Sequence[str] | None, prog_name: s
         exc.show()
         raise SystemExit(exc.exit_code) from exc
     except (VeriphyError, OSError) as exc:
-        sys.stderr.write(f'error: {exc}\n')
+        sys.stderr.write(f'Error: {exc}\n')
         raise SystemExit(FAILED) from exc

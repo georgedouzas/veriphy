@@ -136,7 +136,7 @@ def oracle_instance(
         the instance at ['2']: floating-point values cannot decide it; use exact or interval ones
     """
     if relation not in RELATIONS:
-        message = f'unknown relation {relation!r}; use one of {list(RELATIONS)}'
+        message = f'unknown relation {relation!r}. Use one of {list(RELATIONS)}'
         raise CertificateError(message)
     if _floating(lhs) or _floating(rhs):
         shown = [str(v) for v in values]
@@ -173,7 +173,7 @@ class Sampler:
     """Seeded random values for test instances, with the edge cases of the common binder types.
 
     Args:
-        seed: The seed; the test record keeps it, so a run is reproducible.
+        seed: The seed. The test record keeps it, so a run is reproducible.
 
     Examples:
         >>> s = Sampler(7)
@@ -293,7 +293,7 @@ def default_cases(
         The instances.
 
     Raises:
-        CertificateError: If a binder has another type; list the instances by hand then.
+        CertificateError: If a binder has another type. List the instances by hand then.
 
     Examples:
         >>> cases = default_cases([('n', 'ℕ'), ('A', 'Matrix (Fin n) (Fin n) ℚ')], Sampler(0))
@@ -313,7 +313,7 @@ def default_cases(
                 continue
             match = MATRIX.match(kind)
             if match is None:
-                message = f"no default instances for the binder {name} : {kind}; list CASES by hand"
+                message = f"no default instances for the binder {name} : {kind}. List CASES by hand"
                 raise CertificateError(message)
             rows, cols = (int(d) if d.isdigit() else sizes.get(d) for d in match.groups()[:2])
             if rows is None or cols is None:

@@ -5,7 +5,7 @@ from pathlib import Path
 
 import click
 
-from veriphy.core import StepError, find_workspace_root, resolve, workflow_entries
+from veriphy.core import StepError, find_workspace_root, nothing_listed, resolve, workflow_entries
 from veriphy.steps import load_steps
 from veriphy.workflows._engine import explain, is_claim, next_step, run_workflow
 
@@ -26,7 +26,12 @@ def workflow() -> None:
 @click.pass_context
 def list_command(ctx: click.Context) -> None:
     """List each workflow with its steps."""
-    for name, declared in sorted(resolve(_root(ctx)).section('workflows').items()):
+    resolved = resolve(_root(ctx))
+    declared_workflows = resolved.section('workflows')
+    if not declared_workflows:
+        sys.stdout.write(nothing_listed('workflow', resolved) + '\n')
+        return
+    for name, declared in sorted(declared_workflows.items()):
         steps = ', '.join(step for step, _ in workflow_entries(declared))
         sys.stdout.write(f'{name}\t{steps}\n')
 
@@ -70,7 +75,7 @@ def _options(arguments: list[str]) -> dict[str, object]:
 
 @workflow.command(
     name='run',
-    help="run a workflow's steps for a target until an agent step or its end; give the steps' inputs as --name value",
+    help="run a workflow's steps for a target until an agent step or its end, with the steps' inputs as --name value",
     context_settings={'ignore_unknown_options': True},
 )
 @click.argument('workflow')

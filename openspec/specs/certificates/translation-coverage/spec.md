@@ -25,9 +25,9 @@ The coverage command SHALL classify each atom of a translation as a local variab
 
 ### Requirement: Coverage report
 The command SHALL write a JSON report and print a summary with:
-- the number of statements with a relation;
-- the share fully covered;
-- the share covered up to uninterpreted local functions;
+- the number of statements with a relation,
+- the share fully covered,
+- the share covered up to uninterpreted local functions,
 - the 30 most frequent opaque head constants, with their counts and one example statement name each.
 
 #### Scenario: Report for a corpus
@@ -36,8 +36,8 @@ The command SHALL write a JSON report and print a summary with:
 
 ### Requirement: Measured corpora
 A runner, separate from the library build, SHALL measure:
-- Physlib, at a pinned revision compatible with Veriphy's mathlib;
-- Mathlib's `Archive`;
+- Physlib, at a pinned revision compatible with Veriphy's mathlib,
+- Mathlib's `Archive`,
 - mathlib's `Mathlib.Analysis.ODE`, `Mathlib.Algebra.Lie` and `Mathlib.Geometry.Manifold`.
 
 Results SHALL be reported per corpus and per active namespace.

@@ -3,7 +3,7 @@ SCRIPT = {
     'serves': 'certify',
     'technique': 'operator identities: matrix commutators entrywise, differential operators on a test function',
     'goal': 'a commutator or composition of explicit matrices, or of differential operators applied to a function ψ',
-    'description': 'Sage computes the commutators; Lean proves matrix ones entrywise and differential ones by derivative lemmas.',
+    'description': 'Sage computes the commutators. Lean proves matrix ones entrywise and differential ones by derivative lemmas.',
     'inputs': {},
 }
 

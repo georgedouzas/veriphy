@@ -1,9 +1,9 @@
 SCRIPT = {
     'name': 'lie_superalgebra',
     'serves': 'certify',
-    'technique': 'Lie superalgebras of supermatrices or by structure constants; graded brackets and super-Jacobi checked by Lean',
+    'technique': 'Lie superalgebras of supermatrices or by structure constants: graded brackets and super-Jacobi checked by Lean',
     'goal': 'graded brackets of explicit supermatrices, or the super-Jacobi identity of sl(m|n), osp, D(2,1;α), G(3), F(4)',
-    'description': 'Sage builds the brackets (the moment map for the exceptional families); the kernel checks each identity.',
+    'description': 'Sage builds the brackets (the moment map for the exceptional families). The kernel checks each identity.',
     'inputs': {},
 }
 

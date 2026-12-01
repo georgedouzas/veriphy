@@ -67,7 +67,7 @@ def _endpoint_facts(
             term = _at(_lean(argument, problem), text)
             rewrite = f'rw [show ({term} : ℝ) = (({k} : ℕ) : ℝ) * Real.pi by push_cast; ring'
             if k == 0:
-                # at zero the value is `simp`'s; rewriting `0` would also rewrite the fact's right side
+                # at zero the value is `simp`'s, since rewriting `0` would also rewrite the fact's right side
                 value = 0 if name == 'sin' else 1
                 facts.append(f'Real.{name} ({term}) = {value} := by simp')
             elif name == 'sin':
@@ -81,7 +81,7 @@ def definite_integral_proof(problem: Problem, index: int = 0) -> Lean:
     """Return a proof of a goal `∫ x in a..b, f x = v` from an antiderivative Sage finds.
 
     Args:
-        problem: The problem; the goal states the integral's value.
+        problem: The problem. The goal states the integral's value.
         index: Which of the goal's interval integrals (in the order the translation met them).
 
     Returns:
@@ -121,7 +121,7 @@ def definite_integral_proof(problem: Problem, index: int = 0) -> Lean:
         f'have hF : ∀ {variable} ∈ {interval}, {statement} := by',
         f'  intro {variable} _',
         '  beta_reduce',
-        # the derivative lemmas build Sage's form of the antiderivative; it equals the rendered one pointwise
+        # the derivative lemmas build Sage's form of the antiderivative, which equals the rendered one pointwise
         f'  refine (({derivative}).congr_of_eventuallyEq (Filter.Eventually.of_forall fun y => ?_)).congr_deriv ?_',
         f'  · {FUNCTION_CLOSE}',
         f'  · {DERIVATIVE_CLOSE}',

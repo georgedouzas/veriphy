@@ -61,7 +61,7 @@ def test_show_unknown_names_the_closest(capsys: pytest.CaptureFixture[str]) -> N
     with pytest.raises(SystemExit) as raised:
         main(['show', 'recipes/sozz', '--pack', 'math'])
     assert raised.value.code == 1
-    assert 'closest: skills/certify/recipes/sos.md' in capsys.readouterr().err
+    assert 'Closest: skills/certify/recipes/sos.md' in capsys.readouterr().err
 
 
 def test_copy_a_template_into_the_workspace(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:

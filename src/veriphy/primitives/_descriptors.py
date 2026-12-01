@@ -49,7 +49,7 @@ class Tool:
     Args:
         name: The tool's name.
         contract: `files`: a command, run once per call, writing one JSON result.
-        run: The command, as an argument list; placeholders such as `{out}` are paths Veriphy writes.
+        run: The command, as an argument list. Placeholders such as `{out}` are paths Veriphy writes.
         pin: What the tool must be, or `None` for a tool its pack does not pin yet.
         version: How the tool reports its version.
         timeout: Seconds before a call is stopped.
@@ -71,7 +71,7 @@ class Primitive:
 
     Args:
         name: The primitive's name, as `sage.sample`.
-        trust: Its trust class; a composite's is computed from its parts.
+        trust: Its trust class. A composite's is computed from its parts.
         input_schema: The JSON Schema its input must satisfy.
         output_schema: The JSON Schema its output must satisfy.
         tool: The tool it runs on, empty for a composite.
@@ -221,7 +221,7 @@ def read_schema(base: Path, spec: object, where: str) -> Mapping[str, object]:
 
 
 def read_primitive(name: str, spec: Mapping[str, object], pack: str, base: Path) -> Primitive:
-    """Return a tool primitive from its `pack.yaml` declaration; composites are registered from code.
+    """Return a tool primitive from its `pack.yaml` declaration. Composites are registered from code.
 
     Args:
         name: The primitive's name.

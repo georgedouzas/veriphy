@@ -55,7 +55,7 @@ class _Builder:
             return f'(by {self.proofs[condition]})'
         if condition in stated:
             return str(stated[condition])
-        message = f"the derivative needs '{condition}', which no hypothesis states; pass its proof"
+        message = f"the derivative needs '{condition}', which no hypothesis states. Pass its proof"
         raise CertificateError(message)
 
     def build(self, e: Expression) -> str:
@@ -79,7 +79,7 @@ class _Builder:
         return self.build(e)
 
     def _note_applied(self, e: Expression) -> None:
-        """Note the `Pi` lemma of a pointwise node applied to the point; its pointwise children are then applied too."""
+        """Note the `Pi` lemma of a pointwise node applied to the point. Its pointwise children are then applied too."""
         kind = _combinator(e, self.var)
         if kind is None:
             return
@@ -118,7 +118,7 @@ class _Builder:
         """Return a power's term: `.pow n` for a natural exponent, `.sqrt` for 1/2, `.rpow_const` otherwise."""
         inner = self._operand(base)
         if exponent.has(self.var):
-            message = f'the exponent of {base}^{exponent} depends on the variable; rewrite it with exp and log'
+            message = f'the exponent of {base}^{exponent} depends on the variable. Rewrite it with exp and log'
             raise CertificateError(message)
         if exponent.is_numeric() and exponent in QQ and QQ(exponent).denominator() == 1 and QQ(exponent) >= 0:
             return f'({inner}.pow {QQ(exponent)})'
@@ -214,7 +214,7 @@ def has_deriv_at(
         >>> has_deriv_at(log(t), t, prob.symbols['x0'], prob)
         Traceback (most recent call last):
         ...
-        veriphy.core._errors.CertificateError: the derivative needs 'a ≠ 0', which no hypothesis states; pass its proof
+        veriphy.core._errors.CertificateError: the derivative needs 'a ≠ 0', which no hypothesis states. Pass its proof
     """
     builder = _Builder(var, SR(point), problem, proofs or {})
     built = builder.build(SR(expr))
@@ -240,7 +240,7 @@ def has_deriv_at_proof(
 
     Args:
         expr: The function's body, an expression in `var` and the problem's atoms.
-        var: The variable of differentiation; a symbol ending in `_` renders without it (`t_` as `t`).
+        var: The variable of differentiation. A symbol ending in `_` renders without it (`t_` as `t`).
         point: The point, an expression over the problem's atoms.
         value: The derivative at the point, as Sage computed it.
         problem: The problem whose atoms name the variables.

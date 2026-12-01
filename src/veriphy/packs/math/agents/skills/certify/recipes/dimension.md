@@ -21,7 +21,7 @@ SCRIPT = {
     'serves': 'certify',
     'technique': 'finrank of spans, intersections, kernels of functionals and product spaces',
     'goal': 'Module.finrank K V = n, V a span of explicit vectors, an intersection of two spans, a kernel, or a product space',
-    'description': 'Sage computes ranks and bases; Lean uses independence from minors, the dimension formula, rank-nullity.',
+    'description': 'Sage computes ranks and bases. Lean uses independence from minors, the dimension formula, rank-nullity.',
     'inputs': {},
 }
 
@@ -66,5 +66,5 @@ example : Module.finrank ℝ ↥(LinearMap.ker (Matrix.traceLinearMap (Fin 3) �
 
 - **"both families must be independent":** for an intersection, reduce each family to a basis first (the
   `independence` recipe finds the relations).
-- **The kernel step stays open:** the witness is not sent to `1`, or the domain's dimension is not a product formula;
-  state `finrank` of the domain first.
+- **The kernel step stays open:** the witness is not sent to `1`, or the domain's dimension is not a product formula.
+  State `finrank` of the domain first.

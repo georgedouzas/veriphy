@@ -56,7 +56,11 @@ the example study, in a directory holding the files of
 whose `veriphy.yaml` selects `social-science`:
 
 ```console
-$ printf 'version: 1\npacks: [social-science]\n' > veriphy.yaml
+$ veriphy pack add social-science
+core            the framework every workspace has: the level none, and the steps that record what agents write
+statistics      an analysis rerun from its own script and data, its robustness, and reported p-values and means, with pandas, SciPy and statsmodels
+ontology        a source's claims as a graph, with what each rests on, the conventions it assumes, and reasoning checked by oo-horn
+social-science  a study's scales and constructs: their reliability with pingouin, and their concepts against a thesaurus
 ```
 
 ### 1. It learns the workspace
@@ -162,7 +166,7 @@ layer, so a skill reads as a map of the CLI:
 | Section | Holds | CLI |
 |---|---|---|
 | Workspace | the packs the skill needs, and how to check they're installed | `veriphy pack list`, `veriphy config check` |
-| Method | the field's judgment: how to find the claims, turn them into inputs, read the results; a worked example | |
+| Method | the field's judgment: how to find the claims, turn them into inputs, read the results, and a worked example | |
 | Layer 3: the workflow | the workflow the skill drives, and its agent steps | `veriphy layers workflow next \| run`, `record-claims` |
 | Layer 1: the steps | each step it runs, with its command and inputs | `veriphy layers step <step>` |
 | Layer 0: the primitives | what each step runs underneath | `veriphy layers primitive describe \| run` |

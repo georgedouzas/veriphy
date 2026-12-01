@@ -3,9 +3,9 @@
 ## When to use
 
 - The goal is about **explicit representation matrices** of a Lie algebra:
-  - they form a representation (they satisfy the algebra's bracket relations);
-  - a representation decomposes: projectors onto the summands, or a change of basis to block form;
-  - a branching rule through an explicit embedding (the 10 of SU(5) under SU(3)×SU(2)×U(1));
+  - they form a representation (they satisfy the algebra's bracket relations),
+  - a representation decomposes: projectors onto the summands, or a change of basis to block form,
+  - a branching rule through an explicit embedding (the 10 of SU(5) under SU(3)×SU(2)×U(1)),
   - Clebsch-Gordan coefficients: a change of basis that intertwines a tensor product with a direct sum.
 - Sage builds the matrices: `defining_representation('A4')` (Chevalley generators `eᵢ`, `fᵢ`, `hᵢ`),
   `spin_representation(2j)`, `adjoint_matrices(structure_constants(basis))`, `tensor_representation`,
@@ -17,7 +17,7 @@
   character counts are never offered as proofs.
 - Matrices are in the Chevalley normalization (basis `fᵏv / k!`), where they are rational. The orthonormal basis of
   physics differs by a diagonal rescaling with square roots, which leaves intertwining and projector identities
-  unchanged; when the goal states orthonormal matrices, rescale with the number-field toolkit
+  unchanged. When the goal states orthonormal matrices, rescale with the number-field toolkit
   (`quadratic_context`, `field_matrix_identity`).
 
 ## Template
@@ -30,8 +30,8 @@ SCRIPT = {
     'name': 'representation',
     'serves': 'certify',
     'technique': 'explicit representations and their decompositions, every claim an identity of explicit matrices',
-    'goal': 'matrices form a representation; a decomposition, branching or Clebsch-Gordan statement about them',
-    'description': 'Sage builds the matrices and finds projectors, intertwiners or a change of basis; the kernel checks each.',
+    'goal': 'matrices form a representation, or a decomposition, branching or Clebsch-Gordan statement about them',
+    'description': 'Sage builds the matrices and finds projectors, intertwiners or a change of basis. The kernel checks each.',
     'inputs': {},
 }
 
@@ -85,13 +85,13 @@ the 10 of SU(5).
 
 ## Failure modes
 
-- **"fill in REPRESENTATION …":** the template needs the matrices; copy it and fill them in.
+- **"fill in REPRESENTATION …":** the template needs the matrices. Copy it and fill them in.
 - **"the matrices i and j do not satisfy the bracket relation":** the matrices are not a representation on that
-  basis; check the order of the basis against the structure constants.
-- **"not diagonalizable over ℚ":** the Casimir has irrational eigenvalues or a Jordan block; the summands are not
+  basis. Check the order of the basis against the structure constants.
+- **"not diagonalizable over ℚ":** the Casimir has irrational eigenvalues or a Jordan block. The summands are not
   separated by it. Use another invariant, or give SUMMANDS directly.
 - **"not invariant":** a claimed summand is not a subrepresentation.
-- **Large representations** (dimension in the hundreds): every identity is a kernel check of `n³` operations; split the
+- **Large representations** (dimension in the hundreds): every identity is a kernel check of `n³` operations. Split the
   claim into blocks, or check fewer generators (the Chevalley generators suffice for a representation).
 - **A claim mathlib cannot state yet** (a character formula, a categorical decomposition statement):
   report `blocked-library-gap` with the definition the statement needs, and prove the matrix identities instead.

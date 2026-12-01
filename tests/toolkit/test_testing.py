@@ -8,7 +8,7 @@ from veriphy.packs.math.script import Sampler, check_instances, default_cases, k
 
 
 def test_oracle_instances_compare_exactly_or_by_intervals() -> None:
-    """Exact values compare exactly; intervals decide inequalities for every point and equality by overlap."""
+    """Exact values compare exactly, and intervals decide inequalities for every point and equality by overlap."""
     assert oracle_instance('2', lhs=QQ(4), rhs=QQ(2) ** 2).verdict
     assert not oracle_instance('2', lhs=QQ(4), rhs=QQ(5), relation='>').verdict
     r = RealIntervalField(64)
@@ -28,7 +28,7 @@ def test_oracle_refusals() -> None:
 
 
 def test_oracle_instance_accepts_exact_algebraic_reals() -> None:
-    """Exact algebraic numbers (AA, QQbar) compare exactly; they are not floating-point."""
+    """Exact algebraic numbers (AA, QQbar) compare exactly. They are not floating-point."""
     assert oracle_instance('3', lhs=abs(QQbar(3 + 4 * I)), rhs=AA(5)).verdict
     assert oracle_instance('2', lhs=AA(2).sqrt() ** 2, rhs=QQ(2)).verdict
 
@@ -45,7 +45,7 @@ def test_sampler_is_seeded() -> None:
 
 
 def test_default_cases_start_with_an_edge_case() -> None:
-    """Scalars and dependent matrices get an edge case first; other binder types are refused."""
+    """Scalars and dependent matrices get an edge case first, and other binder types are refused."""
     cases = default_cases([('n', 'ℕ'), ('A', 'Matrix (Fin n) (Fin n) ℚ')], Sampler(0))
     assert cases[0] == (['0', '(0 : Matrix (Fin 0) (Fin 0) ℚ)'], True)
     assert default_cases([('x', 'ℚ')], Sampler(0))[0] == (['0'], True)

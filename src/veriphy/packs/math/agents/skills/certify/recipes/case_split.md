@@ -16,7 +16,7 @@ SCRIPT = {
     'serves': 'certify',
     'technique': 'case split',
     'goal': 'a statement that is easy on each side of a sign or comparison condition',
-    'description': 'Split on a condition Sage suggests; each branch gets its own tactic.',
+    'description': 'Split on a condition Sage suggests. Each branch gets its own tactic.',
     'inputs': {},
 }
 

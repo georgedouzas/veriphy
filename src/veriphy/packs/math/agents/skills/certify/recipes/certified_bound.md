@@ -21,7 +21,7 @@ SCRIPT = {
     'serves': 'certify',
     'technique': "rational bounds on transcendental values from mathlib's decimal lemmas or truncated series",
     'goal': 'Real.exp c < b, b < Real.pi, Real.log c < b and the like, for explicit rationals c and b',
-    'description': "Sage's interval arithmetic picks the lemma or the truncation order; Lean checks the rational remainder.",
+    'description': "Sage's interval arithmetic picks the lemma or the truncation order. Lean checks the rational remainder.",
     'inputs': {},
 }
 
@@ -59,8 +59,8 @@ example : Real.exp (1 / 2) < 1.6488 := by
 ## Failure modes
 
 - **"no remainder bound is available for gamma in mathlib":** only `exp`, `log`, `sin`, `cos` and `π` have series
-  bounds in mathlib; a bound on `Real.Gamma (1/3)` is refused rather than emitted unchecked.
-- **"the bound fails or is too tight":** the message shows Sage's enclosure of the value; loosen the bound.
-- **A point too far out** (`|c| > 1` for `exp`, `sin`, `cos`; `c ∉ (0, 2)` for `log`): the series lemma does not apply;
-  reduce the argument first (`exp (2 c) = exp c ^ 2`, `log (a b) = log a + log b`).
+  bounds in mathlib. A bound on `Real.Gamma (1/3)` is refused rather than emitted unchecked.
+- **"the bound fails or is too tight":** the message shows Sage's enclosure of the value. Loosen the bound.
+- **A point too far out** (`|c| > 1` for `exp`, `sin`, `cos`, or `c ∉ (0, 2)` for `log`): the series lemma does not apply.
+  Reduce the argument first (`exp (2 c) = exp c ^ 2`, `log (a b) = log a + log b`).
 - **"no truncation up to order 60":** the point is too close to the series' singularity (`log` near 0 or 2).

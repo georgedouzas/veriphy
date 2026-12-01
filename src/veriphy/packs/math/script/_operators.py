@@ -1,10 +1,10 @@
 """Differential operators and matrix operators: commutators computed in Sage, identities proved in Lean.
 
 A differential operator is built from multiplications by polynomials in the coordinates and partial derivatives, and
-acts on a test function `ψ`. Sage applies both sides of a claimed identity to a symbolic `ψ` and compares them; Lean
+acts on a test function `ψ`. Sage applies both sides of a claimed identity to a symbolic `ψ` and compares them. Lean
 proves the identity at a point by expanding the derivatives of products (`simp` with the derivative lemmas, the
 differentiability side conditions discharged by `fun_prop`), using the symmetry of second derivatives in several
-variables, and closing by `ring`. One variable uses `deriv`; several use `fderiv ℝ f y (Pi.single j 1)`.
+variables, and closing by `ring`. One variable uses `deriv`, and several use `fderiv ℝ f y (Pi.single j 1)`.
 """
 
 from collections.abc import Callable, Sequence
@@ -295,7 +295,7 @@ def operator_relations(
     Args:
         matrices: The matrices (Pauli, spin, gamma matrices), with entries in ℚ(i).
         names: Their Lean names (definitions over ℂ, unfolded by the proof).
-        pairs: The pairs to state; every `i < j` when `None`.
+        pairs: The pairs to state, or every `i < j` when `None`.
 
     Returns:
         The facts `hcomm_i_j`.
@@ -324,7 +324,7 @@ def operator_relations(
 def ladder_matrices(levels: int) -> tuple[Matrix, Matrix]:
     """Return the annihilation and creation operators truncated to `levels` states, over Sage's symbolic ring.
 
-    `a |n⟩ = √n |n - 1⟩`; on the truncated space `[a, a†] = 1 - levels · |levels - 1⟩⟨levels - 1|`.
+    `a |n⟩ = √n |n - 1⟩`. On the truncated space `[a, a†] = 1 - levels · |levels - 1⟩⟨levels - 1|`.
 
     Args:
         levels: The number of states.
@@ -383,8 +383,8 @@ def ladder_operators(xi: object = None, hbar: object = None) -> tuple[dict[str, 
     `a = (x/ξ + i ξ p/ℏ)/√2` and `a† = (x/ξ - i ξ p/ℏ)/√2`, Physlib's convention for the harmonic oscillator.
 
     Args:
-        xi: The length scale `ξ`; the symbol `xi` when `None`.
-        hbar: The reduced Planck constant; the symbol `hbar` when `None`.
+        xi: The length scale `ξ`, or the symbol `xi` when `None`.
+        hbar: The reduced Planck constant, or the symbol `hbar` when `None`.
 
     Returns:
         The coefficients of `'x'` and `'p'` in `a` and in `a†`.
@@ -411,7 +411,7 @@ def canonical_commutator(left: dict[str, object], right: dict[str, object], hbar
     Args:
         left: The coefficients of `'x'` and `'p'` in `A` (missing ones zero).
         right: Those of `B`.
-        hbar: The reduced Planck constant; the symbol `hbar` when `None`.
+        hbar: The reduced Planck constant, or the symbol `hbar` when `None`.
 
     Returns:
         The scalar, simplified.
@@ -435,8 +435,8 @@ def ladder_combination(coefficients: dict[str, object], xi: object = None, hbar:
 
     Args:
         coefficients: The coefficients of `'a'` (lowering), `'a†'` (raising), `'x'` and `'p'`.
-        xi: The length scale `ξ`; the symbol `xi` when `None`.
-        hbar: The reduced Planck constant; the symbol `hbar` when `None`.
+        xi: The length scale `ξ`, or the symbol `xi` when `None`.
+        hbar: The reduced Planck constant, or the symbol `hbar` when `None`.
 
     Returns:
         The coefficients of `'x'` and `'p'`.

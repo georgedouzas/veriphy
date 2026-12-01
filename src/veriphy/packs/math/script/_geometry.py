@@ -1,7 +1,7 @@
 """Coordinate geometry with SageManifolds: components computed in Sage, proved against the `CoordinateGeometry` asset.
 
 A metric is given by its components, Sage expressions in coordinates `x0, x1, …`. SageManifolds computes Christoffel
-symbols and curvature; Lean proves each requested component from the definitions in
+symbols and curvature, and Lean proves each requested component from the definitions in
 `VeriphyAssets.CoordinateGeometry`: the inverse metric as a matrix identity (its determinant nonzero by hypotheses in
 the context), the partial derivatives by `simp` with derivative lemmas, and `field_simp` and `ring` to close.
 """
@@ -100,7 +100,7 @@ def christoffel_proof(g: Matrix, *, metric: str, unfold: Sequence[str] = ()) -> 
     """Return a proof of a goal `christoffel G k i j x = Γ` for an explicit metric `G` at a point.
 
     A constant metric's symbols vanish: the derivatives of its components are zero. Otherwise the proof states the
-    inverse metric, rewrites with it, expands the partial derivatives and closes by `field_simp` and `ring`; the
+    inverse metric, rewrites with it, expands the partial derivatives and closes by `field_simp` and `ring`. The
     hypotheses that the inverse needs (a component nonzero) must be in the context.
 
     Args:
@@ -188,11 +188,11 @@ def primitive(omega: Sequence[object]) -> object:
 def exact_form_proof(f: object, n: int) -> Lean:
     """Return a proof of `∀ i x, extDeriv F ![i] x = ω i x` for the 0-form `F` of a primitive `f`.
 
-    The goal's `F` is `fun _ x => f x` and its `ω` the component functions; each component's partial derivative is
+    The goal's `F` is `fun _ x => f x` and its `ω` the component functions. Each component's partial derivative is
     expanded by `simp` and closed by `ring`.
 
     Args:
-        f: The primitive (only its existence matters to the proof; Sage checks it).
+        f: The primitive (only its existence matters to the proof, and Sage checks it).
         n: The dimension.
 
     Returns:

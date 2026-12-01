@@ -3,7 +3,7 @@ SCRIPT = {
     'serves': 'certify',
     'technique': 'finrank of spans, intersections, kernels of functionals and product spaces',
     'goal': 'Module.finrank K V = n, V a span of explicit vectors, an intersection of two spans, a kernel, or a product space',
-    'description': 'Sage computes ranks and bases; Lean uses independence from minors, the dimension formula, rank-nullity.',
+    'description': 'Sage computes ranks and bases. Lean uses independence from minors, the dimension formula, rank-nullity.',
     'inputs': {},
 }
 

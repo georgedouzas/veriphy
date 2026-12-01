@@ -53,7 +53,7 @@ combined feedback, commit the emitted replacement, and keep the script in the pr
    `#veriphy translations check` in a Lean file of the project, which
    translates the example, renders it back and proves the two equal. Rerun the
    inspection: the atom is now a Sage function. Never edit Veriphy's own tables
-   for this; `veriphy pack math translations list` shows what the project
+   for this. `veriphy pack math translations list` shows what the project
    adds.
 2. **Reuse before writing.** Run `veriphy pack math certificates list` in
    the project. Each line starts with the script's path, which is what
@@ -102,18 +102,18 @@ write Veriphy artifacts anywhere else, and never move the committed proofs into 
   conditions the expressions need (`y ≠ 0` for a denominator, `0 ≤ u` for a
   `sqrt`, `0 < v` for a `log`), with the hypothesis that discharges each one.
 - **Emitters** (all return Lean text that re-parses):
-  - `polynomial`, `rational`, `term`, `tactic`, `hyp`, `fresh_name`;
-  - `combination`, `linear_combination`, `sq_nonneg`, `mul_nonneg`, `mul_pos`;
-  - `nlinarith`, `positivity`, `field_simp`, `norm_num`, `decide`;
-  - `rewrite_by`, `calc_chain`, `by_cases`, `rcases`, `witness`;
-  - `negate_goal`, `refute`, `sum_by_induction`, `steps`;
+  - `polynomial`, `rational`, `term`, `tactic`, `hyp`, `fresh_name`,
+  - `combination`, `linear_combination`, `sq_nonneg`, `mul_nonneg`, `mul_pos`,
+  - `nlinarith`, `positivity`, `field_simp`, `norm_num`, `decide`,
+  - `rewrite_by`, `calc_chain`, `by_cases`, `rcases`, `witness`,
+  - `negate_goal`, `refute`, `sum_by_induction`, `steps`,
   - symbolic: `symbolic` (a Sage expression as a Lean term at a type, with the
     casts integer operations need), `matrix_term` (`!![…]`),
     `field_simp_clearing` (passes every denominator fact),
     `lemma_rewrite` (a named lemma with its side conditions),
     `rewrite_candidates` (the rewrites the translation tables offer for the
     goal, side conditions filled in), and `require_domain` (discharge domain
-    conditions, or fail naming them);
+    conditions, or fail naming them),
   - calculus: `has_deriv_at` (a `HasDerivAt` proof term composed from
     mathlib's derivative lemmas) and `has_deriv_at_proof` (the `have` step
     stating Sage's derivative).
@@ -158,10 +158,10 @@ A goal closed by a certificate gives its declaration the level `certificate`, of
 
 - Scripts belong to the project being proved (`.veriphy/certificates/`), never to Veriphy.
 - A function Veriphy does not translate gets an entry in the project's
-  `.veriphy/translations/`, checked with `#veriphy translations check`; never
+  `.veriphy/translations/`, checked with `#veriphy translations check`. Never
   edit Veriphy's own tables.
-- Commit only the emitted `Try this:` block; never a `veriphy certify` call.
+- Commit only the emitted `Try this:` block, never a `veriphy certify` call.
 - If the toolkit cannot express the certificate, report
   `blocked-missing-building-block` naming the missing primitive or emitter.
 - When no certificate is feasible, test the claim with `#veriphy test` (the `test_fallback` recipe) and name
-  its level (`kernel-test` or `oracle-test`); a test is never a certificate.
+  its level (`kernel-test` or `oracle-test`). A test is never a certificate.

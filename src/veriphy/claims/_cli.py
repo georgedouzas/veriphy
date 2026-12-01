@@ -19,6 +19,6 @@ def list_command(ctx: click.Context) -> None:
     """Print each claim with its level and its number of records."""
     rows = list_claims(find_workspace_root(ctx.find_root().params.get('root')))
     if not rows:
-        sys.stdout.write('no record names a claim: give a step --claim <name>\n')
+        sys.stdout.write('No claim has a record yet.\n')
         return
     sys.stdout.write(''.join(f'{row.claim}\t{row.shown_level}\t{row.records}\n' for row in rows))
