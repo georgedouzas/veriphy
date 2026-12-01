@@ -66,7 +66,7 @@ all = [
 [project.scripts]
 veriphy = "veriphy.__main__:main"
 # the Sage session, run in the Python Veriphy is installed in: passagemath's, or a SageMath distribution's
-veriphy-sage = "veriphy.packs.math.primitives.sage:main"
+veriphy-sage = "veriphy.packs.math.primitives.sage:run_script"
 
 [project.urls]
 Homepage = "https://georgedouzas.github.io/veriphy"
