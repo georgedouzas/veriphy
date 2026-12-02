@@ -51,4 +51,4 @@
 - [x] 7.1 `veriphy pack available`, `pack add` and `pack remove`, keeping the file's other keys
 - [x] 7.2 Empty `list` commands print why, naming `pack available` and `pack add`
 - [x] 7.3 The docs select packs with `pack add`, the README shows it
-- [ ] 7.4 Tests for the three commands and the empty lists, then CI
+- [x] 7.4 Tests for the three commands and the empty lists, then CI
