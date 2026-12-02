@@ -8,7 +8,7 @@ from pathlib import Path
 
 import click
 
-from veriphy.core import find_workspace_root, project_dir, resolve
+from veriphy.core import find_workspace_root, nothing_listed, project_dir, resolve
 
 SUFFIXES = ('.md', '.sage', '.lean')
 ASSETS = 'assets'
@@ -170,9 +170,11 @@ def path(pack: str) -> None:
 def list_entries(ctx: click.Context, pack: str | None) -> None:
     """List the entries of one pack by name, or of every selected pack with its pack."""
     if pack is not None:
-        sys.stdout.write(''.join(f'{key}\n' for key in entries(pack)))
+        sys.stdout.write(''.join(f'{key}\n' for key in entries(pack)) or f"The pack '{pack}' has no skills.\n")
         return
-    sys.stdout.write(''.join(f'{p}\t{key}\n' for p in _packs(ctx, None) for key in entries(p)))
+    lines = ''.join(f'{p}\t{key}\n' for p in _packs(ctx, None) for key in entries(p))
+    root = find_workspace_root(ctx.find_root().params.get('root'))
+    sys.stdout.write(lines or nothing_listed('skill', resolve(root)) + '\n')
 
 
 @agents.command(help="print one file of the workspace's packs")

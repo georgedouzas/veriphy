@@ -3,13 +3,13 @@
 
 `#veriphy test c "<name>.sage"` (or `#veriphy test c "<script>"`) opens the universal binders of the claim `c` (a theorem,
 or a definition of type `Prop`), serializes them and the body as a problem, and runs the script, which assigns
-`instances`. A kernel instance gives a value for every binder and a tactic block; Lean states the claim at the values
+`instances`. A kernel instance gives a value for every binder and a tactic block. Lean states the claim at the values
 with `veriphy_instance%` (from the statement, never the proof), runs the block, and accepts it when it closes the goal
 with the standard axioms and its proof does not depend on `c`, directly or through declarations of this module. An
 oracle instance carries Sage's exact or interval evaluation, which Lean records but cannot check.
 
 A run needs three accepted instances, one of them an edge case. Its Sage-free replacement is the accepted kernel
-instances as `example`s and the attribute `veriphy_tested` with the level and the counts; every run also writes the
+instances as `example`s and the attribute `veriphy_tested` with the level and the counts. Every run also writes the
 test record `.veriphy/tests/<c>.json`.
 -/
 import Veriphy.Kit
@@ -27,9 +27,9 @@ def minInstances : Nat := 3
 def checkInstance (target : Name) (values : Array String) (proof : String) : TermElabM (Option String) := do
   let statementText := s!"veriphy_instance% {target}" ++ String.join (values.toList.map (s!" ({·})"))
   let .ok statementStx := Parser.runParserCategory (← getEnv) `term statementText
-    | return some s!"the values do not parse: {statementText}"
+    | return some s!"The values do not parse: {statementText}"
   let .ok proofStx := Parser.runParserCategory (← getEnv) `tactic ("(" ++ "\n ".intercalate (proof.splitOn "\n") ++ ")")
-    | return some "the proof block does not parse"
+    | return some "The proof block does not parse"
   let saved ← saveState
   let before := (← Core.getMessageLog).reportedPlusUnreported.toList.length
   try
@@ -42,14 +42,14 @@ def checkInstance (target : Name) (values : Array String) (proof : String) : Ter
       evalTactic proofStx
       Term.synthesizeSyntheticMVarsNoPostponing
     let errors := ((← Core.getMessageLog).reportedPlusUnreported.toList.drop before).filter (·.severity == .error)
-    let result ← if !remaining.isEmpty then pure (some "the block does not close the instance")
+    let result ← if !remaining.isEmpty then pure (some "The block does not close the instance")
       else if !errors.isEmpty then
-        pure (some s!"the block fails: {← errors.head!.data.toString}")
+        pure (some s!"The block fails: {← errors.head!.data.toString}")
       else
         try
           checkAxioms goal.mvarId!
           match ← dependence target (← instantiateMVars goal) with
-          | some chain => pure (some s!"the proof depends on `{target}` (through {chain}), so it tests nothing")
+          | some chain => pure (some s!"The proof depends on `{target}` (through {chain}), so it tests nothing")
           | none => pure none
         catch ex => pure (some (← ex.toMessageData.toString))
     saved.restore
@@ -120,13 +120,13 @@ def sageTestRun (ref : Syntax) (target : Ident) (script : String) : TermElabM (N
   let statement := toString (← ppExpr (← instantiateMVars (← claimStatement name)))
   writeRecord name statement level script problem seed sageVersion outcomes
   if accepted.size < minInstances || !accepted.any (·.edge) then
-    let need := s!"a test needs {minInstances} accepted instances, one of them an edge case; it has {accepted.size}" ++
+    let need := s!"A test needs {minInstances} accepted instances, one of them an edge case, but it has {accepted.size}" ++
       (if accepted.any (·.edge) then "" else " and no edge case")
     let details := if rejectedLines.isEmpty then "" else "\nrejected:\n" ++ "\n".intercalate rejectedLines
     let out := if stdout.all Char.isWhitespace then "" else s!"\n── script output ──\n{stdout}"
     throwError "veriphy test: {need}{details}{out}"
   for line in rejectedLines do
-    logWarning s!"veriphy test: an instance is rejected:\n{line}"
+    logWarning s!"veriphy test: An instance is rejected:\n{line}"
   let replacement := testReplacement name level outcomes
   Lean.Meta.Tactic.TryThis.addSuggestion ref (.string replacement : Lean.Meta.Tactic.TryThis.SuggestionText)
     (header := "Sage-free replacement: ")
@@ -138,6 +138,6 @@ def sageTestCore (ref : Syntax) (target : Ident) (script : String) : CommandElab
   let (_, attr) ← liftTermElabM (sageTestRun ref target script)
   match Parser.runParserCategory (← getEnv) `command attr with
   | .ok stx => elabCommand stx
-  | .error e => throwError "veriphy test: the level attribute does not parse ({e}): {attr}"
+  | .error e => throwError "veriphy test: The level attribute does not parse ({e}): {attr}"
 
 end Veriphy

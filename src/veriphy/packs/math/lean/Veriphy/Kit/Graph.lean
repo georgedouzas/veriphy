@@ -1,7 +1,7 @@
 /-
 `#veriphy export p₁ … pₙ`: the project's formalized claims for Veriphy's research claim graph. Each theorem and each
-definition of type `Prop` under the prefixes is a claim, with the level `#veriphy levels` reports and its statement;
-each other definition is a definition; each declaration `uses` every other exported declaration its type or value
+definition of type `Prop` under the prefixes is a claim, with the level `#veriphy levels` reports and its statement.
+Each other definition is a definition. Each declaration `uses` every other exported declaration its type or value
 mentions. The export is N-Triples under `.veriphy/graph/lean/`, which the claim graph reads with
 provenance `lean`. With `veriphy.claims.write` off, the command prints the triples instead of writing them.
 -/
@@ -89,7 +89,7 @@ def build (prefixes : Array Name) : MetaM Export := do
   let names := env.constants.fold (init := #[]) fun acc name info =>
     if prefixes.any (·.isPrefixOf name) && exported env name info then acc.push name else acc
   for p in prefixes do
-    unless names.any (p.isPrefixOf ·) do throwError "no declarations start with {p}"
+    unless names.any (p.isPrefixOf ·) do throwError "No declarations start with {p}"
   let sorted := names.qsort (·.toString < ·.toString)
   let set := Std.HashSet.ofArray sorted
   let mut out : Export := {}
@@ -112,7 +112,7 @@ def build (prefixes : Array Name) : MetaM Export := do
       out := { out with uses := out.uses + 1, lines := out.lines.push s!"{iri} {vocab "uses"} {leanIri n} ." }
   return out
 
-/-- `#veriphy export p₁ … pₙ ["file.nt"]` exports the formalized claims under the prefixes; see the module doc. -/
+/-- `#veriphy export p₁ … pₙ ["file.nt"]` exports the formalized claims under the prefixes. See the module doc. -/
 syntax (name := veriphyExportCommand) "#veriphy " &"export" (ppSpace ident)+ (ppSpace str)? : command
 
 elab_rules : command

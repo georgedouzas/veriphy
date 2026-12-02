@@ -53,6 +53,6 @@ info: 5 claims, 1 definitions, 2 dependencies
 #guard_msgs (info, error, drop warning) in
 #veriphy export GraphTest
 
-/-- error: no declarations start with Missing -/
+/-- error: No declarations start with Missing -/
 #guard_msgs (info, error, drop warning) in
 #veriphy export Missing

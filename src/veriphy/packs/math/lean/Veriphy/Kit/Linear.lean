@@ -67,7 +67,7 @@ theorem finrank_inf_of_bounds {V : Type*} [AddCommGroup V] [Module K V] [FiniteD
   omega
 
 /-- `S` has signature `(p, q, z)`: an invertible `P` makes `Pᵀ * S * P` the diagonal matrix of `d`, with `p`
-positive, `q` negative and `z` zero entries. Sylvester's law of inertia makes the counts independent of `P`; this
+positive, `q` negative and `z` zero entries. Sylvester's law of inertia makes the counts independent of `P`, but this
 statement does not assert it. -/
 def HasSignature {R : Type*} [Field R] [LinearOrder R] {n : ℕ} (S : Matrix (Fin n) (Fin n) R) (p q z : ℕ) : Prop :=
   ∃ (P : Matrix (Fin n) (Fin n) R) (d : Fin n → R), P.det ≠ 0 ∧ P.transpose * S * P = Matrix.diagonal d ∧

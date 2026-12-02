@@ -13,7 +13,7 @@ CASES = None  # EDIT: the instances as ([values as Lean text], edge?) pairs, or 
 
 
 def run(goal, inputs):
-    assert PROOF is not None, 'fill in PROOF (and CASES, unless the default instances fit the binders) in a copy'
+    assert PROOF is not None, 'Fill in PROOF (and CASES, unless the default instances fit the binders) in a copy'
     cases = CASES if CASES is not None else default_cases(universal, Sampler(SEED))
     instances = [kernel_instance(*values, proof=PROOF, edge=edge) for values, edge in cases]
     return found(instances)

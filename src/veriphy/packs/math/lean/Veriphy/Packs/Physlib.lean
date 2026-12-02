@@ -1,6 +1,6 @@
 /-
 The `physlib` library pack: data for Physlib's notations and definitions, active only when Physlib is imported.
-Veriphy does not import Physlib; every constant is named as a string and checked when the pack activates.
+Veriphy does not import Physlib. Every constant is named as a string and checked when the pack activates.
 -/
 import Veriphy.Kit.Table
 

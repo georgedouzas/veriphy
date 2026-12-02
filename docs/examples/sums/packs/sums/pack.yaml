@@ -1,0 +1,33 @@
+version: 1
+name: sums
+description: sums and series evaluated exactly with SageMath
+requires: [core]
+
+levels:
+  evaluated: {trust: oracle, above: none, description: SageMath evaluated the expression exactly, and its value agrees with the claim.}
+
+primitives:
+  sage.evaluate:
+    function: sums:evaluate
+    trust: oracle
+    input:
+      type: object
+      required: [expression]
+      properties:
+        expression: {type: string}
+    output: {type: object, required: [status]}
+
+steps:
+  evaluate:
+    kind: check
+    primitive: sage.evaluate
+    grants: evaluated
+    compare: {field: value, against: claimed, tolerance: reported}
+    help: evaluate an expression with SageMath, and compare its value with the claim
+    inputs:
+      expression: {help: 'the expression, in Sage, with k, n and x as variables'}
+      claimed: {type: number, optional: true, record: true, help: the value the claim reports}
+      claim: {optional: true, record: true, help: 'the claim, so its level follows the record'}
+
+workflows:
+  check-sums: [record-claims, evaluate]

@@ -14,7 +14,7 @@ def run(goal, inputs):
     NAME = 'GeometryTest.sphere'
     KIND = 'christoffel'  # EDIT: 'christoffel' (one component), 'killing' (a Killing vector), or 'exact' (a primitive)
     FORM = None  # EDIT: for 'exact', the components of the 1-form (Sage, in the coordinates)
-    assert METRIC is not None or FORM is not None, 'fill in METRIC and NAME, or FORM, in a copy'
+    assert METRIC is not None or FORM is not None, 'Fill in METRIC and NAME, or FORM, in a copy'
     if KIND == 'christoffel':
         print(christoffel_symbols(METRIC))
         proof = christoffel_proof(METRIC, metric=NAME, unfold=[NAME])

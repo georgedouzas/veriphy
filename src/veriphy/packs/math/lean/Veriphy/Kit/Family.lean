@@ -22,14 +22,14 @@ open Lean Elab Tactic Meta
 def checkAxioms (goal : MVarId) : MetaM Unit := do
   let proof ← instantiateMVars (mkMVar goal)
   if proof.hasSorry then
-    throwError "veriphy: the proof uses `sorry` (sorryAx); only fully checked proofs are accepted"
+    throwError "veriphy: The proof uses `sorry` (sorryAx), and only fully checked proofs are accepted"
   let mut checked : NameSet := {}
   for c in proof.getUsedConstants do
     for ax in ← collectAxioms c do
       if checked.contains ax then continue
       checked := checked.insert ax
       unless standardAxioms.contains ax do
-        throwError "veriphy: the proof depends on the axiom `{ax}`; only `propext`, `Classical.choice` and \
+        throwError "veriphy: The proof depends on the axiom `{ax}`, and only `propext`, `Classical.choice` and \
           `Quot.sound` are accepted"
 
 /-- The most `first` combinators a block may hold for its replacement to be minimized (each one costs reruns). -/
@@ -48,7 +48,7 @@ holds only it share a range, so the kind is needed.) -/
 private def sameNode (a b : Syntax) : Bool :=
   a.getKind == b.getKind && a.getPos?.isSome && a.getPos? == b.getPos? && a.getTailPos? == b.getTailPos?
 
-/-- Replace the node with the same source range as `target` by `replacement`; `none` when it is not there. -/
+/-- Replace the node with the same source range as `target` by `replacement`, or `none` when it is not there. -/
 partial def replaceNode (stx target replacement : Syntax) : Option Syntax :=
   if sameNode stx target then some replacement else
   match stx with
@@ -80,7 +80,7 @@ def keepRunAlternatives (s₀ : Tactic.SavedState) (proof : Syntax) : TacticM Sy
   let mut current := proof
   for node in nodes do
     for alternative in (node[1].getArgs.map (·[1])) do
-      -- a single tactic stands on its own; a sequence is parenthesized
+      -- a single tactic stands on its own, but a sequence is parenthesized
       let tactics := alternative[0][0].getSepArgs
       let wrapped ← if h : tactics.size = 1 then pure tactics[0] else `(tactic| ($(⟨alternative⟩)))
       let some candidate := replaceNode current node wrapped | break
@@ -133,7 +133,7 @@ def closeAndEmit (proof : TSyntax `tactic) (leavesGoals : Bool := false) : Tacti
       let logged := (errors (← Core.getMessageLog)).drop before
       unless logged.isEmpty do
         let texts ← logged.mapM fun m => m.data.toString
-        throwError "veriphy: the certificate check failed:\n{"\n".intercalate texts}"
+        throwError "veriphy: The certificate check failed:\n{"\n".intercalate texts}"
       checkAxioms goal)
     fun ex => do
       let texts ← ((errors (← Core.getMessageLog)).drop before).mapM fun m => m.data.toString
@@ -144,13 +144,13 @@ def closeAndEmit (proof : TSyntax `tactic) (leavesGoals : Bool := false) : Tacti
       | .error _ msg =>
         let main ← msg.toString
         -- already combined above, from the errors the proof logged
-        if texts.isEmpty || main.startsWith "veriphy: the certificate check failed:" then throw ex
+        if texts.isEmpty || main.startsWith "veriphy: The certificate check failed:" then throw ex
         let all := (texts.filter (· != main)) ++ [main]
-        throwError "veriphy: the certificate check failed:\n{"\n".intercalate all}"
+        throwError "veriphy: The certificate check failed:\n{"\n".intercalate all}"
       | .internal id _ =>
         if !isAbortExceptionId id then throw ex
-        let reason := if texts.isEmpty then ["the proof was aborted"] else texts
-        throwError "veriphy: the certificate check failed:\n{"\n".intercalate reason}"
+        let reason := if texts.isEmpty then ["The proof was aborted"] else texts
+        throwError "veriphy: The certificate check failed:\n{"\n".intercalate reason}"
   -- emit what ran: a `first | …` becomes the alternative that closed its goal (the replay checks the result)
   let proof : TSyntax `tactic := ⟨← keepRunAlternatives s₀ proof⟩
   if veriphy.checkReplay.get (← getOptions) then

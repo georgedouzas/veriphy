@@ -1,5 +1,5 @@
 /-
-`veriphy certify` tests: scripts build proofs with the toolkit; Lean checks them.
+`veriphy certify` tests: scripts build proofs with the toolkit, and Lean checks them.
 Needs a local Sage with `veriphy` installed (`sage -pip install -e .`).
 -/
 import Mathlib.Basic.Real.Basic
@@ -96,7 +96,7 @@ example : !![(1 : ℚ), 2, 3; 4, 5, 6; 7, 8, 9] * (!![(1 : ℚ), 0, 0; 0, 1, 0; 
 return found(proof)"
 
 /--
-error: veriphy certify: the script's proof does not parse: <veriphy certify>:1:23: unexpected end of input; expected ')'
+error: veriphy certify: The script's proof does not parse: <veriphy certify>:1:23: unexpected end of input; expected ')'
 ── Lean text ──
 linear_combination (h
 -/
@@ -121,8 +121,8 @@ example (x : ℚ) (h : x = 1) : x = 1 := by
   veriphy certify "print('step 1'); 1/0"
 
 /--
-error: veriphy certify: the script's proof does not close the goal:
-veriphy: the proof uses `sorry` (sorryAx); only fully checked proofs are accepted
+error: veriphy certify: The script's proof does not close the goal:
+veriphy: The proof uses `sorry` (sorryAx), and only fully checked proofs are accepted
 ── Lean text ──
 sorry
 -/
@@ -177,8 +177,8 @@ example (ω x₀ v₀ : ℝ) (hω : ω ≠ 0) :
   veriphy certify "../agents/skills/certify/recipes/templates/ode_solution.sage"
 -- a wrong solution fails with the residual Lean could not close
 /--
-error: veriphy certify: the script's proof does not close the goal:
-veriphy: the certificate check failed:
+error: veriphy certify: The script's proof does not close the goal:
+veriphy: The certificate check failed:
 unsolved goals
 d1 : (deriv fun s => 3 * Real.exp (3 * s)) = fun s => 9 * Real.exp (3 * s)
 t : ℝ
@@ -267,7 +267,7 @@ example (x : ℝ) (h : (⌊x⌋ : ℝ) + ⌈x⌉ - x = 0) : True := by
 -- a natural-number remainder inside a real expression keeps its cast
 example (x : ℝ) (n : ℕ) (h : ((n % 7 : ℕ) : ℝ) + x = 0) : True := by
   veriphy certify "round_trip.sage"
--- `logb` becomes `log x / log b` in Sage; unfolding `Real.logb` relates the two
+-- `logb` becomes `log x / log b` in Sage, and unfolding `Real.logb` relates the two
 example (b x : ℝ) (h : Real.logb b x - 1 = 0) : True := by
   veriphy certify "
 h = hyps[0]
@@ -480,7 +480,7 @@ return found(proof)"
 
 -- the template unedited asks for the matrices
 /--
-error: Sage session error: run: AssertionError: fill in REPRESENTATION (and TABLE, CASIMIR, SUMMANDS or TARGET) in a copy
+error: Sage session error: run: AssertionError: Fill in REPRESENTATION (and TABLE, CASIMIR, SUMMANDS or TARGET) in a copy
 -/
 #guard_msgs in
 example : True := by
@@ -549,7 +549,7 @@ return found(proof)"
 
 -- the template unedited asks what to prove
 /--
-error: Sage session error: run: AssertionError: fill in SUPERMATRICES (with EVEN_DIM and NAMES) or ALGEBRA in a copy
+error: Sage session error: run: AssertionError: Fill in SUPERMATRICES (with EVEN_DIM and NAMES) or ALGEBRA in a copy
 -/
 #guard_msgs in
 example : True := by
@@ -611,7 +611,7 @@ example : Nat.Prime 1000000000000000000000000000000000012397 := by
   veriphy certify "../agents/skills/certify/recipes/templates/primality.sage"
 
 /--
-error: Sage session error: run: AssertionError: fill in MATRIX (and FORM) in a copy
+error: Sage session error: run: AssertionError: Fill in MATRIX (and FORM) in a copy
 -/
 #guard_msgs in
 example : True := by
@@ -620,7 +620,7 @@ example : True := by
   veriphy certify "smith_example.sage"
 
 /--
-error: Sage session error: run: AssertionError: fill in MATRIX (and PARAMETER) in a copy
+error: Sage session error: run: AssertionError: Fill in MATRIX (and PARAMETER) in a copy
 -/
 #guard_msgs in
 example : True := by
@@ -710,7 +710,7 @@ return found(proof)"
 /-! ## The `operator_identity` recipe -/
 
 /--
-error: Sage session error: run: AssertionError: fill in MATRICES and NAMES, or COORDINATES, LHS and RHS, in a copy
+error: Sage session error: run: AssertionError: Fill in MATRICES and NAMES, or COORDINATES, LHS and RHS, in a copy
 -/
 #guard_msgs in
 example : True := by
@@ -730,7 +730,7 @@ def minkowski : Fin 4 → Fin 4 → (Fin 4 → ℝ) → ℝ := fun i j _ => if i
 end GeometryTest
 
 /--
-error: Sage session error: run: AssertionError: fill in METRIC and NAME, or FORM, in a copy
+error: Sage session error: run: AssertionError: Fill in METRIC and NAME, or FORM, in a copy
 -/
 #guard_msgs in
 example : True := by
@@ -778,7 +778,7 @@ return found(proof)"
 /-! ## Summation certificates -/
 
 /--
-error: Sage session error: run: AssertionError: fill in SUMMAND (and CLOSED_FORM, CLOSED_FORM_LEAN for a definite sum) in a copy
+error: Sage session error: run: AssertionError: Fill in SUMMAND (and CLOSED_FORM, CLOSED_FORM_LEAN for a definite sum) in a copy
 -/
 #guard_msgs in
 example : True := by
@@ -793,7 +793,7 @@ example (n : ℕ) : ∑ k ∈ Finset.range n, (k * k.factorial : ℚ) = n.factor
   veriphy certify "gosper_factorial.sage"
 
 /--
-error: Sage session error: run: AssertionError: fill in COEFFICIENTS and INITIAL in a copy
+error: Sage session error: run: AssertionError: Fill in COEFFICIENTS and INITIAL in a copy
 -/
 #guard_msgs in
 example : True := by
@@ -817,14 +817,14 @@ example : Real.log (3 / 2) < 0.4055 := by
 
 -- Gamma has no remainder bound in mathlib: refused, not emitted unchecked
 /--
-error: Sage session error: run: CertificateError: no remainder bound is available for gamma in mathlib; supported: exp, log, sin, cos, pi
+error: Sage session error: run: CertificateError: No remainder bound is available for gamma in mathlib. Supported: exp, log, sin, cos, pi
 -/
 #guard_msgs in
 example : Real.Gamma (1 / 3) < 3 := by
   veriphy certify "../agents/skills/certify/recipes/templates/certified_bound.sage"
 
 /--
-error: Sage session error: run: AssertionError: fill in POLYNOMIAL and POLYNOMIAL_LEAN in a copy
+error: Sage session error: run: AssertionError: Fill in POLYNOMIAL and POLYNOMIAL_LEAN in a copy
 -/
 #guard_msgs in
 example : True := by
@@ -900,7 +900,7 @@ example : FusionData.GaugeRelated (FusionData.RepData.toData FusionTest.fib (Rea
   veriphy certify "fibonacci_gauge.sage"
 
 /--
-error: Sage session error: run: AssertionError: fill in REFERENCE in a copy
+error: Sage session error: run: AssertionError: Fill in REFERENCE in a copy
 -/
 #guard_msgs in
 example : True := by
@@ -966,7 +966,7 @@ return found(proof)")
 
 -- a square that fails is named
 /--
-error: Sage session error: run: CertificateError: the naturality square fails at generator 0: T ρ(g0) ≠ σ(g0) T
+error: Sage session error: run: CertificateError: The naturality square fails at generator 0: T ρ(g0) ≠ σ(g0) T
 -/
 #guard_msgs in
 example : ∀ g, (!![1, 0, 0] : Matrix (Fin 1) (Fin 3) ℚ) * perm g = triv g * (!![1, 0, 0] : Matrix (Fin 1) (Fin 3) ℚ) := by
@@ -1054,7 +1054,7 @@ return found(proof)"
 
 -- an identity that fails modulo the relations is refused
 /--
-error: Sage session error: run: CertificateError: the identity is false: lhs - rhs = [       2*sinh(x2)^2 2*cosh(x2)*sinh(x2)]
+error: Sage session error: run: CertificateError: The identity is false: lhs - rhs = [       2*sinh(x2)^2 2*cosh(x2)*sinh(x2)]
 [2*cosh(x2)*sinh(x2)        2*sinh(x2)^2]
 -/
 #guard_msgs in
@@ -1095,7 +1095,7 @@ example : ∫ x in (0 : ℝ)..1, (x ^ 2 + 2 * x) = 4 / 3 := by
   veriphy certify "../agents/skills/certify/recipes/templates/definite_integral.sage"
 -- a wrong value is refused with the integral Sage computes
 /--
-error: Sage session error: run: CertificateError: the integral is 4/3, not the goal's value
+error: Sage session error: run: CertificateError: The integral is 4/3, not the goal's value
 -/
 #guard_msgs in
 example : ∫ x in (0 : ℝ)..1, (x ^ 2 + 2 * x) = 1 := by
@@ -1178,31 +1178,31 @@ return found(proof)"
 
 -- the templates, unedited, ask for their data
 /--
-error: Sage session error: run: AssertionError: fill in VECTORS (and OTHER or KERNEL for a span equality) in a copy
+error: Sage session error: run: AssertionError: Fill in VECTORS (and OTHER or KERNEL for a span equality) in a copy
 -/
 #guard_msgs in
 example : LinearIndependent ℚ ![![(1 : ℚ), 0], ![0, 1]] := by
   veriphy certify "../agents/skills/certify/recipes/templates/independence.sage"
 /--
-error: Sage session error: run: AssertionError: fill in MATRIX in a copy
+error: Sage session error: run: AssertionError: Fill in MATRIX in a copy
 -/
 #guard_msgs in
 example : Matrix.rank !![(1 : ℚ), 0; 0, 1] = 2 := by
   veriphy certify "../agents/skills/certify/recipes/templates/matrix_rank.sage"
 /--
-error: Sage session error: run: AssertionError: fill in VECTORS in a copy
+error: Sage session error: run: AssertionError: Fill in VECTORS in a copy
 -/
 #guard_msgs in
 example : Module.finrank ℚ ↥(Submodule.span ℚ (Set.range ![![(1 : ℚ), 0]])) = 1 := by
   veriphy certify "../agents/skills/certify/recipes/templates/dimension.sage"
 /--
-error: Sage session error: run: AssertionError: fill in MAP in a copy
+error: Sage session error: run: AssertionError: Fill in MAP in a copy
 -/
 #guard_msgs in
 example : ¬ ∃ f : ℝ →ₗ[ℝ] ℝ, ∀ x, f x = x ^ 2 := by
   veriphy certify "../agents/skills/certify/recipes/templates/nonlinearity.sage"
 /--
-error: Sage session error: run: AssertionError: fill in MATRIX in a copy
+error: Sage session error: run: AssertionError: Fill in MATRIX in a copy
 -/
 #guard_msgs in
 example : Veriphy.Linear.HasSignature !![(1 : ℚ), 0; 0, 1] 2 0 0 := by
@@ -1241,7 +1241,7 @@ end MeaningTest
 #guard_msgs in
 #veriphy sample MeaningTest.wrong
 
--- a faithful one agrees at seeded values; the seed and the count are the command's
+-- a faithful one agrees at seeded values. The seed and the count are the command's
 /-- info: meaning: `MeaningTest.faithful` agrees at 10 values (seed 0) -/
 #guard_msgs in
 #veriphy sample MeaningTest.faithful
@@ -1250,9 +1250,9 @@ end MeaningTest
 #guard_msgs in
 #veriphy sample MeaningTest.faithful seed 5 values 20
 
--- no drawn value satisfies `x = π`: undecided, naming the hypothesis; the agent then gives the values
+-- no drawn value satisfies `x = π`: undecided, naming the hypothesis. The agent then gives the values
 /--
-info: meaning: `MeaningTest.narrow` is undecided: 0 of the 10 values needed agreed; hyp0: x = Real.pi rejected 136 of the 136 distinct values drawn
+info: meaning: `MeaningTest.narrow` is undecided: 0 of the 10 values needed agreed. hyp0: x = Real.pi rejected 136 of the 136 distinct values drawn
 -/
 #guard_msgs in
 #veriphy sample MeaningTest.narrow
@@ -1267,9 +1267,9 @@ info: meaning: `MeaningTest.narrow` is undecided: 0 of the 10 values needed agre
 #veriphy sample MeaningTest.pythagoras
 
 -- Lean's `x / 0 = 0` is a junk value Sage does not have: with no hypothesis `x ≠ 0` the identity is only sampled,
--- and the values where the condition fails are named; with the hypothesis it is decided symbolically
+-- and the values where the condition fails are named. With the hypothesis it is decided symbolically
 /--
-info: meaning: `MeaningTest.selfDiv` agrees at 10 values (seed 0); untested where a domain condition fails, where Lean takes a junk value: x ≠ 0 (1)
+info: meaning: `MeaningTest.selfDiv` agrees at 10 values (seed 0) (untested where a domain condition fails, where Lean takes a junk value: x ≠ 0 (1))
 -/
 #guard_msgs in
 #veriphy sample MeaningTest.selfDiv

@@ -1,6 +1,6 @@
 /-
 `#veriphy test` tests: claims tested at instances a script chooses. Needs a local Sage with `veriphy` installed, as
-`VeriphyTest/SageRun.lean`; the runs write their records to `.veriphy/tests/`.
+`VeriphyTest/SageRun.lean`. The runs write their records to `.veriphy/tests/`.
 -/
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Analysis.SpecialFunctions.Exp
@@ -28,11 +28,11 @@ end SageTestTest
 
 -- a circular instance and a non-closing one are rejected, the other three accepted
 /--
-warning: veriphy test: an instance is rejected:
-  at #[5]: the proof depends on `SageTestTest.sqNonneg'` (through [SageTestTest.sqNonneg']), so it tests nothing
+warning: veriphy test: An instance is rejected:
+  at #[5]: The proof depends on `SageTestTest.sqNonneg'` (through [SageTestTest.sqNonneg']), so it tests nothing
 ---
-warning: veriphy test: an instance is rejected:
-  at #[2]: the block does not close the instance
+warning: veriphy test: An instance is rejected:
+  at #[2]: The block does not close the instance
 -/
 #guard_msgs (warning, error, drop info) in
 #veriphy test SageTestTest.sqNonneg' "
@@ -43,9 +43,9 @@ return found(instances)"
 
 -- too few accepted instances: the run fails and lists the rejected ones
 /--
-error: veriphy test: a test needs 3 accepted instances, one of them an edge case; it has 1
+error: veriphy test: A test needs 3 accepted instances, one of them an edge case, but it has 1
 rejected:
-  at #[2]: the block does not close the instance
+  at #[2]: The block does not close the instance
 -/
 #guard_msgs (warning, error, drop info) in
 #veriphy test SageTestTest.sqNonneg' "instances = [kernel_instance('0', proof='norm_num', edge=True), kernel_instance('2', proof='skip')]
@@ -74,7 +74,7 @@ return found(instances)"
 
 -- the template, unedited, asks for the proof
 /--
-error: Sage session error: test: AssertionError: fill in PROOF (and CASES, unless the default instances fit the binders) in a copy
+error: Sage session error: test: AssertionError: Fill in PROOF (and CASES, unless the default instances fit the binders) in a copy
 -/
 #guard_msgs (warning, error, drop info) in
 #veriphy test SageTestTest.addZero "../agents/skills/certify/recipes/templates/test_fallback.sage"

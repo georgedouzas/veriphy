@@ -54,7 +54,7 @@ def run(goal, inputs):
         table, scales = integral_rescaling(table, parities)
         facts = super_jacobi_certificate(table, parities)
     else:
-        raise AssertionError('fill in SUPERMATRICES (with EVEN_DIM and NAMES) or ALGEBRA in a copy')
+        raise AssertionError('Fill in SUPERMATRICES (with EVEN_DIM and NAMES) or ALGEBRA in a copy')
     proof = steps(facts, tactic(CLOSE))
     return found(proof)
 ```
@@ -77,7 +77,7 @@ example : qp * qm + qm * qp = -h ∧ qp * qp + qp * qp = 2 • e := by
 
 ## Failure modes
 
-- **"fill in SUPERMATRICES … or ALGEBRA":** copy the template and choose what to prove.
+- **"Fill in SUPERMATRICES … or ALGEBRA":** copy the template and choose what to prove.
 - **"the supermatrix is not homogeneous":** an element mixes even and odd blocks. Split it.
 - **"has the wrong parity":** the parities given do not match the brackets (an even element labelled odd).
 - **"N independent moment-map coefficients satisfy super-Jacobi. Pass them":** the construction admits a family

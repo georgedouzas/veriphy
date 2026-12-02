@@ -3,6 +3,7 @@
 from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
+from time import time_ns
 
 from veriphy.core import StepError, level_trust, resolve, workflow_entries
 from veriphy.steps import Argument, Record, RecordStore, Step, load_steps, read_record, run_step
@@ -12,6 +13,8 @@ STOP = 'stop'
 CLAIM = 'claim'
 # a bound on the entries `next` walks, past which a workflow loops on records that never change
 MAX_STEPS = 1000
+# next to a record, the times a workflow replayed it, one per line in nanoseconds
+REPLAYS = '.replays'
 
 
 @dataclass(frozen=True)
@@ -39,14 +42,26 @@ def _names(root: Path, target: str) -> set[str]:
 
 
 def _records(root: Path, target: str) -> list[tuple[int, Record]]:
-    """Return the target's records, each with the time it was written, oldest first."""
+    """Return the target's records, once at the time each was written and once at each time a workflow replayed it."""
     names = _names(root, target)
     found = []
     for path in RecordStore(root).all():
         record = read_record(path)
         if names & {str(v) for v in record.inputs.values()}:
-            found.append((path.stat().st_mtime_ns, record))
+            found += [(written, record) for written in [path.stat().st_mtime_ns, *_replays(path)]]
     return sorted(found, key=lambda item: item[0])
+
+
+def _replays(path: Path) -> list[int]:
+    """Return the times a workflow replayed a record."""
+    log = path.with_suffix(REPLAYS)
+    return [int(line) for line in log.read_text().split()] if log.is_file() else []
+
+
+def _replayed(path: Path) -> None:
+    """Note that a workflow replayed a record now, so it counts again for the entry it ran for."""
+    with path.with_suffix(REPLAYS).open('a') as log:
+        log.write(f'{time_ns()}\n')
 
 
 def _holds(when: object, records: list[tuple[int, Record]], trusts: Mapping[str, str]) -> bool:
@@ -70,14 +85,25 @@ def _spent(name: str, rules: dict[str, object], count: int) -> str | None:
     return str(rules.get('exhausted', STOP))
 
 
+def _newer(own: list[tuple[int, Record]], after: int, written: list[int] | None) -> list[tuple[int, Record]]:
+    """Return a step's records after a time, and before the next agent record when `written` gives their times."""
+    bound = min((time for time in written or [] if time > after), default=None)
+    return [(time, r) for time, r in own if time > after and (bound is None or time < bound)]
+
+
 def _walk(
     entries: list[tuple[str, dict[str, object]]],
     agents: set[str],
     trusts: Mapping[str, str],
     records: list[tuple[int, Record]],
 ) -> Next:
-    """Walk the entries from the start, consuming each step's newest record after the one consumed before it."""
+    """Walk the entries from the start, consuming each step's newest record after the one consumed before it.
+
+    A step that is not an agent's consumes only records older than the next agent record, so a record that one step
+    replays for two entries counts for each of them.
+    """
     position, after = 0, -1
+    written = [time for time, r in records if r.step in agents]
     for _ in range(MAX_STEPS):
         if position >= len(entries):
             return Next(None, 'done')
@@ -86,7 +112,7 @@ def _walk(
             position += 1
             continue
         own = [(time, r) for time, r in records if r.step == name]
-        newer = [(time, r) for time, r in own if time > after]
+        newer = _newer(own, after, None if name in agents else written)
         spent = _spent(name, rules, len(own))
         if not newer:
             if spent is None:
@@ -243,8 +269,8 @@ def run_workflow(root: Path, workflow: str, target: str, inputs: Mapping[str, ob
         first = step.arguments[0].name if step.arguments else None
         lines += summary(result, root, first).splitlines()
         if result.replayed:
-            # a replayed record keeps the time it was written, older than the workflow's position: its time stamp
-            # (not its content) moves to now, so the workflow reads it as this run's
-            result.path.touch()
+            # a replayed record keeps the time it was written, older than the workflow's position, so the time of
+            # the replay is noted beside it
+            _replayed(result.path)
     message = f'The workflow {workflow} did not reach an agent step or its end'
     raise StepError(message)

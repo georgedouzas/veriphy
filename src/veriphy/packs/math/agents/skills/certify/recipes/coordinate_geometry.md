@@ -39,7 +39,7 @@ FORM = None  # EDIT: for 'exact', the components of the 1-form (Sage, in the coo
 
 
 def run(goal, inputs):
-    assert METRIC is not None or FORM is not None, 'fill in METRIC and NAME, or FORM, in a copy'
+    assert METRIC is not None or FORM is not None, 'Fill in METRIC and NAME, or FORM, in a copy'
     if KIND == 'christoffel':
         print(christoffel_symbols(METRIC))
         proof = christoffel_proof(METRIC, metric=NAME, unfold=[NAME])
@@ -74,7 +74,7 @@ its primitive, and `F_μν F^μν = 2 (B² - E²)`.
 
 ## Failure modes
 
-- **"fill in METRIC and NAME, or FORM":** copy the template and fill them in.
+- **"Fill in METRIC and NAME, or FORM":** copy the template and fill them in.
 - **"The metric is degenerate":** its determinant vanishes identically. A determinant vanishing only at some points
   needs a hypothesis excluding them (`Real.sin (x 0) ≠ 0` on the sphere), which `field_simp` uses.
 - **A component that `ring` leaves open:** large components (curvature of a generic metric) close better term by term.

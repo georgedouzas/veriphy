@@ -26,7 +26,7 @@ MATRIX = None  # EDIT: the matrix as the goal states it, as [[1, 2, 3], [2, 4, 6
 
 
 def run(goal, inputs):
-    assert MATRIX is not None, 'fill in MATRIX in a copy'
+    assert MATRIX is not None, 'Fill in MATRIX in a copy'
     a = matrix(QQ, MATRIX)
     text = goal.text
     if '≤' in text:

@@ -43,7 +43,7 @@ ROOT = True  # EDIT: False when ζ is a variable with `hζ : ζ ^ m = algebraMap
 
 
 def run(goal, inputs):
-    assert REFERENCE is not None, 'fill in REFERENCE in a copy'
+    assert REFERENCE is not None, 'Fill in REFERENCE in a copy'
     data = REFERENCE if TARGET is None else TARGET
     if TARGET is not None:
         print(gauge_mismatch(REFERENCE, TARGET))  # the differing symbols, and the gauge relating them if there is one
@@ -96,7 +96,7 @@ facts, and builds the S₃ intertwiner as a morphism of `Rep`.
 
 ## Failure modes
 
-- **"fill in REFERENCE in a copy":** copy the template and choose the data.
+- **"Fill in REFERENCE in a copy":** copy the template and choose the data.
 - **"has a fusion multiplicity above 1":** the category (`SU(3)` at level 3, for instance) is not multiplicity free.
   Its F-symbols are matrices on multiplicity spaces, outside the asset.
 - **"N pentagon equations fail" or "N hexagon equations fail":** the F- or R-symbols are wrong, or belong to a

@@ -12,6 +12,6 @@ ARITY = 1  # EDIT: 2 for a bilinear map (refuted by f 0 0 = 0)
 
 
 def run(goal, inputs):
-    assert MAP is not None, 'fill in MAP in a copy'
+    assert MAP is not None, 'Fill in MAP in a copy'
     proof = tactic(nonlinearity_proof(MAP, ARITY))
     return found(proof)

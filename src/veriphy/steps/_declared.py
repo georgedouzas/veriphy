@@ -161,8 +161,8 @@ def _given(root: Path, spec: Input, params: Params) -> object:
         value = list(value)
     if value is None or value == []:
         if not spec.optional:
-            message = f"The input '{spec.name}' is required"
-            raise KeyError(message)
+            message = f"The input '{spec.name}' is required."
+            raise StepError(message)
         return None
     if spec.path:
         path = Path(str(value))

@@ -14,7 +14,7 @@ INITIAL_NAMES = ['h0', 'h1']  # EDIT: the names of the hypotheses a 0 = …, a 1
 
 
 def run(goal, inputs):
-    assert COEFFICIENTS is not None, 'fill in COEFFICIENTS and INITIAL in a copy'
+    assert COEFFICIENTS is not None, 'Fill in COEFFICIENTS and INITIAL in a copy'
     print('closed form:', solve_recurrence(COEFFICIENTS, INITIAL))
     proof = recurrence_proof(len(COEFFICIENTS), RECURRENCE, INITIAL_NAMES)
     return found(proof)

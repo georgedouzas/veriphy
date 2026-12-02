@@ -2,7 +2,7 @@
 Veriphy bridge client: talks JSON-RPC to the Sage session (the `veriphy` Python package,
 started as `veriphy-sage`, or `sage -python -m veriphy.packs.math.primitives.sage`).
 
-The Sage session is an UNTRUSTED oracle. This module only transports data; soundness
+The Sage session is an UNTRUSTED oracle. This module only transports data. Soundness
 lives entirely in Lean, which checks every proof a script emits.
 
 Every method is one `call`: a JSON request plus a decoder for its result. Tactics
@@ -17,7 +17,7 @@ namespace Veriphy.Bridge
 open Lean (Json)
 
 structure Config where
-  /-- The Sage executable; `$VERIPHY_SAGE_CMD` overrides it. -/
+  /-- The Sage executable. `$VERIPHY_SAGE_CMD` overrides it. -/
   sageCmd : String := "sage"
   /-- The console script that runs the Sage session in the Python Veriphy is installed in. -/
   script : String := "veriphy-sage"
@@ -32,8 +32,8 @@ private def executableExists (exe : String) : IO Bool := do
   dirs.anyM fun dir => System.FilePath.pathExists (System.FilePath.mk dir / exe)
 
 /-- The command line that starts the Sage session, the first of:
-`$VERIPHY_SAGE_CMD -python -m veriphy.packs.math.primitives.sage`; `veriphy-sage`, which runs it in the Python
-Veriphy is installed in (passagemath's, or a SageMath distribution's); and `sage -python -m …`. When
+`$VERIPHY_SAGE_CMD -python -m veriphy.packs.math.primitives.sage`, then `veriphy-sage`, which runs it in the Python
+Veriphy is installed in (passagemath's, or a SageMath distribution's), then `sage -python -m …`. When
 `$VERIPHY_SAGE_SESSION` names a development copy of the Sage session, `<sage> -python <script>` runs it. -/
 def Config.resolve (cfg : Config) : IO (String × Array String) := do
   let override ← IO.getEnv "VERIPHY_SAGE_CMD"
@@ -53,10 +53,10 @@ def Config.resolve (cfg : Config) : IO (String × Array String) := do
 private def startupFailure (exe : String) (stderr : String) : IO.Error :=
   let err := (stderr.take 2000).trim
   if (stderr.splitOn "No module named 'veriphy'").length > 1 then
-    IO.userError s!"veriphy: the Sage session module is not installed in Sage ('{exe}'); run \
+    IO.userError s!"veriphy: The Sage session module is not installed in Sage ('{exe}'). Run \
       `pip install 'veriphy[math]'`, or `sage -pip install veriphy` in a SageMath distribution"
   else
-    IO.userError s!"veriphy: the Sage session exited before answering ('{exe}'):\n{err}"
+    IO.userError s!"veriphy: The Sage session exited before answering ('{exe}'):\n{err}"
 
 /-- The Sage session process, with its stdin taken for writing. Its stderr is discarded: a reader blocked on it
 would keep this Lean process from exiting while the Sage session lives, and the Sage session lives until Lean exits. -/
@@ -86,8 +86,8 @@ def scriptTimeout : IO Nat := do
 private def start (cfg : Config) : IO Session := do
   let (exe, args) ← cfg.resolve
   unless ← executableExists exe do
-    throw <| IO.userError s!"veriphy: could not start Sage: '{exe}' is not an executable on PATH — \
-      run `pip install 'veriphy[math]'`, which installs veriphy-sage, or set VERIPHY_SAGE_CMD to a sage executable"
+    throw <| IO.userError s!"veriphy: Could not start Sage: '{exe}' is not an executable on PATH. \
+      Run `pip install 'veriphy[math]'`, which installs veriphy-sage, or set VERIPHY_SAGE_CMD to a sage executable"
   let child ← IO.Process.spawn { cmd := exe, args, stdin := .piped, stdout := .piped, stderr := .null }
   let (stdin, child) ← child.takeStdin
   return { exe, args, stdin, child }
@@ -100,7 +100,7 @@ private def diagnose (s : Session) : IO IO.Error := do
 /-- How an exchange with the Sage session ended. -/
 inductive Reply | line (text : String) | eof | timeout
 
-/-- Send one request line and wait for one response line, up to `seconds`. The read blocks this thread; a
+/-- Send one request line and wait for one response line, up to `seconds`. The read blocks this thread, and a
 watchdog polling every 100 ms kills the Sage session at the limit, and ends as soon as the answer arrives. -/
 private def exchange (s : Session) (req : Json) (seconds : Nat) : IO Reply := do
   try
@@ -141,7 +141,7 @@ def request (cfg : Config := {}) (method : String) (params : Json := Json.null) 
       return some text
     | .timeout =>
       set (none : Option Session)
-      throw <| IO.userError s!"veriphy: the Sage request '{method}' exceeded {seconds}s; the Sage session \
+      throw <| IO.userError s!"veriphy: The Sage request '{method}' exceeded {seconds}s, so the Sage session \
         was restarted (raise the limit with VERIPHY_SAGE_TIMEOUT)"
     | .eof =>
       set (none : Option Session)
@@ -152,9 +152,9 @@ def request (cfg : Config := {}) (method : String) (params : Json := Json.null) 
     | some text => pure text
     | none => match ← attempt false with
       | some text => pure text
-      | none => throw <| IO.userError "veriphy: the Sage session died twice in a row"
+      | none => throw <| IO.userError "veriphy: The Sage session died twice in a row"
   let .ok json := Json.parse answer
-    | throw <| IO.userError s!"veriphy: the Sage session answered with something other than JSON:\n{answer}"
+    | throw <| IO.userError s!"veriphy: The Sage session answered with something other than JSON:\n{answer}"
   -- a JSON-RPC 2.0 error carries its message in an object
   match json.getObjVal? "error" with
   | .ok e =>
@@ -168,7 +168,7 @@ def call {α : Type} (method : String) (params : Json) (decode : Json → Except
   let result ← request cfg method params
   match decode result with
   | .ok a => pure a
-  | .error e => throw <| IO.userError s!"veriphy: malformed '{method}' response from the Sage session: {e}"
+  | .error e => throw <| IO.userError s!"veriphy: Malformed '{method}' response from the Sage session: {e}"
 
 /-! ## Decoders -/
 
@@ -177,7 +177,7 @@ def field {α : Type} (j : Json) (k : String) (f : Json → Except String α) : 
 
 /-! ## Proof scripts -/
 
-/-- Run a proof script against a serialized problem; returns the Lean tactic block it built, its output, whether the
+/-- Run a proof script against a serialized problem. Returns the Lean tactic block it built, its output, whether the
 block declared that it leaves goals open for the next tactic. -/
 def run (problem : Json) (script : String) (cfg : Config := {}) : IO (String × String × Bool) := do
   let params := Json.mkObj [("problem", problem), ("script", Json.str script),
@@ -186,7 +186,7 @@ def run (problem : Json) (script : String) (cfg : Config := {}) : IO (String × 
     let leaves := (r.getObjValAs? Bool "leaves_goals").toOption.getD false
     return (← field r "lean" (·.getStr?), ← field r "stdout" (·.getStr?), leaves)
 
-/-- Run a test script against a claim's serialized problem; returns its instances (as the Sage session encodes them), its
+/-- Run a test script against a claim's serialized problem. Returns its instances (as the Sage session encodes them), its
 output, the seed it used and Sage's version. -/
 def test (problem : Json) (script : String) (cfg : Config := {}) :
     IO (Array Json × String × Nat × String) := do
@@ -199,7 +199,7 @@ def test (problem : Json) (script : String) (cfg : Config := {}) :
 /-! ## Meaning checks -/
 
 /-- Test a claim's statement at seeded values satisfying its hypotheses (or at the given points, a JSON list of
-objects from binder name to value, `null` to draw them); returns the Sage session's whole result. -/
+objects from binder name to value, `null` to draw them). Returns the Sage session's whole result. -/
 def meaning (problem : Json) (seed values : Nat) (points : Json) (cfg : Config := {}) : IO Json := do
   let params := Json.mkObj [("problem", problem), ("seed", Json.num seed), ("values", Json.num values),
     ("points", points)]

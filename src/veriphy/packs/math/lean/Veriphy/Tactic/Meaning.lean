@@ -27,7 +27,7 @@ register_option veriphy.meaning.json : Bool := {
 def meaningDefaultValues : Nat := 10
 
 /-- The problem of a claim for the meaning check: its body as the goal, its universal binders as locals, and every
-hypothesis binder with no name that can be written (an arrow's) renamed `hyp₀ …`, so it serializes as a hypothesis;
+hypothesis binder with no name that can be written (an arrow's) renamed `hyp₀ …`, so it serializes as a hypothesis.
 `intros` lists every binder's name in order, for a proof that introduces them. -/
 def meaningProblem (name : Name) : TermElabM Json := do
   let statement ← instantiateMVars (← claimStatement name)
@@ -70,7 +70,7 @@ def meaningSummary (name : Name) (r : Json) : String :=
       let values := if n == 1 then "1 value" else s!"{n} values"
       let at_ := if (r.getObjValAs? Bool "given").toOption.getD false then s!"the {values} given"
         else s!"{values} (seed {(r.getObjValAs? Nat "seed").toOption.getD 0})"
-      s!"meaning: `{name}` agrees at {at_}" ++ (if str "note" == "" then "" else s!"; {str "note"}")
+      s!"meaning: `{name}` agrees at {at_}" ++ (if str "note" == "" then "" else s!" ({str "note"})")
   | "counterexample" =>
     let c := (r.getObjVal? "counterexample").toOption.getD Json.null
     let side (k : String) := (c.getObjValAs? String k).toOption.getD "?"
@@ -95,7 +95,7 @@ def meaningCore (target : Ident) (seed values : Nat) (points : Option String) : 
     logInfo m!"veriphy-meaning {result.compress}"
 
 /-- `#veriphy serialize c`: log the problem of the claim `c` for the meaning check, with its statement, as
-`veriphy-problem <json>`; the `lean.serialize` primitive reads it. -/
+`veriphy-problem <json>`. The `lean.serialize` primitive reads it. -/
 syntax (name := veriphySerialize) "#veriphy " &"serialize " ident : command
 
 elab_rules : command

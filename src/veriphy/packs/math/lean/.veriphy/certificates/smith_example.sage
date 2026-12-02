@@ -13,7 +13,7 @@ CLOSE = 'trivial'  # EDIT: the tactic closing the goal from the facts (hsmith, h
 
 
 def run(goal, inputs):
-    assert MATRIX is not None, 'fill in MATRIX (and FORM) in a copy'
+    assert MATRIX is not None, 'Fill in MATRIX (and FORM) in a copy'
     if FORM == 'smith':
         d, u, v, facts = smith_certificate(MATRIX)
         print('D =', d.diagonal())

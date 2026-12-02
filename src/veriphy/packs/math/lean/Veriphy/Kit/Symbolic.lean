@@ -3,7 +3,7 @@ Symbolic translation: Lean terms → Sage symbolic-ring expressions, with typed 
 conditions (denominators nonzero, `sqrt` arguments nonnegative, `log` arguments positive) a Lean check
 of a proof built from them will need.
 
-The function, constant and coercion entries are data (`Veriphy.Kit.Table`, after LeanSage's `ExprToAST.lean`);
+The function, constant and coercion entries are data (`Veriphy.Kit.Table`, after LeanSage's `ExprToAST.lean`).
 `abs` is translated as the absolute value of the argument's own type (LeanSage maps it to `Int.natAbs`).
 
 Nothing here is trusted: a mistranslation makes the emitted proof fail in Lean, never prove
@@ -37,7 +37,7 @@ inductive SymExpr
   | const (name : String)
   /-- `∑ k ∈ Finset.range n, body`, or the product with `isSum := false`. -/
   | rangeOp (isSum : Bool) (k : String) (n body : SymExpr)
-  /-- `∑ k ∈ Finset.Icc lo hi, body` (and `Ico`, `univ` over `Fin n`), bounds inclusive; `isSum := false` for products. -/
+  /-- `∑ k ∈ Finset.Icc lo hi, body` (and `Ico`, `univ` over `Fin n`), bounds inclusive. `isSum := false` for products. -/
   | interval (isSum : Bool) (k : String) (lo hi body : SymExpr)
   | matrix (rows : List (List SymExpr))
   /-- `Matrix.fromBlocks A B C D`, a matrix indexed by sums of index types, as one Sage block matrix. -/
@@ -54,7 +54,7 @@ inductive SymExpr
   /-- The `order`-th derivative of an unknown function of one variable at `point`. -/
   | fnDiff (name : String) (order : Nat) (point : SymExpr)
   /-- A sub-expression computed at another Lean type (`ℕ`, `ℤ`) than its context, such as the `n % 7` inside
-  `((n % 7 : ℕ) : ℝ)`; the rendering restores the cast. -/
+  `((n % 7 : ℕ) : ℝ)`. The rendering restores the cast. -/
   | typed (ty : String) (e : SymExpr)
   deriving Inhabited, Repr
 
@@ -226,7 +226,7 @@ private def ltForm? (a b : Expr) : MetaM (Option Expr) := do
   try return some (← mkAppM ``LT.lt #[a, b]) catch _ => return none
 
 /-- Forms of a hypothesis stronger than the condition that still discharge it, each with the projection that turns
-such a hypothesis `h` into the condition (`h.ne'` for `0 < e` against `e ≠ 0`); none that the type cannot state. -/
+such a hypothesis `h` into the condition (`h.ne'` for `0 < e` against `e ≠ 0`), but none that the type cannot state. -/
 private def strongerForms (c : Condition) : MetaM (List (Expr × String)) := do
   let with_ (s : String) (e? : Option Expr) := e?.map (·, s)
   match c.kind, c.bound with
@@ -278,7 +278,7 @@ def coordinateIndex? (env : Environment) (y e : Expr) : Option Nat :=
   else none
 
 /-- A point of a type such as Physlib's `Time`, seen through the coercion a table lists for it (`t.val`), so that
-it stands for a number; any other point is returned as it is. -/
+it stands for a number. Any other point is returned as it is. -/
 private def numericView (point : Expr) : SymM Expr := do
   let ty ← whnfR (← inferType point)
   if [``Nat, ``Int, ``Rat, `Real, `Complex].any ty.isConstOf then return point
@@ -295,8 +295,8 @@ private def numericView (point : Expr) : SymM Expr := do
 def unknownFunction? (f : Expr) : SymM (Option String) := do
   unless f.isFVar do return none
   let .forallE _ dom _ _ ← whnfR (← inferType f) | return none
-  -- a function of a continuous variable (ℝ, ℂ, ℚ, or a type the tables view as a number, such as `Time`);
-  -- a function of a finite index (`Fin n → ℝ`) is a vector, whose entries stay coordinate atoms
+  -- a function of a continuous variable (ℝ, ℂ, ℚ, or a type the tables view as a number, such as `Time`),
+  -- but a function of a finite index (`Fin n → ℝ`) is a vector, whose entries stay coordinate atoms
   let dom ← whnfR dom
   let numeric := [`Real, `Complex, ``Rat].any dom.isConstOf
   let viewed ← if numeric then pure true else do
@@ -367,7 +367,7 @@ private def matrixCarrier? (ty : Expr) : MetaM (Option Bool) := do
 
 mutual
 
-/-- Translate a Lean term to a symbolic expression; anything outside the coverage list becomes an atom. -/
+/-- Translate a Lean term to a symbolic expression. Anything outside the coverage list becomes an atom. -/
 partial def exprToSym (e : Expr) : SymM SymExpr := do
   if let some n := natLit? e then return .num n 1
   if e.isFVar then
@@ -437,7 +437,7 @@ partial def exprToSym (e : Expr) : SymM SymExpr := do
     if ty.isAppOf `Matrix then return .method "__mul__" (← exprToSym a) [← exprToSym b]
     return .mul (← exprToSym a) (← exprToSym b)
   | ``HDiv.hDiv, #[α, _, _, _, a, b] =>
-    -- integer division rounds; it is `floor(a/b)` for a positive divisor and differs otherwise
+    -- integer division rounds: it is `floor(a/b)` for a positive divisor and differs otherwise
     if ← isIntegerType α then
       unless ← positiveDivisor b do return ← symAtom e
       return .fn "floor" (.div (← exprToSym a) (← exprToSym b))
@@ -502,7 +502,7 @@ partial def exprToSym (e : Expr) : SymM SymExpr := do
     let a' ← exprToSym a
     let b'? ← b?.mapM exprToSym
     -- an atom of the body that mentions the index (`v k` for a vector `v`) would be one Sage variable for every
-    -- `k`; the whole sum is then an atom
+    -- `k`, so the whole sum is then an atom
     let body'? ← withLocalDecl k bi ty fun x => do
       let before ← get
       modify fun st => { st with bound := st.bound.push (x, kName) }
@@ -511,7 +511,7 @@ partial def exprToSym (e : Expr) : SymM SymExpr := do
       let st ← get
       if (st.atoms.extract before.atoms.size st.atoms.size).any (·.containsFVar x.fvarId!) then return none
       -- a condition on the summand mentions the index, which is not in scope outside the sum: it cannot be stated
-      -- as a hypothesis, so it is dropped (as for an integrand); the kernel still checks the emitted proof
+      -- as a hypothesis, so it is dropped (as for an integrand), but the kernel still checks the emitted proof
       let kept := (st.conditions.extract before.conditions.size st.conditions.size).filter fun c =>
         !c.term.containsFVar x.fvarId! && !(c.bound.any (·.containsFVar x.fvarId!))
       modify fun st' => { st' with conditions := before.conditions ++ kept }
@@ -528,7 +528,7 @@ partial def exprToSym (e : Expr) : SymM SymExpr := do
     if F.isAppOf `Polynomial.C then return ← exprToSym arg
     if F.isAppOf `Polynomial.derivative then return .method "derivative" (← exprToSym arg) [.bvar "X"]
     symAtom e
-  -- a vector `![a, b, …]` is a column; a vector of vectors is the matrix of its rows
+  -- a vector `![a, b, …]` is a column, and a vector of vectors is the matrix of its rows
   | `Matrix.vecCons, #[_, _, _, _] =>
     let some xs := vecList e | return ← symAtom e
     if let some rows := xs.mapM vecList then
@@ -568,7 +568,7 @@ partial def exprToSym (e : Expr) : SymM SymExpr := do
 
 
 /-- `deriv (fun t => body) point`, or a library derivative applied as `(f, point)`: Sage's derivative of the body
-at the point. The body must translate without an opaque atom depending on the variable; otherwise the whole term
+at the point. The body must translate without an opaque atom depending on the variable. Otherwise the whole term
 is an atom. The body's conditions, taken for differentiability, are stated at the point. -/
 partial def derivAt (e fn point : Expr) : SymM SymExpr := do
   let saved ← get
@@ -598,7 +598,7 @@ partial def derivAt (e fn point : Expr) : SymM SymExpr := do
     return .deriv kName body' point'
 
 /-- `∫ x in a..b, body`: Sage's definite integral of the body. The body must translate without an opaque atom
-depending on the variable; otherwise the whole term is an atom. The integral is recorded, with the Lean text of the
+depending on the variable. Otherwise the whole term is an atom. The integral is recorded, with the Lean text of the
 integrand and of the bounds, so a script can prove it from an antiderivative. -/
 partial def integralOn (e fn lower upper : Expr) : SymM SymExpr := do
   let saved ← get

@@ -46,7 +46,15 @@ steps:
     kind: evidence
     primitive: flow.judge
     inputs: {file: {scope: file, path: true}}
+  prove:
+    kind: agent
+    inputs: {artifact: {scope: file, path: true}}
 workflows:
+  twice:
+    - write
+    - verify
+    - prove
+    - verify
   flow:
     - write
     - test: {counterexample: stop}
@@ -168,3 +176,22 @@ def test_a_claim_target_names_every_step_by_its_claim(workspace: Path) -> None:
     assert _results(lines) == ['test: accepted', 'verify: accepted', 'flow on eq-3: done']
     assert is_claim(workspace, 'eq-3')
     assert not is_claim(workspace, 'Claim.lean')
+
+
+def test_a_missing_input_is_an_error_not_a_crash(workspace: Path) -> None:
+    """Refuse a run on a claim's name that does not give the input its next step needs, with one sentence."""
+    (workspace / 'Claim.lean').write_text('fine')
+    run_step(load_steps(workspace)['write'], workspace, {'artifact': 'Claim.lean', 'claim': 'eq-3', 'by': 'agent'})
+    with pytest.raises(StepError, match=r"^The input 'file' is required\.$"):
+        run_workflow(workspace, 'flow', 'eq-3', {})
+
+
+def test_a_step_twice_on_an_unchanged_file(workspace: Path) -> None:
+    """Finish a workflow whose second check replays the first, when the proof is in the file the check passed."""
+    _write(workspace, 'fine')
+    assert _results(run_workflow(workspace, 'twice', 'Claim.lean', {}))[0] == 'verify: accepted'
+    assert next_step(workspace, 'twice', 'Claim.lean').step == 'prove'
+    run_step(load_steps(workspace)['prove'], workspace, {'artifact': 'Claim.lean', 'by': 'agent'})
+    lines = run_workflow(workspace, 'twice', 'Claim.lean', {})
+    assert _results(lines) == ['verify: accepted', 'twice on Claim.lean: done']
+    assert next_step(workspace, 'twice', 'Claim.lean').reason == 'done'

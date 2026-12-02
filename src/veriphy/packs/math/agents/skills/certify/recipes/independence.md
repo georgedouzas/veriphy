@@ -31,7 +31,7 @@ FIELD = 'ℚ'  # EDIT: the scalars of the goal
 
 
 def run(goal, inputs):
-    assert VECTORS is not None, 'fill in VECTORS (and OTHER or KERNEL for a span equality) in a copy'
+    assert VECTORS is not None, 'Fill in VECTORS (and OTHER or KERNEL for a span equality) in a copy'
     if OTHER is not None or KERNEL is not None:
         kernel = matrix(QQ, KERNEL) if KERNEL is not None else None
         proof = tactic(span_proof(VECTORS, other=OTHER, kernel_of=kernel, field=FIELD))

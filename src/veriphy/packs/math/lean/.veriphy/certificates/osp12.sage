@@ -31,6 +31,6 @@ def run(goal, inputs):
         table, scales = integral_rescaling(table, parities)
         facts = super_jacobi_certificate(table, parities)
     else:
-        raise AssertionError('fill in SUPERMATRICES (with EVEN_DIM and NAMES) or ALGEBRA in a copy')
+        raise AssertionError('Fill in SUPERMATRICES (with EVEN_DIM and NAMES) or ALGEBRA in a copy')
     proof = steps(facts, tactic(CLOSE))
     return found(proof)

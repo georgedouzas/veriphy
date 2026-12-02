@@ -12,7 +12,7 @@ PARAMETER = 'φ'
 
 
 def run(goal, inputs):
-    assert MATRIX is not None, 'fill in MATRIX (and PARAMETER) in a copy'
+    assert MATRIX is not None, 'Fill in MATRIX (and PARAMETER) in a copy'
     if nilpotency_index(MATRIX) is not None:
         closed, proof = nilpotent_exponential(MATRIX)
     else:

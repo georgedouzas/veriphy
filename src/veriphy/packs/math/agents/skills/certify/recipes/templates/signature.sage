@@ -11,7 +11,7 @@ MATRIX = None  # EDIT: the symmetric matrix as the goal states it, as [[2, 1], [
 
 
 def run(goal, inputs):
-    assert MATRIX is not None, 'fill in MATRIX in a copy'
+    assert MATRIX is not None, 'Fill in MATRIX in a copy'
     s = matrix(QQ, MATRIX)
     p, d = symmetric_congruence(s)
     print('signature (positive, negative, zero):', signature(d))

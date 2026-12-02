@@ -16,13 +16,13 @@ FIELD = 'ℚ'  # EDIT: the scalars of the goal
 
 def run(goal, inputs):
     if KIND == 'span':
-        assert VECTORS is not None, 'fill in VECTORS in a copy'
+        assert VECTORS is not None, 'Fill in VECTORS in a copy'
         proof = tactic(span_dimension_proof(VECTORS, FIELD))
     elif KIND == 'intersection':
-        assert FIRST is not None and SECOND is not None, 'fill in FIRST and SECOND in a copy'
+        assert FIRST is not None and SECOND is not None, 'Fill in FIRST and SECOND in a copy'
         proof = tactic(intersection_dimension_proof(FIRST, SECOND, FIELD))
     elif KIND == 'kernel':
-        assert FUNCTIONAL is not None and WITNESS is not None, 'fill in FUNCTIONAL and WITNESS in a copy'
+        assert FUNCTIONAL is not None and WITNESS is not None, 'Fill in FUNCTIONAL and WITNESS in a copy'
         proof = tactic(
             f'have h := Veriphy.Linear.finrank_ker_add_one ({FUNCTIONAL}) ({WITNESS}) (by simp)\n'
             'simp [Module.finrank_matrix, Module.finrank_fin_fun] at h\n'

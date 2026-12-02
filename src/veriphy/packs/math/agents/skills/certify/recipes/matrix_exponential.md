@@ -29,7 +29,7 @@ PARAMETER = 't'  # EDIT: the Lean name of the real parameter multiplying A (unus
 
 
 def run(goal, inputs):
-    assert MATRIX is not None, 'fill in MATRIX (and PARAMETER) in a copy'
+    assert MATRIX is not None, 'Fill in MATRIX (and PARAMETER) in a copy'
     if nilpotency_index(MATRIX) is not None:
         closed, proof = nilpotent_exponential(MATRIX)
     else:
@@ -49,7 +49,7 @@ example (φ : ℝ) : NormedSpace.exp (φ • !![(0 : ℝ), 1, 0, 0; 1, 0, 0, 0; 
 
 ## Failure modes
 
-- **"fill in MATRIX":** copy the template and fill in the matrix.
+- **"Fill in MATRIX":** copy the template and fill in the matrix.
 - **"not diagonalizable over ℚ":** a Jordan block needs `exp (D + N) = exp D * exp N` for commuting `D`, `N`
   (`Matrix.exp_add_of_commute`) and the nilpotent series for `N`. A rotation generator has eigenvalues `±i` and is
   diagonalizable only over ℂ.

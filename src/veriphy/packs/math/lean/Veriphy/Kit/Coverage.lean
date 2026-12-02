@@ -6,9 +6,9 @@ Coverage of the symbolic translation on a corpus of statements (Sage-free).
 `<`, `≥`, `>`) in the hypotheses and the conclusion. Each atom of a translation is classified:
 
 * local: a bound variable, a numeral left untranslated, or a structure projection of a bound variable (`x.val`,
-  `p.1`), which is a variable in all but name;
-* uninterpreted: a bundled map held in a variable applied through its coercion (`DFunLike.coe f x`); a plain local
-  function `f x` translates, as a Sage symbolic function, and needs no class of its own;
+  `p.1`), which is a variable in all but name.
+* uninterpreted: a bundled map held in a variable applied through its coercion (`DFunLike.coe f x`). A plain local
+  function `f x` translates, as a Sage symbolic function, and needs no class of its own.
 * opaque: a term whose head is a global constant the translation does not know, such as `Real.Gamma x`.
 
 A statement is fully covered when every atom is local. The report gives the shares, the most frequent opaque heads
@@ -210,7 +210,7 @@ def measure (prefixes : Array Name) : MetaM Report := do
       failures := failures.push (n, ← ex.toMessageData.toString)
   return aggregate prefixes thms.size failures verdicts
 
-/-- `#veriphy coverage [p, …] ["file.json"]` measures the translation's coverage of a corpus; see the module doc. -/
+/-- `#veriphy coverage [p, …] ["file.json"]` measures the translation's coverage of a corpus. See the module doc. -/
 syntax (name := veriphyCoverageCommand) "#veriphy " &"coverage " "[" ident,* "]" (str)? : command
 
 elab_rules : command
@@ -226,6 +226,6 @@ elab_rules : command
         pure ((← projectDir) / "coverage" / s!"{stem}.json")
     if let some dir := file.parent then IO.FS.createDirAll dir
     IO.FS.writeFile file (report.toJson.pretty ++ "\n")
-    logInfo m!"report written to {file}"
+    logInfo m!"Report written to {file}"
 
 end Veriphy.Coverage

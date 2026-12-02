@@ -35,7 +35,7 @@ elab "kit_lenient" : tactic => do
   logInfo m!"{j.compress}"
   (← getMainGoal).admit (synthetic := true)
 
--- lenient: function applications are atoms; a hypothesis with no polynomial form (`x ^ n`) is kept as text
+-- lenient: function applications are atoms, and a hypothesis with no polynomial form (`x ^ n`) is kept as text
 /--
 info: {"atom_types":["ℝ","ℝ","ℝ","ℕ"],"atoms":["Real.cos x","x","Real.sin x","n"],"carrier":"ℝ","definitions":[],"derivatives":[],"domain":[],"exists_function":null,"extensions":[],"functions":[],"goal":{"expr":"(cos(x1)) - (1)","kind":"rel","lhs":"Real.cos x","lhs_poly":"x0","poly":"(x0) - (1)","rel":"le","rhs":"1","rhs_poly":"1","text":"Real.cos x ≤ 1"},"hyps":[{"expr":"(x1) - (1)","name":"h","poly":"(x1) - (1)","rel":"le","text":"x ≤ 1"},{"expr":"(sin(x1)) - (1)","name":"hs","poly":"(x2) - (1)","rel":"le","text":"Real.sin x ≤ 1"},{"expr":"((x1)^(x3)) - (2)","name":"hn","rel":"le","text":"x ^ n ≤ 2"}],"integrals":[],"matrix_indices":[],"namespaces":["mathlib"],"table_problems":[],"vars":["x0","x1","x2","x3"]}
 -/
@@ -86,14 +86,14 @@ elab "kit_leaky" : tactic => do
   closeAndEmit (← `(tactic| kit_calls_sage))
 
 /--
-error: veriphy replay: the printed replacement does not re-parse (<input>:1:8: expected token):
+error: veriphy replay: The printed replacement does not re-parse (<input>:1:8: expected token):
 (have hk✝ : (0 : ℚ) ≤ 1 := (by norm_num); exact hk✝)
 -/
 #guard_msgs in
 example : (0 : ℚ) ≤ 1 := by kit_hygienic
 
 /--
-error: veriphy replay: the printed replacement does not reproduce the proof — it fails: veriphy: the Sage bridge is disabled during replay, but the replacement called Sage (test); a committed proof must not need Sage
+error: veriphy replay: The printed replacement does not reproduce the proof. It fails: veriphy: The Sage bridge is disabled during replay, but the replacement called Sage (test), and a committed proof must not need Sage
 replacement:
 kit_calls_sage
 -/
@@ -110,12 +110,12 @@ example : (0 : ℚ) ≤ 1 := by kit_hygienic
 /-- Test tactic: run any tactic through `closeAndEmit`. -/
 elab "kit_emit " t:tactic : tactic => closeAndEmit t
 
-/-- error: veriphy: the proof uses `sorry` (sorryAx); only fully checked proofs are accepted -/
+/-- error: veriphy: The proof uses `sorry` (sorryAx), and only fully checked proofs are accepted -/
 #guard_msgs in
 example : (2 : ℕ) + 2 = 4 := by kit_emit sorry
 
 /--
-error: veriphy: the proof depends on the axiom `_example._native.native_decide.ax_1`; only `propext`, `Classical.choice` and `Quot.sound` are accepted
+error: veriphy: The proof depends on the axiom `_example._native.native_decide.ax_1`, and only `propext`, `Classical.choice` and `Quot.sound` are accepted
 -/
 #guard_msgs in
 example : (2 : ℕ) + 2 = 4 := by kit_emit native_decide
@@ -141,7 +141,7 @@ example : (1 : ℚ) ≤ 2 := by
 -- a nested `by` postponed until its type is known fails the tactic with its own error, even when the rest of the
 -- proof's error mentions the `sorry` it left (which Lean would not show)
 /--
-error: veriphy: the certificate check failed:
+error: veriphy: The certificate check failed:
 unsolved goals
 x : ℝ
 h hk : x ^ 2 = 0
@@ -190,14 +190,14 @@ run_elab do
     .method "det" (.matrix [[.atom 0]]) []]
   logInfo m!"{"\n".intercalate (terms.map (·.toSage))}"
 
--- rational function; the denominator condition is discharged by `hy`
+-- rational function: the denominator condition is discharged by `hy`
 /--
 info: {"atom_types":["ℝ","ℝ","ℝ","ℝ"],"atoms":["x / y","1 / (x ^ 2 + 1)","y","x"],"carrier":"ℝ","definitions":[],"derivatives":[],"domain":[{"discharged_by":"hy","expr":"x2","kind":"ne","text":"y ≠ 0"},{"expr":"((x3)^(2) + 1)","kind":"ne","text":"x ^ 2 + 1 ≠ 0"}],"exists_function":null,"extensions":[],"functions":[],"goal":{"expr":"(((x3 / x2) + (1 / ((x3)^(2) + 1)))) - (2)","kind":"rel","lhs":"x / y + 1 / (x ^ 2 + 1)","lhs_poly":"(x0 + x1)","poly":"((x0 + x1)) - (2)","rel":"le","rhs":"2","rhs_poly":"2","text":"x / y + 1 / (x ^ 2 + 1) ≤ 2"},"hyps":[{"expr":"(x2) - (0)","name":"hy","poly":"(x2) - (0)","rel":"ne","text":"y ≠ 0"}],"integrals":[],"matrix_indices":[],"namespaces":["mathlib"],"table_problems":[],"vars":["x0","x1","x2","x3"]}
 -/
 #guard_msgs (info, error, drop warning) in
 example (x y : ℝ) (hy : y ≠ 0) : x / y + 1 / (x ^ 2 + 1) ≤ 2 := by kit_lenient
 
--- sqrt discharged by a nonnegativity hypothesis; log undischarged
+-- sqrt discharged by a nonnegativity hypothesis, log undischarged
 /--
 info: {"atom_types":["ℝ","ℝ","ℝ","ℝ"],"atoms":["√u","Real.log v","u","v"],"carrier":"ℝ","definitions":[],"derivatives":[],"domain":[{"discharged_by":"hu","expr":"x2","kind":"nonneg","text":"0 ≤ u"},{"expr":"x3","kind":"pos","text":"0 < v"}],"exists_function":null,"extensions":[],"functions":[],"goal":{"expr":"(0) - ((sqrt(x2) + log(x3)))","kind":"rel","lhs":"0","lhs_poly":"0","poly":"(0) - ((x0 + x1))","rel":"le","rhs":"√u + Real.log v","rhs_poly":"(x0 + x1)","text":"√u + Real.log v ≥ 0"},"hyps":[{"expr":"(0) - (x2)","name":"hu","poly":"(0) - (x2)","rel":"le","text":"0 ≤ u"}],"integrals":[],"matrix_indices":[],"namespaces":["mathlib"],"table_problems":[],"vars":["x0","x1","x2","x3"]}
 -/
@@ -211,7 +211,7 @@ info: {"atom_types":["ℝ","ℝ","ℝ","ℝ","ℝ"],"atoms":["Real.exp a","Real.
 #guard_msgs (info, error, drop warning) in
 example (a b : ℝ) : Real.exp a * Real.exp b = Real.exp (a + b) := by kit_lenient
 
--- abs over ℝ, ℂ and ℤ; casts from ℕ; pi and I
+-- abs over ℝ, ℂ and ℤ, casts from ℕ, and pi and I
 /--
 info: {"atom_types":["ℝ","ℝ","ℝ","ℝ","ℝ","ℤ","ℕ"],"atoms":["|x - 1|","|↑k|","↑n","Real.pi","x","k","n"],"carrier":"ℝ","definitions":[],"derivatives":[],"domain":[],"exists_function":null,"extensions":[],"functions":[],"goal":{"expr":"((abs((x4 - 1)) + abs(x5))) - ((x6 * pi))","kind":"rel","lhs":"|x - 1| + |↑k|","lhs_poly":"(x0 + x1)","poly":"((x0 + x1)) - ((x2 * x3))","rel":"le","rhs":"↑n * Real.pi","rhs_poly":"(x2 * x3)","text":"|x - 1| + |↑k| ≤ ↑n * Real.pi"},"hyps":[],"integrals":[],"matrix_indices":[],"namespaces":["mathlib"],"table_problems":[],"vars":["x0","x1","x2","x3","x4","x5","x6"]}
 -/
@@ -397,7 +397,7 @@ def absentPack : Veriphy.Pack where
 info: mathlib: 26 functions, 2 constants, 5 coercions, 16 rewrites
 fixture: 2 functions, 0 constants, 0 coercions, 0 rewrites
 problem: fixture: constants not found (library version mismatch?): Fixture.missing
-problem: fixture: entry for Real.exp conflicts with the mathlib entry for Real.exp; the mathlib entry stays
+problem: fixture: The entry for Real.exp conflicts with the mathlib entry for Real.exp, so the mathlib entry stays
 -/
 #guard_msgs in
 run_meta do
@@ -472,7 +472,7 @@ example (x : Fin 3 → ℝ) : ∑ i : Fin 3, (i : ℝ) ^ 2 = ∑ i : Fin 3, ∑ 
 
 /-! ## Core coverage: integer functions and semantic gaps -/
 
--- a positive numeral divisor translates; a variable divisor stays opaque without `0 < m`
+-- a positive numeral divisor translates, but a variable divisor stays opaque without `0 < m`
 /--
 info: {"atom_types":["ℕ","ℕ"],"atoms":["n","n / m"],"carrier":"ℕ","definitions":[],"derivatives":[],"domain":[],"exists_function":null,"extensions":[],"functions":[],"goal":{"expr":"((floor((x0 / 2)) + x1)) - (x0)","kind":"rel","lhs":"n / 2 + n / m","lhs_poly":"((x0 / 2) + x1)","poly":"(((x0 / 2) + x1)) - (x0)","rel":"le","rhs":"n","rhs_poly":"x0","text":"n / 2 + n / m ≤ n"},"hyps":[],"integrals":[],"matrix_indices":[],"namespaces":["mathlib"],"table_problems":[],"vars":["x0","x1"]}
 -/
@@ -592,7 +592,7 @@ variable (L : LieSubalgebra ℚ (Matrix (Fin 2) (Fin 2) ℚ)) (x y : L) in
 #veriphy translate ((⁅x, y⁆ : L) : Matrix (Fin 2) (Fin 2) ℚ)
 end
 
--- a matrix indexed by `Fin 1 ⊕ Fin 3`, given by blocks, is one 4×4 Sage matrix; its index type is recorded
+-- a matrix indexed by `Fin 1 ⊕ Fin 3`, given by blocks, is one 4×4 Sage matrix, and its index type is recorded
 /--
 info: {"atom_types":["matrix","matrix","ℝ"],"atoms":["Matrix.fromBlocks !![c] !![0, 0, 0] !![0; 0; 0] !![-1, 0, 0; 0, -1, 0; 0, 0, -1]","2 • 1","c"],"carrier":"Matrix (Fin 1 ⊕ Fin 3) (Fin 1 ⊕ Fin 3) ℝ","definitions":[],"derivatives":[],"domain":[],"exists_function":null,"extensions":[],"functions":[],"goal":{"kind":"false"},"hyps":[{"expr":"(block_matrix(SR, [[matrix(SR, [[x2]]), matrix(SR, [[0, 0, 0]])], [matrix(SR, [[0], [0], [0]]), matrix(SR, [[(-1), 0, 0], [0, (-1), 0], [0, 0, (-1)]])]], subdivide=False)) - ((2 * 1))","name":"h","poly":"(x0) - (x1)","rel":"eq","text":"Matrix.fromBlocks !![c] !![0, 0, 0] !![0; 0; 0] !![-1, 0, 0; 0, -1, 0; 0, 0, -1] = 2 • 1"}],"integrals":[],"matrix_indices":[{"cols":[1,3],"rows":[1,3],"text":"Matrix (Fin 1 ⊕ Fin 3) (Fin 1 ⊕ Fin 3) ℝ"}],"namespaces":["mathlib"],"table_problems":[],"vars":["x0","x1","x2"]}
 -/
@@ -628,7 +628,7 @@ example (x : ℚ) (h : x = 1) : x + 1 = 2 ∧ True := by
 
 /-! ## Project tables -/
 
--- each bad file is reported with its field and skipped; the others load; conflicts with the core are rejected
+-- each bad file is reported with its field and skipped. The others load, and conflicts with the core are rejected
 /--
 info: translations/broken.json: not valid JSON: offset 15: unexpected end of input
 translations/incomplete.json: missing field 'sage'
@@ -636,7 +636,7 @@ loaded: 2 tables
 mathlib: 26 functions, 2 constants, 5 coercions, 16 rewrites
 project: 1 functions, 0 constants, 0 coercions, 1 rewrites
 project: 0 functions, 0 constants, 0 coercions, 0 rewrites
-problem: project: entry for Real.exp conflicts with the mathlib entry for Real.exp; the mathlib entry stays
+problem: project: The entry for Real.exp conflicts with the mathlib entry for Real.exp, so the mathlib entry stays
 -/
 #guard_msgs in
 run_meta do
@@ -880,7 +880,7 @@ info: {"atom_types":["ℝ","ℕ"],"atoms":["∑ k ∈ Finset.range n, 1 / (2 * �
 #guard_msgs (info, error, drop warning) in
 example (n : ℕ) : ∑ k ∈ Finset.range n, (1 : ℝ) / (2 * k + 1) ≥ 0 := by kit_lenient
 
--- a goal right after `have` carries an annotation; it is still read as a relation
+-- a goal right after `have` carries an annotation, but it is still read as a relation
 /--
 info: {"atom_types":["ℚ","ℚ"],"atoms":["x","y"],"carrier":"ℚ","definitions":[],"derivatives":[],"domain":[],"exists_function":null,"extensions":[],"functions":[],"goal":{"expr":"((x0 + 1)) - ((x1 + 1))","kind":"rel","lhs":"x + 1","lhs_poly":"(x0 + 1)","poly":"((x0 + 1)) - ((x1 + 1))","rel":"eq","rhs":"y + 1","rhs_poly":"(x1 + 1)","text":"x + 1 = y + 1"},"hyps":[{"expr":"(x0) - (x1)","name":"h","poly":"(x0) - (x1)","rel":"eq","text":"x = y"},{"expr":"(0) - (0)","name":"_hz","poly":"(0) - (0)","rel":"eq","text":"0 = 0"}],"integrals":[],"matrix_indices":[],"namespaces":["mathlib"],"table_problems":[],"vars":["x0","x1"]}
 -/

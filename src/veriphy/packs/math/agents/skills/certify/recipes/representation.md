@@ -44,7 +44,7 @@ CLOSE = 'trivial'  # EDIT: the tactic closing the goal from the facts, e.g. 'exa
 
 
 def run(goal, inputs):
-    assert REPRESENTATION is not None, 'fill in REPRESENTATION (and TABLE, CASIMIR, SUMMANDS or TARGET) in a copy'
+    assert REPRESENTATION is not None, 'Fill in REPRESENTATION (and TABLE, CASIMIR, SUMMANDS or TARGET) in a copy'
     facts = []
     if TABLE is not None:
         facts.append(representation_relations(REPRESENTATION, TABLE))
@@ -57,7 +57,7 @@ def run(goal, inputs):
         matched = intertwiners(REPRESENTATION, TARGET)
         assert matched, 'no intertwiner: the representations share no irreducible summand'
         facts.append(intertwining_facts(matched[0], REPRESENTATION, TARGET))
-    assert facts, 'fill in TABLE, CASIMIR, SUMMANDS or TARGET: there is nothing to prove'
+    assert facts, 'Fill in TABLE, CASIMIR, SUMMANDS or TARGET: there is nothing to prove'
     proof = steps(*facts, tactic(CLOSE))
     return found(proof)
 ```
@@ -85,7 +85,7 @@ the 10 of SU(5).
 
 ## Failure modes
 
-- **"fill in REPRESENTATION …":** the template needs the matrices. Copy it and fill them in.
+- **"Fill in REPRESENTATION …":** the template needs the matrices. Copy it and fill them in.
 - **"The matrices i and j do not satisfy the bracket relation":** the matrices are not a representation on that
   basis. Check the order of the basis against the structure constants.
 - **"not diagonalizable over ℚ":** the Casimir has irrational eigenvalues or a Jordan block. The summands are not

@@ -32,7 +32,7 @@ INITIAL_NAMES = ['h0', 'h1']  # EDIT: the names of the hypotheses a 0 = …, a 1
 
 
 def run(goal, inputs):
-    assert COEFFICIENTS is not None, 'fill in COEFFICIENTS and INITIAL in a copy'
+    assert COEFFICIENTS is not None, 'Fill in COEFFICIENTS and INITIAL in a copy'
     print('closed form:', solve_recurrence(COEFFICIENTS, INITIAL))
     proof = recurrence_proof(len(COEFFICIENTS), RECURRENCE, INITIAL_NAMES)
     return found(proof)
@@ -49,7 +49,7 @@ example (a : ℕ → ℤ) (h0 : a 0 = 0) (h1 : a 1 = 1) (hrec : ∀ n, a (n + 2)
 
 ## Failure modes
 
-- **"fill in COEFFICIENTS and INITIAL":** copy the template and fill them in.
+- **"Fill in COEFFICIENTS and INITIAL":** copy the template and fill them in.
 - **"no closed form for the recurrence":** sympy found none. Guess one (`guess_recurrence`) or prove a weaker statement.
 - **"Guessing a holonomic recurrence needs the ore_algebra package: `sage -pip install ore_algebra`":** install it.
 - **An unsolved step after `ring`:** the closed form is wrong, or the hypothesis names (`RECURRENCE`,

@@ -30,8 +30,8 @@ namespace Kit
 /-- Fail if the bridge is disabled (we are replaying an emitted replacement). -/
 def guardBridge (what : String) : CoreM Unit := do
   if veriphy.internal.replaying.get (← getOptions) then
-    throwError "veriphy: the Sage bridge is disabled during replay, but the replacement called \
-      Sage ({what}); a committed proof must not need Sage"
+    throwError "veriphy: The Sage bridge is disabled during replay, but the replacement called \
+      Sage ({what}), and a committed proof must not need Sage"
 
 /-- Run a Sage session request (a `Bridge` call) from a tactic. Tactics reach Sage only through here. -/
 def run {α : Type} (what : String) (x : IO α) : CoreM α := do
@@ -46,7 +46,7 @@ def replay (s₀ : Tactic.SavedState) (proof : TSyntax `tactic) (after : List MV
   let text := toString (← PrettyPrinter.ppTactic proof)
   let stx ← match Parser.runParserCategory (← getEnv) `tactic text with
     | .ok stx => pure stx
-    | .error e => throwError "veriphy replay: the printed replacement does not re-parse ({e}):\n{text}"
+    | .error e => throwError "veriphy replay: The printed replacement does not re-parse ({e}):\n{text}"
   let expected ← after.mapM fun g => do instantiateMVars (← g.getType)
   let s₁ ← saveState
   let result ← try
@@ -60,13 +60,13 @@ def replay (s₀ : Tactic.SavedState) (proof : TSyntax `tactic) (after : List MV
         let mut bad := none
         for (g, e) in got.zip expected do
           unless ← isDefEq g e do
-            bad := some m!"it leaves the goal{indentExpr g}\ninstead of{indentExpr e}"
+            bad := some m!"It leaves the goal{indentExpr g}\ninstead of{indentExpr e}"
             break
         pure bad
-    catch ex => pure (some m!"it fails: {ex.toMessageData}")
+    catch ex => pure (some m!"It fails: {ex.toMessageData}")
   s₁.restore (restoreInfo := true)
   if let some why := result then
-    throwError "veriphy replay: the printed replacement does not reproduce the proof — {why}\n\
+    throwError "veriphy replay: The printed replacement does not reproduce the proof. {why}\n\
       replacement:\n{text}"
 
 end Veriphy

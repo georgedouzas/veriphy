@@ -1,6 +1,6 @@
 /-
 The `#veriphy` command's verbs that need no Sage: `levels`, `export`, `translate`, `translations`, `coverage` and
-`help`. Each verb's syntax sits beside its elaborator, in the module this one imports for it;
+`help`. Each verb's syntax sits beside its elaborator, in the module this one imports for it.
 `Veriphy.Tactic.Operation` adds the verbs that run Sage, and the `veriphy` tactic.
 -/
 import Veriphy.Kit.Levels

@@ -15,7 +15,7 @@ ROOT = True  # EDIT: False when ζ is a variable with `hζ : ζ ^ m = algebraMap
 
 
 def run(goal, inputs):
-    assert REFERENCE is not None, 'fill in REFERENCE in a copy'
+    assert REFERENCE is not None, 'Fill in REFERENCE in a copy'
     data = REFERENCE if TARGET is None else TARGET
     if TARGET is not None:
         print(gauge_mismatch(REFERENCE, TARGET))  # the differing symbols, and the gauge relating them if there is one

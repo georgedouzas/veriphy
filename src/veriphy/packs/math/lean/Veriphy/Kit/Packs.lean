@@ -12,7 +12,7 @@ namespace Veriphy
 
 open Lean Elab Command
 
-/-- The library packs shipped with Veriphy (data only; none of their libraries is imported). -/
+/-- The library packs shipped with Veriphy (data only: none of their libraries is imported). -/
 def shippedPacks : List Pack := [Packs.physlib]
 
 /-- The tables in force in the current environment, with the problems found resolving them. -/

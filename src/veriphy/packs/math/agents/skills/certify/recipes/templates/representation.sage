@@ -16,7 +16,7 @@ CLOSE = 'trivial'  # EDIT: the tactic closing the goal from the facts, e.g. 'exa
 
 
 def run(goal, inputs):
-    assert REPRESENTATION is not None, 'fill in REPRESENTATION (and TABLE, CASIMIR, SUMMANDS or TARGET) in a copy'
+    assert REPRESENTATION is not None, 'Fill in REPRESENTATION (and TABLE, CASIMIR, SUMMANDS or TARGET) in a copy'
     facts = []
     if TABLE is not None:
         facts.append(representation_relations(REPRESENTATION, TABLE))
@@ -29,6 +29,6 @@ def run(goal, inputs):
         matched = intertwiners(REPRESENTATION, TARGET)
         assert matched, 'no intertwiner: the representations share no irreducible summand'
         facts.append(intertwining_facts(matched[0], REPRESENTATION, TARGET))
-    assert facts, 'fill in TABLE, CASIMIR, SUMMANDS or TARGET: there is nothing to prove'
+    assert facts, 'Fill in TABLE, CASIMIR, SUMMANDS or TARGET: there is nothing to prove'
     proof = steps(*facts, tactic(CLOSE))
     return found(proof)

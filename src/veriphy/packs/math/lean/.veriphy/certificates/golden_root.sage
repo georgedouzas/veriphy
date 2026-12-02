@@ -13,7 +13,7 @@ def run(goal, inputs):
     POLYNOMIAL = x**3 - 2*x - 1
     POLYNOMIAL_LEAN = 'x ^ 3 - 2 * x - 1'
     INTERVAL = (QQ(3) / 2, 3)
-    assert POLYNOMIAL is not None, 'fill in POLYNOMIAL and POLYNOMIAL_LEAN in a copy'
+    assert POLYNOMIAL is not None, 'Fill in POLYNOMIAL and POLYNOMIAL_LEAN in a copy'
     if INTERVAL is None:
         raise AssertionError(f'isolating intervals: {isolate_roots(POLYNOMIAL)}. State the goal on one and set INTERVAL')
     proof = root_proof(POLYNOMIAL_LEAN, INTERVAL[0], INTERVAL[1], POLYNOMIAL)

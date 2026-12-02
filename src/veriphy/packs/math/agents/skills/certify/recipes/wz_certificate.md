@@ -36,7 +36,7 @@ CLOSED_FORM_LEAN = None  # EDIT: S n as the goal writes it in Lean, e.g. '(2 : â
 
 
 def run(goal, inputs):
-    assert SUMMAND is not None, 'fill in SUMMAND (and CLOSED_FORM, CLOSED_FORM_LEAN for a definite sum) in a copy'
+    assert SUMMAND is not None, 'Fill in SUMMAND (and CLOSED_FORM, CLOSED_FORM_LEAN for a definite sum) in a copy'
     if CLOSED_FORM_LEAN is None:
         print('closed form:', sp.combsimp(gosper_closed_form(SUMMAND)))
         proof = gosper_proof()

@@ -39,7 +39,7 @@ CASES = None  # EDIT: the instances as ([values as Lean text], edge?) pairs, or 
 
 
 def run(goal, inputs):
-    assert PROOF is not None, 'fill in PROOF (and CASES, unless the default instances fit the binders) in a copy'
+    assert PROOF is not None, 'Fill in PROOF (and CASES, unless the default instances fit the binders) in a copy'
     cases = CASES if CASES is not None else default_cases(universal, Sampler(SEED))
     instances = [kernel_instance(*values, proof=PROOF, edge=edge) for values, edge in cases]
     return found(instances)
@@ -69,11 +69,11 @@ their oracle instances.
 
 ## Failure modes
 
-- **"a test needs 3 accepted instances, one of them an edge case":** the message lists every rejected instance with
+- **"A test needs 3 accepted instances, one of them an edge case":** the message lists every rejected instance with
   its reason. Fix the proofs, or add instances and an edge case.
-- **"the proof depends on `c` …, so it tests nothing":** an instance's proof used the claim itself, or a lemma of this
+- **"The proof depends on `c` …, so it tests nothing":** an instance's proof used the claim itself, or a lemma of this
   module built on it. Prove the instance by computation.
-- **"the block does not close the instance":** the tactic block is too weak for that instance.
+- **"The block does not close the instance":** the tactic block is too weak for that instance.
 - **"Sage refutes `c` at …":** an oracle instance contradicts the claim. The claim is false there, and the report is
   `statement-suspect`.
 - **"floating-point values cannot decide it":** evaluate exactly, or in `RealIntervalField(53)` or finer.

@@ -44,7 +44,7 @@ def run(goal, inputs):
     elif LHS is not None:
         facts = operator_identity(LHS, RHS, COORDINATES)
     else:
-        raise AssertionError('fill in MATRICES and NAMES, or COORDINATES, LHS and RHS, in a copy')
+        raise AssertionError('Fill in MATRICES and NAMES, or COORDINATES, LHS and RHS, in a copy')
     proof = steps(facts, tactic(CLOSE))
     return found(proof)
 ```
@@ -63,7 +63,7 @@ commutators and the truncated ladder operators.
 
 ## Failure modes
 
-- **"fill in MATRICES …":** copy the template and fill in one kind of identity.
+- **"Fill in MATRICES …":** copy the template and fill in one kind of identity.
 - **"The identity fails in Sage: the two sides differ by …":** the claimed operator identity is wrong. The difference,
   applied to `ψ`, is shown.
 - **"Operators in several variables are supported up to second order":** higher orders need the symmetry of higher

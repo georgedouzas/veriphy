@@ -22,6 +22,6 @@ def run(goal, inputs):
     elif LHS is not None:
         facts = operator_identity(LHS, RHS, COORDINATES)
     else:
-        raise AssertionError('fill in MATRICES and NAMES, or COORDINATES, LHS and RHS, in a copy')
+        raise AssertionError('Fill in MATRICES and NAMES, or COORDINATES, LHS and RHS, in a copy')
     proof = steps(facts, tactic(CLOSE))
     return found(proof)

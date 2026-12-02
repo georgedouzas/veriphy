@@ -2,7 +2,7 @@
 One tactic and one command run Veriphy's operations in Lean:
 
 - `veriphy <verb> …` acts on the current goal: `veriphy certify "<script>"` closes it with the proof a script finds,
-  and `veriphy search "<script>"` runs a script for guidance, closing nothing;
+  and `veriphy search "<script>"` runs a script for guidance, closing nothing.
 - `#veriphy <verb> …` acts on a named claim or the project: here `sample`, `test` and `translations check`, and in
   `Veriphy.Kit.Operation` the verbs that need no Sage: `levels`, `export`, `translate`, `translations`, `coverage`
   and `help`, which lists them all.
@@ -23,7 +23,7 @@ open Lean Elab Tactic Command
 def isScriptFile (s : String) : Bool :=
   s.endsWith ".sage" && !s.any (fun c => c == '\n' || c == ' ')
 
-/-- `veriphy certify "<script>"` (or `"<name>.sage"`): close the goal with the proof the script finds; the kernel
+/-- `veriphy certify "<script>"` (or `"<name>.sage"`): close the goal with the proof the script finds. The kernel
 checks it, and the proof is emitted as a Sage-free replacement. -/
 syntax (name := veriphyCertify) "veriphy " &"certify " str : tactic
 
@@ -44,7 +44,7 @@ elab_rules : tactic
       let problem ← p.toJson
       Kit.run "run" (Bridge.run problem script)
     let out := if stdout.all Char.isWhitespace then "" else s!"\n── script output ──\n{stdout.trimAsciiEnd}"
-    logInfo m!"veriphy search: the script found\n{lean}{out}"
+    logInfo m!"veriphy search: The script found\n{lean}{out}"
 
 /-- `#veriphy sample c [seed s] [values n] [points "<json>"]`: test whether the statement of `c` says what it was
 meant to, at seeded values satisfying its hypotheses. -/

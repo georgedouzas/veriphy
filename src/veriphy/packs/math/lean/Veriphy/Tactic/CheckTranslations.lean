@@ -2,7 +2,7 @@
 `#veriphy translations check` checks every entry of the project's translation tables against Sage and Lean:
 
 * a function entry's `example` is translated to Sage, rendered back by the toolkit, and the rendering is proved
-  equal to the original by `linear_combination` (through `veriphy certify`, so Sage must be installed);
+  equal to the original by `linear_combination` (through `veriphy certify`, so Sage must be installed).
 * a rewrite entry's `example`, a signature `(x : ℝ) (hx : x ≠ 0) : goal`, is closed by rewriting with its lemma.
 
 Each entry is reported as passed or failed, with Lean's error.
@@ -45,7 +45,7 @@ def rewriteCheck (r : RewriteEntry) : String :=
   let rule := (if r.reverse then "← " else "") ++ r.«lemma»
   s!"example {r.«example»} := by\n  rw [{rule}]\n  all_goals first | rfl | assumption | positivity | ring_nf"
 
-/-- Elaborate a generated check, returning Lean's errors (empty when it passed); its messages are not kept. -/
+/-- Elaborate a generated check, returning Lean's errors (empty when it passed). Its messages are not kept. -/
 def runCheck (source : String) : CommandElabM (List String) := do
   let saved := (← get).messages
   modify fun st => { st with messages := {} }
@@ -60,7 +60,7 @@ def runCheck (source : String) : CommandElabM (List String) := do
   modify fun st => { st with messages := saved }
   return errors
 
-/-- Check every project translation entry under `dir` (the project's directory when empty); see the module doc. -/
+/-- Check every project translation entry under `dir` (the project's directory when empty). See the module doc. -/
 def checkTranslationsCore (dir : String) : CommandElabM Unit := do
   let (tables, problems) ← liftIO (projectTables dir)
   for p in problems do logError m!"invalid: {p}"

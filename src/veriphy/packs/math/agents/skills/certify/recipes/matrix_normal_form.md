@@ -30,7 +30,7 @@ CLOSE = 'trivial'  # EDIT: the tactic closing the goal from the facts (hsmith, h
 
 
 def run(goal, inputs):
-    assert MATRIX is not None, 'fill in MATRIX (and FORM) in a copy'
+    assert MATRIX is not None, 'Fill in MATRIX (and FORM) in a copy'
     if FORM == 'smith':
         d, u, v, facts = smith_certificate(MATRIX)
         print('D =', d.diagonal())
@@ -53,7 +53,7 @@ example : True := by
 
 ## Failure modes
 
-- **"fill in MATRIX":** copy the template and fill in the matrix.
+- **"Fill in MATRIX":** copy the template and fill in the matrix.
 - **"the eigenvalues are not all rational":** work over a number field (`quadratic_context`, `field_matrix_identity`)
   for the identity `A * P = P * J`.
 - **A rectangular matrix:** the kernel checkers are for square matrices. Pad, or prove the product identities

@@ -1,6 +1,6 @@
 /-
 Translation tables as data. One schema serves the core (`mathlib` namespace), library packs and the project's
-`.veriphy/translations/`; the Python toolkit reads the same records from `veriphy/packs/math/script/core_table.json`, and a
+`.veriphy/translations/`. The Python toolkit reads the same records from `veriphy/packs/math/script/core_table.json`, and a
 Sage-free test keeps the two copies of the core equal.
 
 The function and constant entries follow LeanSage's `ExprToAST.lean` (Oliver Dressler, MIT License,
@@ -13,7 +13,7 @@ namespace Veriphy
 open Lean
 
 /-- A domain condition an entry imposes. `ne`, `nonneg` and `pos` constrain one argument (`arg`), `ne` against
-`rhs` when given (`b ≠ 1`) and against zero otherwise; `le` says `lhs ≤ rhs`. Sides are arguments (`#i`) or
+`rhs` when given (`b ≠ 1`) and against zero otherwise. `le` says `lhs ≤ rhs`. Sides are arguments (`#i`) or
 integer numerals. -/
 structure CondSpec where
   kind : String
@@ -47,7 +47,7 @@ structure ConstantEntry where
   type : String
   deriving ToJson, FromJson, BEq, Repr, Inhabited
 
-/-- A rewrite by a named lemma. It applies to goals that mention all of `functions` (Lean constants); `pattern`, a
+/-- A rewrite by a named lemma. It applies to goals that mention all of `functions` (Lean constants). `pattern`, a
 Sage expression with wildcards `w0`, `w1`, …, binds the lemma's arguments in the goal's symbolic form, and the side
 conditions are Lean text in which `#i` stands for the argument bound to `wi`. `example` is a worked goal. -/
 structure RewriteEntry where
@@ -107,7 +107,7 @@ def coreTable : Table where
     { lean := "Int.gcd", sage := "gcd", arity := 2, types := ["ℤ"], result := "ℕ", «example» := "Int.gcd a b" },
     { lean := "Int.floor", sage := "floor", arity := 1, types := ["ℝ", "ℚ"], result := "ℤ", «example» := "⌊x⌋" },
     { lean := "Int.ceil", sage := "ceil", arity := 1, types := ["ℝ", "ℚ"], result := "ℤ", «example» := "⌈x⌉" },
-    -- a linear order's `max` and `min`; Sage's `max_symbolic` and `min_symbolic`, bound to these names
+    -- a linear order's `max` and `min`, and Sage's `max_symbolic` and `min_symbolic`, bound to these names
     { lean := "Max.max", sage := "max", arity := 2, «example» := "max x y" },
     { lean := "Min.min", sage := "min", arity := 2, «example» := "min x y" },
     unary "Complex.exp" "exp" "ℂ", unary "Complex.log" "log" "ℂ",
@@ -193,7 +193,7 @@ def Table.definedConstants (t : Table) : List String :=
 def Table.withoutConflicts (t : Table) (earlier : Tables) : Table × Array String := Id.run do
   let owner? (c : String) : Option String := (earlier.find? (·.definedConstants.contains c)).map (·.«namespace»)
   let conflict (c ns : String) : String :=
-    s!"{t.«namespace»}: entry for {c} conflicts with the {ns} entry for {c}; the {ns} entry stays"
+    s!"{t.«namespace»}: The entry for {c} conflicts with the {ns} entry for {c}, so the {ns} entry stays"
   let mut problems := #[]
   let mut functions := []
   for f in t.functions do

@@ -61,7 +61,7 @@ structure Constraint where
 inductive Goal
   | rel (c : Constraint)
   | falsum
-  /-- `∃ binders, ⋀ body`; the binders are atoms `0 … n-1`. -/
+  /-- `∃ binders, ⋀ body`. The binders are atoms `0 … n-1`. -/
   | exists_ (binders : Array Expr) (body : Array Constraint)
   /-- Any other proposition, with no polynomial form (lenient extraction only). -/
   | other (prop : Expr)
@@ -110,7 +110,7 @@ structure Problem where
 /-- The atom-table monad: translation state shared across one tactic invocation. -/
 abbrev ProblemM := StateRefT (Array Expr) MetaM
 
-/-- Run a translation; on failure restore the atom table and return `none`. -/
+/-- Run a translation. On failure, restore the atom table and return `none`. -/
 def tryTranslate {α : Type} (x : ProblemM α) : ProblemM (Option α) := do
   let saved ← get
   try some <$> x
@@ -321,7 +321,7 @@ private def Constraint.toJson (c : Constraint) : MetaM Json := do
   | none => return Json.mkObj base
 
 /-- Serialization for the Sage session: variables, a Lean rendering of each atom, the carrier type, the
-hypotheses (with names, relation tags and text; text only for facts), and the goal. -/
+hypotheses (with names, relation tags and text, text only for facts), and the goal. -/
 def Problem.toJson (p : Problem) : MetaM Json := do
   let atoms ← p.atoms.mapM text
   let goal ← match p.goal with
