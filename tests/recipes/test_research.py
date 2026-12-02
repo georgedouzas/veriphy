@@ -6,6 +6,7 @@ import tempfile
 from pathlib import Path
 
 import pytest
+import yaml
 
 from veriphy.__main__ import LAYERS, LEAN_VERBS
 from veriphy.agents import content_dir
@@ -17,11 +18,13 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def _all_steps() -> set[str]:
-    """Return the steps the documents may name: every shipped pack's."""
+    """Return the steps the documents may name: every shipped pack's, and those of the example workspaces' own packs."""
     packs = ', '.join(p for p in BUILTIN_PACKS if p != 'core')
+    examples = ROOT / 'docs' / 'examples'
+    own = {step for path in examples.glob('*/packs/*/pack.yaml') for step in yaml.safe_load(path.read_text())['steps']}
     with tempfile.TemporaryDirectory() as tmp:
         (Path(tmp) / 'veriphy.yaml').write_text(f'version: 1\npacks: [{packs}]\n')
-        return {*load_steps(), *load_steps(Path(tmp))}
+        return {*load_steps(), *load_steps(Path(tmp)), *own}
 
 
 STEPS = _all_steps()
