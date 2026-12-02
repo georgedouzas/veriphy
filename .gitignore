@@ -45,5 +45,5 @@ docs/generated/
 .DS_Store
 
 # Records the Lean tests' #veriphy test runs write (a project commits its own)
-.veriphy/tests/
+**/.veriphy/tests/
 .veriphy/runs/
